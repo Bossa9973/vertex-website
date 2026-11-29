@@ -1,0 +1,431 @@
+/* Outer scroll runway; inner sticky stage stays pinned with native browser scrolling. */
+.scene {
+  position: relative;
+  height: calc(var(--screens) * 100svh);
+}
+
+.stage {
+  --p: 0;
+  --intro: 0;
+  --exit: 0;
+  --above: 80px;
+  --below: 88px;
+  --h: min(
+    calc(100svh - var(--above) - var(--below)),
+    calc((100vw - var(--gutter) * 2) / 1.7086),
+    720px
+  );
+  --w: calc(var(--h) * 1.7086);
+  --top: calc(var(--above) + (100svh - var(--above) - var(--below) - var(--h)) / 2);
+  --start: max(63svh, 490px);
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+/* Seamless fade into var(--v-ground) over the final SCROLL.exit screens. */
+.dusk {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--v-ground);
+  opacity: var(--exit);
+  pointer-events: none;
+}
+
+/* Chapter 0 Hero Copy — drifts up and fades smoothly as the Vertex Panel window rises. */
+.copy {
+  position: absolute;
+  top: calc(var(--nav-height) + clamp(24px, 6.2svh, 76px));
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(calc(100% - var(--gutter) * 2), 980px);
+  color: var(--v-text);
+  text-align: center;
+  opacity: clamp(0, calc(1 - var(--intro) * 1.9), 1);
+  transform: translate3d(-50%, calc(var(--intro) * -76px), 0);
+  will-change: transform, opacity;
+}
+
+.stage[data-settled="true"] .copy {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin-bottom: 18px;
+  padding: 0 14px;
+  border-radius: var(--radius-capsule);
+  color: var(--v-text);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.008em;
+  background: color-mix(in srgb, var(--v-plate) 82%, transparent);
+  box-shadow: inset 0 0 0 1px var(--v-line-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam),
+    transparent 0deg,
+    transparent 245deg,
+    var(--v-accent) 320deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.chip:hover {
+  background: var(--v-surface);
+}
+
+.chipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v-success);
+  box-shadow: 0 0 10px var(--v-success);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip::before {
+    animation: beam 4.8s linear infinite;
+  }
+}
+
+@keyframes beam {
+  to {
+    --beam: 360deg;
+  }
+}
+
+.title {
+  max-width: 16em;
+  font-size: var(--text-display);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.word[data-line="1"] {
+  color: var(--v-text);
+}
+
+.word[data-line="2"] {
+  background-image: linear-gradient(120deg, var(--v-accent) 0%, var(--v-accent-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.break {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .break {
+    display: inline;
+  }
+}
+
+.lede {
+  max-width: 40rem;
+  margin-top: 16px;
+  color: var(--v-muted);
+  font-size: var(--text-lede);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding-inline: 22px;
+  border-radius: var(--radius-capsule);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    filter 200ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.primary {
+  background: var(--v-accent);
+  color: var(--v-accent-contrast);
+  box-shadow: 0 12px 32px -10px var(--v-glow-primary);
+}
+
+.primary:hover {
+  filter: brightness(1.08);
+}
+
+.secondary {
+  background: color-mix(in srgb, var(--v-plate) 84%, transparent);
+  color: var(--v-text);
+  border: 1px solid var(--v-line-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.secondary:hover {
+  background: var(--v-surface);
+  border-color: var(--v-accent);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.98);
+}
+
+/* Rising container-query framed Vertex Panel window */
+.frame {
+  position: absolute;
+  top: var(--top);
+  left: 50%;
+  z-index: 1;
+  width: var(--w);
+  container-type: inline-size;
+  transform-origin: 50% 0;
+  transform: translate3d(
+      -50%,
+      calc((1 - var(--intro)) * (var(--start) - var(--top))),
+      0
+    )
+    scale(calc(0.95 + 0.05 * var(--intro)));
+  will-change: transform;
+}
+
+/* Under-window chapter captions & clickable navigation dots */
+.under {
+  position: absolute;
+  top: calc(var(--top) + var(--h) + 16px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-inline: var(--gutter);
+  opacity: clamp(0, calc((var(--intro) - 0.78) * 4.6 * (1 - var(--exit) * 1.4)), 1);
+  pointer-events: none;
+}
+
+.stage[data-settled="true"] .under {
+  pointer-events: auto;
+}
+
+.caption {
+  display: grid;
+  justify-items: center;
+  color: var(--v-text);
+  font-size: clamp(0.92rem, 0.86rem + 0.28vw, 1.08rem);
+  font-weight: 550;
+  letter-spacing: -0.018em;
+  text-align: center;
+}
+
+.caption span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(6px);
+  transition:
+    opacity 440ms var(--ease-out),
+    filter 440ms var(--ease-out),
+    transform 620ms var(--ease-emphasized);
+}
+
+.caption span[data-on] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.steps button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.steps button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--v-faint);
+  transition:
+    width 360ms var(--ease-emphasized),
+    background-color 240ms var(--ease-out);
+}
+
+.steps button:hover::before {
+  background: var(--v-muted);
+}
+
+.steps button[data-past]::before {
+  background: var(--v-muted);
+}
+
+.steps button[data-on]::before {
+  width: 24px;
+  background: var(--v-accent);
+}
+
+/* Entrance choreography only when reduced motion is NOT requested */
+@media (prefers-reduced-motion: no-preference) {
+  .chip,
+  .lede,
+  .actions {
+    animation: rise 900ms var(--ease-emphasized) backwards;
+  }
+
+  .lede {
+    animation-delay: 0.28s;
+  }
+
+  .actions {
+    animation-delay: 0.38s;
+  }
+
+  .word {
+    animation: word 950ms var(--ease-emphasized) backwards;
+    animation-delay: calc(0.06s + var(--i) * 0.045s);
+  }
+
+  .frame > * {
+    animation: lift 1200ms var(--ease-emphasized) 0.22s backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.18em);
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+
+/* Portrait mobile framing (matches COMPACT = "(max-width: 720px)") */
+@media (max-width: 720px) {
+  .stage {
+    --above: 74px;
+    --below: 84px;
+    --w: min(
+      calc(100vw - 24px),
+      calc((100svh - var(--above) - var(--below)) * 0.6516)
+    );
+    --h: calc(var(--w) * 1.5348);
+    --start: max(68svh, 510px);
+  }
+
+  .copy {
+    top: calc(var(--nav-height) + 18px);
+  }
+
+  .chip {
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+
+  .actions {
+    margin-top: 20px;
+  }
+
+  .primary,
+  .secondary {
+    height: 44px;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+}
