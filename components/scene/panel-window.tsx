@@ -1,23 +1,14 @@
 "use client";
 
-import {
-  Activity,
-  Box,
-  CheckCircle2,
-  Cloud,
-  Cpu,
-  Database,
-  HardDrive,
-  Layers,
-  Lock,
-  Server,
-  ShieldCheck,
-  Terminal,
-  Wrench,
-  Zap,
-} from "lucide-react";
 import type { CSSProperties } from "react";
-import { VertexMark } from "@/components/vertex-logo";
+import {
+  ArrowPathIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  CommandLineIcon,
+  LockClosedIcon,
+} from "@heroicons/react/24/outline";
+import { BoltMark, VertexMark } from "@/components/vertex-logo";
 import type { Flags } from "./film";
 import styles from "./panel-window.module.css";
 
@@ -27,21 +18,20 @@ interface PanelWindowProps {
   onChapter: (chapter: number) => void;
 }
 
-const PIPELINE_STEPS = [
-  { id: 1, title: "Nginx 1.24", sub: "Reverse Proxy · :80", icon: Server },
-  { id: 2, title: "MariaDB", sub: "Panel Schema", icon: Database },
-  { id: 3, title: "Redis 7.2", sub: "Queue & Cache", icon: Zap },
-  { id: 4, title: "Docker + Wings", sub: "Daemon · :8080", icon: Box },
-  { id: 5, title: "CF Tunnel", sub: "Zero-IPv4 TLS", icon: Cloud },
+const PTERO_STAGES = [
+  { id: 1, title: "Order queued", sub: "Job #4821 dispatched" },
+  { id: 2, title: "Preparing VPS", sub: "QEMU Guest Agent ready" },
+  { id: 3, title: "Installing stack", sub: "Panel · Wings · CF Tunnel" },
+  { id: 4, title: "Live & ready", sub: "HTTPS edge active" },
 ] as const;
 
 export function PanelWindow({ flags, compact, onChapter }: PanelWindowProps) {
-  const activeUrl =
+  const breadcrumb =
     flags.tab === "deploy"
-      ? "dash.vertexnodes.top/deploy"
+      ? "Deploy VPS"
       : flags.tab === "apps"
-        ? "dash.vertexnodes.top/server/vtx-4821/apps"
-        : "dash.vertexnodes.top/server/vtx-4821/console";
+        ? "Server Apps"
+        : "Console";
 
   return (
     <div
@@ -49,580 +39,549 @@ export function PanelWindow({ flags, compact, onChapter }: PanelWindowProps) {
       data-compact={compact ? "true" : undefined}
       aria-label="Interactive Vertex Panel preview"
     >
-      {/* Top Chrome Bar */}
-      <div className={styles.chrome}>
-        <div className={styles.chromeLeft}>
-          <span className={styles.dots} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <div className={styles.urlBar}>
-            <Lock className={styles.urlLock} aria-hidden="true" />
-            <span>{activeUrl}</span>
-          </div>
-        </div>
-
-        <div className={styles.chromeRight}>
-          {!compact && (
-            <span className={styles.nodeChip}>
-              <span className={styles.pulseDot} aria-hidden="true" />
-              DE-1 · Ryzen 9 5950X
+      {/* Authentic Vertex Panel 2-Tier Translucent Header (zero macOS traffic lights / browser bar) */}
+      <header className={styles.panelHeader}>
+        {/* Row 1: Brand + skewed breadcrumb + Blue Liquid Glass BOLTs balance */}
+        <div className={styles.topRow}>
+          <div className={styles.topLeft}>
+            <span className={styles.brandLockup}>
+              <VertexMark
+                style={{ width: "calc(var(--u) * 18)", height: "calc(var(--u) * 16)" }}
+              />
+              <span className={styles.brandText}>Vertex</span>
             </span>
-          )}
-          <span className={styles.boltsChip}>4,000 BOLTs</span>
-        </div>
-      </div>
-
-      {/* Main Panel Shell */}
-      <div className={styles.shell}>
-        {compact ? (
-          <div className={styles.compactTabs} role="tablist" aria-label="Panel views">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={flags.tab === "deploy"}
-              data-active={flags.tab === "deploy"}
-              className={styles.compactTab}
-              onClick={() => onChapter(1)}
-            >
-              <Cpu className={styles.navIcon} aria-hidden="true" />
-              Deploy
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={flags.tab === "apps"}
-              data-active={flags.tab === "apps"}
-              className={styles.compactTab}
-              onClick={() => onChapter(2)}
-            >
-              <Cloud className={styles.navIcon} aria-hidden="true" />
-              1-Click Apps
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={flags.tab === "terminal"}
-              data-active={flags.tab === "terminal"}
-              className={styles.compactTab}
-              onClick={() => onChapter(3)}
-            >
-              <Terminal className={styles.navIcon} aria-hidden="true" />
-              SSH
-            </button>
+            <span className={styles.skewSlash} aria-hidden="true" />
+            <span className={styles.breadcrumb}>{breadcrumb}</span>
           </div>
-        ) : (
-          <aside className={styles.sidebar} aria-label="Vertex Panel navigation">
-            <div>
-              <div className={styles.brandRow}>
-                <span className={styles.brandBadge}>
-                  <VertexMark
-                    style={{ width: "calc(var(--u) * 14)", height: "calc(var(--u) * 14)" }}
-                  />
-                </span>
-                <div>
-                  <div className={styles.brandName}>Vertex Panel</div>
-                  <div className={styles.brandSub}>Proxmox VE KVM</div>
-                </div>
-              </div>
 
-              <div className={styles.navList}>
-                <button
-                  type="button"
-                  data-active={flags.tab === "deploy"}
-                  className={styles.navBtn}
-                  onClick={() => onChapter(1)}
-                >
-                  <Cpu className={styles.navIcon} aria-hidden="true" />
-                  <span>Deploy KVM VPS</span>
-                </button>
-                <button
-                  type="button"
-                  data-active={flags.tab === "apps"}
-                  className={styles.navBtn}
-                  onClick={() => onChapter(2)}
-                >
-                  <Layers className={styles.navIcon} aria-hidden="true" />
-                  <span>1-Click Apps</span>
-                </button>
-                <button
-                  type="button"
-                  data-active={flags.tab === "terminal"}
-                  className={styles.navBtn}
-                  onClick={() => onChapter(3)}
-                >
-                  <Terminal className={styles.navIcon} aria-hidden="true" />
-                  <span>Zero-IPv4 SSH</span>
-                </button>
-                <button
-                  type="button"
-                  className={styles.navBtn}
-                  onClick={() => onChapter(1)}
-                >
-                  <HardDrive className={styles.navIcon} aria-hidden="true" />
-                  <span>Snapshots &amp; ISOs</span>
-                </button>
+          <div className={styles.topRight}>
+            {!compact && (
+              <span className={styles.nodeTag}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://flagcdn.com/de.svg"
+                  alt="Frankfurt, Germany"
+                  className={styles.flagImg}
+                />
+                <span>DE-1 · Ryzen 9 5950X</span>
+              </span>
+            )}
+            <span className={styles.boltsPill}>
+              <BoltMark
+                style={{
+                  width: "calc(var(--u) * 12)",
+                  height: "calc(var(--u) * 12)",
+                  color: "#f59e0b",
+                }}
+              />
+              <span className={styles.boltsVal}>4,000</span>
+              <span className={styles.boltsUnit}>BOLTs</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Row 2: Authentic Vertex Panel Route Tabs with border-b-2 border-white active indicator */}
+        <nav className={styles.tabsRow} role="tablist" aria-label="Vertex Panel views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={false}
+            className={styles.routeTab}
+            onClick={() => onChapter(1)}
+          >
+            Dashboard
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={flags.tab === "deploy"}
+            data-active={flags.tab === "deploy" ? "true" : undefined}
+            className={styles.routeTab}
+            onClick={() => onChapter(1)}
+          >
+            Deploy
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={flags.tab === "apps"}
+            data-active={flags.tab === "apps" ? "true" : undefined}
+            className={styles.routeTab}
+            onClick={() => onChapter(2)}
+          >
+            Apps
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={flags.tab === "terminal"}
+            data-active={flags.tab === "terminal" ? "true" : undefined}
+            className={styles.routeTab}
+            onClick={() => onChapter(3)}
+          >
+            Console
+          </button>
+        </nav>
+      </header>
+
+      {/* Main Panel Viewport */}
+      <div className={styles.viewport}>
+        <div className={styles.camera}>
+          {/* ─── CHAPTER 0-1: DEPLOY KVM VPS (VpsDeployModal DNA) ─── */}
+          <div
+            className={styles.panelLayer}
+            data-active={flags.tab === "deploy"}
+            aria-hidden={flags.tab !== "deploy"}
+          >
+            <div className={styles.layerHead}>
+              <div>
+                <div className={styles.layerSub}>Proxmox VE KVM · Bare-Metal Provisioner</div>
+                <div className={styles.layerTitle}>Deploy Ryzen 9 KVM Instance</div>
               </div>
+              {!compact && <span className={styles.metaChip}>QEMU Guest Agent · Cloud-Init</span>}
             </div>
 
-            <div className={styles.vmCard}>
-              <div className={styles.vmHeader}>
-                <span>vtx-4821 · VPS XL</span>
-                <span className={styles.vmStatus}>
-                  <span className={styles.pulseDot} aria-hidden="true" />
-                  {flags.deployDone || flags.tab !== "deploy" ? "ONLINE" : "BOOTING"}
-                </span>
-              </div>
-              <div className={styles.vmMeta}>10 vCPU · 50 GB DDR4 · 400 GB NVMe</div>
-            </div>
-          </aside>
-        )}
-
-        {/* Viewport Layers */}
-        <div className={styles.viewport}>
-          <div className={styles.camera}>
-            {/* ─── LAYER 1: DEPLOY KVM VPS (Chapters 0–1) ─── */}
-            <div
-              className={styles.panelLayer}
-              data-active={flags.tab === "deploy"}
-              aria-hidden={flags.tab !== "deploy"}
-            >
-              <div className={styles.layerHead}>
-                <div>
-                  <div className={styles.layerKicker}>
-                    <Cpu style={{ width: "calc(var(--u) * 12)", height: "calc(var(--u) * 12)" }} />
-                    Step 01 · Bare-Metal Provisioner
-                  </div>
-                  <div className={styles.layerTitle}>Deploy Ryzen 9 KVM Instance</div>
-                </div>
-                {!compact && (
-                  <span className={styles.layerBadge}>QEMU Guest Agent · Cloud-Init</span>
-                )}
-              </div>
-
-              <div className={styles.planGrid}>
-                {!compact && (
-                  <div className={styles.planCard}>
-                    <div className={styles.planTop}>
-                      <span className={styles.planName}>VPS Medium</span>
-                      <span className={styles.planTag}>3,000 BOLTs</span>
-                    </div>
-                    <div className={styles.planSpecs}>
-                      <div>
-                        <div className={styles.specVal}>8 vCPU</div>
-                        <div className={styles.specLbl}>Ryzen 9</div>
-                      </div>
-                      <div>
-                        <div className={styles.specVal}>32 GB</div>
-                        <div className={styles.specLbl}>DDR4 RAM</div>
-                      </div>
-                      <div>
-                        <div className={styles.specVal}>300 GB</div>
-                        <div className={styles.specLbl}>NVMe SSD</div>
-                      </div>
-                    </div>
-                    <div className={styles.planCpu}>
-                      <span>15 Invites or 1× Boost</span>
-                      <span>Linux KVM</span>
-                    </div>
-                  </div>
-                )}
-
-                <div
-                  className={styles.planCard}
-                  data-selected={flags.xlSelected ? "true" : undefined}
-                >
+            <div className={styles.planGrid}>
+              {!compact && (
+                <div className={styles.planCard}>
                   <div className={styles.planTop}>
-                    <span className={styles.planName}>VPS XL</span>
-                    <span className={styles.planTag}>4,000 BOLTs</span>
+                    <span className={styles.planName}>VPS Medium</span>
+                    <span className={styles.boltsCost}>
+                      <BoltMark
+                        style={{
+                          width: "calc(var(--u) * 11)",
+                          height: "calc(var(--u) * 11)",
+                          color: "#f59e0b",
+                        }}
+                      />
+                      3,000 BOLTs
+                    </span>
                   </div>
                   <div className={styles.planSpecs}>
                     <div>
-                      <div className={styles.specVal}>10 vCPU</div>
+                      <div className={styles.specVal}>8 vCPU</div>
                       <div className={styles.specLbl}>Ryzen 9</div>
                     </div>
                     <div>
-                      <div className={styles.specVal}>50 GB</div>
+                      <div className={styles.specVal}>32 GB</div>
                       <div className={styles.specLbl}>DDR4 RAM</div>
                     </div>
                     <div>
-                      <div className={styles.specVal}>400 GB</div>
+                      <div className={styles.specVal}>300 GB</div>
                       <div className={styles.specLbl}>NVMe SSD</div>
                     </div>
                   </div>
-                  <div className={styles.planCpu}>
-                    <span>AMD Ryzen 9 5950X</span>
-                    <span style={{ color: "#86efac", fontWeight: 600 }}>
-                      {flags.xlSelected ? "Selected" : "20 Invites"}
-                    </span>
+                  <div className={styles.planFoot}>
+                    <span>15 invites or 1 boost</span>
+                    <span>Linux KVM</span>
                   </div>
                 </div>
+              )}
 
-                {!compact && (
-                  <div className={styles.planCard}>
-                    <div className={styles.planTop}>
-                      <span className={styles.planName}>VPS Enterprise</span>
-                      <span className={styles.planTag}>8,000 BOLTs</span>
-                    </div>
-                    <div className={styles.planSpecs}>
-                      <div>
-                        <div className={styles.specVal}>16 vCPU</div>
-                        <div className={styles.specLbl}>Ryzen 9</div>
-                      </div>
-                      <div>
-                        <div className={styles.specVal}>96 GB</div>
-                        <div className={styles.specLbl}>DDR4 RAM</div>
-                      </div>
-                      <div>
-                        <div className={styles.specVal}>800 GB</div>
-                        <div className={styles.specLbl}>NVMe SSD</div>
-                      </div>
-                    </div>
-                    <div className={styles.planCpu}>
-                      <span>Max Free Tier</span>
-                      <span>Nested KVM</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className={styles.deploySplit}>
-                <div className={styles.subCard}>
-                  <div className={styles.subLabel}>Cloud-Init OS Template</div>
-                  <div className={styles.osList}>
-                    <div className={styles.osPill} data-selected="true">
-                      Ubuntu 24.04
-                      <span className={styles.osSub}>Cloud-Init LTS</span>
-                    </div>
-                    <div className={styles.osPill}>
-                      Debian 12
-                      <span className={styles.osSub}>Bookworm</span>
-                    </div>
-                    <div className={styles.osPill}>
-                      Alpine 3.19
-                      <span className={styles.osSub}>Minimal</span>
-                    </div>
-                  </div>
-                  <div className={styles.planCpu}>
-                    <span>Hypervisor: Proxmox VE 8 · VirtIO NVMe</span>
-                    <span>Region: DE-1</span>
-                  </div>
-                </div>
-
-                <div className={styles.subCard}>
-                  <div className={styles.planTop}>
-                    <span className={styles.subLabel}>Live Provisioning Pipeline</span>
-                    <span
+              <div
+                className={styles.planCard}
+                data-selected={flags.xlSelected ? "true" : undefined}
+              >
+                <div className={styles.planTop}>
+                  <span className={styles.planName}>VPS XL</span>
+                  <span className={styles.boltsCost}>
+                    <BoltMark
                       style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "calc(var(--u) * 10.5)",
-                        color: flags.deployDone ? "#86efac" : "#93c5fd",
-                        fontWeight: 600,
+                        width: "calc(var(--u) * 11)",
+                        height: "calc(var(--u) * 11)",
+                        color: "#f59e0b",
                       }}
-                    >
-                      {flags.deployDone ? "VM #4821 READY · 18.4s" : "PROVISIONING..."}
-                    </span>
-                  </div>
-
-                  <div className={styles.progressTrack}>
-                    <div className={styles.progressFill} />
-                  </div>
-
-                  <div className={styles.stepRows}>
-                    <div
-                      className={styles.stepRow}
-                      style={{ "--from": 0.3, "--to": 0.5 } as CSSProperties}
-                    >
-                      <CheckCircle2 className={styles.stepCheck} aria-hidden="true" />
-                      <span>KVM vtx-4821 allocated</span>
-                    </div>
-                    <div
-                      className={styles.stepRow}
-                      style={{ "--from": 0.45, "--to": 0.65 } as CSSProperties}
-                    >
-                      <CheckCircle2 className={styles.stepCheck} aria-hidden="true" />
-                      <span>Ubuntu 24.04 Cloud-Init</span>
-                    </div>
-                    <div
-                      className={styles.stepRow}
-                      style={{ "--from": 0.6, "--to": 0.8 } as CSSProperties}
-                    >
-                      <CheckCircle2 className={styles.stepCheck} aria-hidden="true" />
-                      <span>QEMU Guest Agent online</span>
-                    </div>
-                    <div
-                      className={styles.stepRow}
-                      style={{ "--from": 0.75, "--to": 0.92 } as CSSProperties}
-                    >
-                      <CheckCircle2 className={styles.stepCheck} aria-hidden="true" />
-                      <span>sish Zero-IPv4 tunnel up</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* ─── LAYER 2: 1-CLICK PTERODACTYL + CLOUDFLARE TUNNEL (Chapter 2) ─── */}
-            <div
-              className={styles.panelLayer}
-              data-active={flags.tab === "apps"}
-              aria-hidden={flags.tab !== "apps"}
-            >
-              <div className={styles.layerHead}>
-                <div>
-                  <div className={styles.layerKicker}>
-                    <Cloud style={{ width: "calc(var(--u) * 12)", height: "calc(var(--u) * 12)" }} />
-                    Step 02 · QEMU Guest Agent Installer (Zero SSH)
-                  </div>
-                  <div className={styles.layerTitle}>1-Click Pterodactyl + Cloudflare Tunnel</div>
-                </div>
-                {!compact && (
-                  <span className={styles.layerBadge}>Zero IPv4 Required · Automated TLS</span>
-                )}
-              </div>
-
-              <div className={styles.pipelineWrap}>
-                {!compact && (
-                  <svg
-                    className={styles.pipelineSvg}
-                    viewBox="0 0 900 130"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path className={styles.pipelinePathBg} d="M 90 65 L 810 65" />
-                    <path
-                      className={styles.pipelinePath}
-                      d="M 90 65 L 810 65"
-                      pathLength={1}
                     />
-                  </svg>
-                )}
-
-                <div className={styles.pipelineGrid}>
-                  {PIPELINE_STEPS.map((step) => {
-                    const Icon = step.icon;
-                    const done = flags.pteroStep >= step.id;
-                    return (
-                      <div
-                        key={step.id}
-                        className={styles.pipeNode}
-                        data-done={done ? "true" : undefined}
-                      >
-                        <div className={styles.pipeIcon}>
-                          <Icon
-                            style={{
-                              width: "calc(var(--u) * 14)",
-                              height: "calc(var(--u) * 14)",
-                            }}
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <div className={styles.pipeTitle}>{step.title}</div>
-                        <div className={styles.pipeSub}>{step.sub}</div>
-                      </div>
-                    );
-                  })}
+                    4,000 BOLTs
+                  </span>
                 </div>
-              </div>
-
-              <div className={styles.tunnelResult}>
-                <div className={styles.urlCard}>
+                <div className={styles.planSpecs}>
                   <div>
-                    <div className={styles.layerKicker} style={{ color: "#86efac" }}>
-                      <ShieldCheck
-                        style={{ width: "calc(var(--u) * 12)", height: "calc(var(--u) * 12)" }}
-                      />
-                      {flags.tunnelLive
-                        ? "Live HTTPS Endpoint Emitted"
-                        : "Binding Cloudflare Zero Trust Edge..."}
-                    </div>
-                    <div className={styles.liveUrl} style={{ marginTop: "calc(var(--u) * 10)" }}>
-                      <Lock
-                        style={{
-                          width: "calc(var(--u) * 13)",
-                          height: "calc(var(--u) * 13)",
-                          flex: "none",
-                        }}
-                        aria-hidden="true"
-                      />
-                      <span>https://panel.yourhost.vertexnodes.net</span>
-                    </div>
+                    <div className={styles.specVal}>10 vCPU</div>
+                    <div className={styles.specLbl}>Ryzen 9</div>
                   </div>
-
-                  <div className={styles.routePills}>
-                    <span className={styles.routePill}>panel -&gt; http://localhost:80</span>
-                    <span className={styles.routePill}>node1 -&gt; http://localhost:8080</span>
-                    <span className={styles.routePill}>0 Public IPv4 Needed</span>
+                  <div>
+                    <div className={styles.specVal}>50 GB</div>
+                    <div className={styles.specLbl}>DDR4 RAM</div>
+                  </div>
+                  <div>
+                    <div className={styles.specVal}>400 GB</div>
+                    <div className={styles.specLbl}>NVMe SSD</div>
                   </div>
                 </div>
+                <div className={styles.planFoot}>
+                  <span>AMD Ryzen 9 5950X</span>
+                  <span className={flags.xlSelected ? styles.selectedState : undefined}>
+                    {flags.xlSelected ? "Selected" : "20 invites"}
+                  </span>
+                </div>
+              </div>
 
-                {!compact && (
-                  <div className={styles.logCard}>
-                    <div className={styles.logAccent}>[qemu-ga] Injecting Pterodactyl stack...</div>
-                    <div>[ok] nginx 1.24 + php8.3-fpm running</div>
-                    <div>[ok] mariadb 10.11 &amp; redis-server ready</div>
-                    <div>[ok] docker + wings daemon bound :8080</div>
-                    <div className={styles.logOk}>
-                      [cloudflared] Tunnel healthy · 4 edge conns
+              {!compact && (
+                <div className={styles.planCard}>
+                  <div className={styles.planTop}>
+                    <span className={styles.planName}>VPS Enterprise</span>
+                    <span className={styles.boltsCost}>
+                      <BoltMark
+                        style={{
+                          width: "calc(var(--u) * 11)",
+                          height: "calc(var(--u) * 11)",
+                          color: "#f59e0b",
+                        }}
+                      />
+                      8,000 BOLTs
+                    </span>
+                  </div>
+                  <div className={styles.planSpecs}>
+                    <div>
+                      <div className={styles.specVal}>16 vCPU</div>
+                      <div className={styles.specLbl}>Ryzen 9</div>
                     </div>
-                    <div className={styles.logOk}>
-                      [vertex] Admin credentials sent via Discord DM
+                    <div>
+                      <div className={styles.specVal}>96 GB</div>
+                      <div className={styles.specLbl}>DDR4 RAM</div>
+                    </div>
+                    <div>
+                      <div className={styles.specVal}>800 GB</div>
+                      <div className={styles.specLbl}>NVMe SSD</div>
                     </div>
                   </div>
-                )}
+                  <div className={styles.planFoot}>
+                    <span>40 invites · Cap tier</span>
+                    <span>Nested KVM</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className={styles.deploySplit}>
+              <div className={styles.subCard}>
+                <div className={styles.subLabel}>OS Template &amp; Datacenter</div>
+                <div className={styles.osList}>
+                  <div className={styles.osPill} data-selected="true">
+                    Ubuntu 24.04
+                    <span className={styles.osSub}>LTS Cloud-Init</span>
+                  </div>
+                  <div className={styles.osPill}>
+                    Debian 12
+                    <span className={styles.osSub}>Bookworm</span>
+                  </div>
+                  <div className={styles.osPill}>
+                    AlmaLinux 9
+                    <span className={styles.osSub}>Enterprise</span>
+                  </div>
+                </div>
+                <div className={styles.regionBar}>
+                  <span className={styles.regionLeft}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="https://flagcdn.com/de.svg"
+                      alt="Germany"
+                      className={styles.flagImg}
+                    />
+                    <span>Node DE-1 · Frankfurt</span>
+                  </span>
+                  <span className={styles.onlineTag}>
+                    <span className={styles.liveDot} aria-hidden="true" />
+                    Online
+                  </span>
+                </div>
+              </div>
+
+              <div className={styles.subCard}>
+                <div className={styles.planTop}>
+                  <span className={styles.subLabel}>Horizon Provisioning Queue</span>
+                  <span
+                    className={styles.queueStatus}
+                    data-done={flags.deployDone ? "true" : undefined}
+                  >
+                    {flags.deployDone ? "vps-xl-01 READY · 18.4s" : "PROVISIONING..."}
+                  </span>
+                </div>
+
+                <div className={styles.progressTrack}>
+                  <div className={styles.progressFill} />
+                </div>
+
+                <div className={styles.stepRows}>
+                  <div
+                    className={styles.stepRow}
+                    style={{ "--from": 0.28, "--to": 0.48 } as CSSProperties}
+                  >
+                    <CheckCircleIcon className={styles.stepCheck} aria-hidden="true" />
+                    <span>Order &amp; BOLTs authorized</span>
+                  </div>
+                  <div
+                    className={styles.stepRow}
+                    style={{ "--from": 0.44, "--to": 0.64 } as CSSProperties}
+                  >
+                    <CheckCircleIcon className={styles.stepCheck} aria-hidden="true" />
+                    <span>Ubuntu 24.04 cloned</span>
+                  </div>
+                  <div
+                    className={styles.stepRow}
+                    style={{ "--from": 0.58, "--to": 0.78 } as CSSProperties}
+                  >
+                    <CheckCircleIcon className={styles.stepCheck} aria-hidden="true" />
+                    <span>QEMU Guest Agent online</span>
+                  </div>
+                  <div
+                    className={styles.stepRow}
+                    style={{ "--from": 0.72, "--to": 0.9 } as CSSProperties}
+                  >
+                    <CheckCircleIcon className={styles.stepCheck} aria-hidden="true" />
+                    <span>sish Zero-IPv4 tunnel up</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ─── CHAPTER 2: 1-CLICK PTERODACTYL + CLOUDFLARE TUNNEL (PterodactylDeployCard DNA) ─── */}
+          <div
+            className={styles.panelLayer}
+            data-active={flags.tab === "apps"}
+            aria-hidden={flags.tab !== "apps"}
+          >
+            <div className={styles.layerHead}>
+              <div>
+                <div className={styles.layerSub}>QEMU Guest Agent · Zero-SSH Installer</div>
+                <div className={styles.layerTitle}>Pterodactyl Panel + Wings</div>
+              </div>
+              {!compact && <span className={styles.metaChip}>Vertex Managed DNS · Cloudflare Tunnel</span>}
+            </div>
+
+            <div className={styles.pipelineWrap}>
+              {!compact && (
+                <svg
+                  className={styles.pipelineSvg}
+                  viewBox="0 0 900 110"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path className={styles.pipelinePathBg} d="M 112 55 L 788 55" />
+                  <path
+                    className={styles.pipelinePath}
+                    d="M 112 55 L 788 55"
+                    pathLength={1}
+                  />
+                </svg>
+              )}
+
+              <div className={styles.pipelineGrid}>
+                {PTERO_STAGES.map((stage) => {
+                  const done = flags.pteroStep >= stage.id;
+                  const active = flags.pteroStep + 1 === stage.id && !flags.tunnelLive;
+                  return (
+                    <div
+                      key={stage.id}
+                      className={styles.pipeNode}
+                      data-done={done ? "true" : undefined}
+                      data-current={active ? "true" : undefined}
+                    >
+                      <div className={styles.pipeTop}>
+                        {done ? (
+                          <CheckCircleIcon className={styles.stageDoneIcon} aria-hidden="true" />
+                        ) : active ? (
+                          <ArrowPathIcon className={styles.stageActiveIcon} aria-hidden="true" />
+                        ) : (
+                          <ClockIcon className={styles.stageIdleIcon} aria-hidden="true" />
+                        )}
+                        <span className={styles.stageIdx}>0{stage.id}</span>
+                      </div>
+                      <div className={styles.pipeTitle}>{stage.title}</div>
+                      <div className={styles.pipeSub}>{stage.sub}</div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* ─── LAYER 3: ZERO-IPv4 SSH TERMINAL + LIVE TELEMETRY (Chapter 3) ─── */}
-            <div
-              className={styles.panelLayer}
-              data-active={flags.tab === "terminal"}
-              aria-hidden={flags.tab !== "terminal"}
-            >
-              <div className={styles.layerHead}>
-                <div>
-                  <div className={styles.layerKicker}>
-                    <Terminal
-                      style={{ width: "calc(var(--u) * 12)", height: "calc(var(--u) * 12)" }}
-                    />
-                    Step 03 · Instant Zero-IPv4 Access
-                  </div>
-                  <div className={styles.layerTitle}>Browser &amp; CLI SSH + Live Telemetry</div>
+            <div className={styles.tunnelResult}>
+              <div className={styles.credCard}>
+                <div className={styles.planTop}>
+                  <span className={styles.credHead}>Saved Panel Credentials</span>
+                  <span className={styles.onlineTag}>
+                    <span className={styles.liveDot} aria-hidden="true" />
+                    {flags.tunnelLive ? "Tunnel Active" : "Binding Edge..."}
+                  </span>
                 </div>
-                {!compact && (
-                  <span className={styles.layerBadge}>sish · tmate · sshx · noVNC</span>
-                )}
+
+                <div className={styles.credGrid}>
+                  <div className={styles.credRow}>
+                    <span className={styles.credLabel}>Panel URL</span>
+                    <span className={styles.credValAccent}>
+                      <LockClosedIcon className={styles.tinyIcon} aria-hidden="true" />
+                      https://panel.yourhost.vertexnodes.top
+                    </span>
+                  </div>
+                  <div className={styles.credSplit}>
+                    <div className={styles.credRow}>
+                      <span className={styles.credLabel}>Admin Email</span>
+                      <span className={styles.credVal}>admin@vertexnodes.top</span>
+                    </div>
+                    <div className={styles.credRow}>
+                      <span className={styles.credLabel}>Admin Password</span>
+                      <span className={styles.credVal}>••••••••••••</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={styles.routePills}>
+                  <span className={styles.routePill}>panel -&gt; http://localhost:80</span>
+                  <span className={styles.routePill}>wings -&gt; http://localhost:8080</span>
+                  <span className={styles.routePill}>0 public IPv4 required</span>
+                </div>
               </div>
 
-              <div className={styles.terminalLayout}>
-                <div className={styles.terminalBox}>
-                  <div className={styles.termBar}>
-                    <span style={{ color: "var(--p-muted)" }}>root@vtx-4821 (~)</span>
-                    <div className={styles.termBadges}>
-                      <span className={styles.sishBadge}>sish Relay</span>
-                      <span className={styles.repairBadge}>
-                        <Wrench
-                          style={{ width: "calc(var(--u) * 10)", height: "calc(var(--u) * 10)" }}
-                          aria-hidden="true"
-                        />
-                        tmate 1-Click Repair
-                      </span>
-                    </div>
+              {!compact && (
+                <div className={styles.logCard}>
+                  <div className={styles.logAccent}>[qemu-ga] Running Pterodactyl installer...</div>
+                  <div>[ok] nginx 1.24 + php8.3-fpm active</div>
+                  <div>[ok] mariadb 10.11 + redis-server ready</div>
+                  <div>[ok] docker + wings daemon bound :8080</div>
+                  <div className={styles.logOk}>
+                    [cloudflared] Tunnel connected · 4 edge nodes
                   </div>
+                  <div className={styles.logOk}>
+                    [vertex] Saved credentials synced to panel
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
 
-                  <div className={styles.termBody}>
-                    <div>
-                      <span className={styles.prompt}>$</span> ssh root@ssh.vertexnodes.top
-                    </div>
-                    <div className={styles.logAccent}>
-                      [sish] Tunneling via DE-1 edge -&gt; vtx-4821 (0 IPv4 ports exposed)
-                    </div>
-                    {flags.sshConnected && (
-                      <>
-                        <div>
-                          <span className={styles.prompt}>root@vtx-4821:~#</span> lscpu | grep
-                          &quot;Model name&quot;
-                        </div>
-                        <div style={{ color: "#cbd5e1" }}>
-                          Model name: AMD Ryzen 9 5950X 16-Core Processor
-                        </div>
-                        <div>
-                          <span className={styles.prompt}>root@vtx-4821:~#</span> systemctl
-                          is-active wings cloudflared
-                        </div>
-                        <div className={styles.logOk}>active · active</div>
-                        <div>
-                          <span className={styles.prompt}>root@vtx-4821:~#</span>
-                          <span className={styles.cursor} aria-hidden="true" />
-                        </div>
-                      </>
-                    )}
+          {/* ─── CHAPTER 3: ZERO-IPv4 SSH + LIVE TELEMETRY (ServerDetailsBlock + ServerTerminalBlock DNA) ─── */}
+          <div
+            className={styles.panelLayer}
+            data-active={flags.tab === "terminal"}
+            aria-hidden={flags.tab !== "terminal"}
+          >
+            {/* Authentic 4-Cell ServerDetailsBlock StatRow */}
+            <div className={styles.statRow}>
+              <div className={styles.statCell}>
+                <span className={styles.statLabel}>State</span>
+                <span className={styles.statValRow}>
+                  <span className={styles.liveDotLg} aria-hidden="true" />
+                  Running
+                </span>
+              </div>
+              <div className={styles.statCell}>
+                <span className={styles.statLabel}>CPU</span>
+                <span className={styles.statVal}>14.2%</span>
+              </div>
+              <div className={styles.statCell}>
+                <span className={styles.statLabel}>Memory</span>
+                <span className={styles.statVal}>
+                  11.8 <span className={styles.statSub}>/ 50 GB</span>
+                </span>
+              </div>
+              <div className={styles.statCell}>
+                <span className={styles.statLabel}>Uptime</span>
+                <span className={styles.statVal}>
+                  14d <span className={styles.statSub}>06h</span>
+                </span>
+              </div>
+            </div>
+
+            <div className={styles.terminalLayout}>
+              {/* ServerTerminalBlock Zero-IPv4 SSH & tmate.io well */}
+              <div className={styles.terminalBox}>
+                <div className={styles.termBar}>
+                  <span className={styles.termTitle}>
+                    <CommandLineIcon className={styles.tinyIcon} aria-hidden="true" />
+                    Zero-IPv4 SSH &amp; tmate.io
+                  </span>
+                  <div className={styles.termTags}>
+                    <span className={styles.sishTag}>sish Relay</span>
+                    <span className={styles.tmateTag}>tmate.io Ready</span>
                   </div>
                 </div>
 
-                <div className={styles.telemetryCol}>
-                  <div className={styles.heartbeatCard}>
-                    <div className={styles.heartbeatLeft}>
-                      <span className={styles.heartbeat} aria-hidden="true" />
+                <div className={styles.sshCommandRow}>
+                  <span className={styles.sshCmd}>ssh root@ssh.vertexnodes.top</span>
+                  <span className={styles.copyChip}>Copy SSH</span>
+                </div>
+
+                <div className={styles.termBody}>
+                  <div className={styles.logAccent}>
+                    [sish] Tunneling via DE-1 edge -&gt; vps-xl-01 (0 IPv4 ports exposed)
+                  </div>
+                  {flags.sshConnected && (
+                    <>
                       <div>
-                        <div
-                          style={{
-                            fontWeight: 700,
-                            fontSize: "calc(var(--u) * 12.5)",
-                            color: "#bbf7d0",
-                          }}
-                        >
-                          ONLINE · Heartbeat 12ms
-                        </div>
-                        <div
-                          style={{
-                            fontFamily: "var(--font-mono)",
-                            fontSize: "calc(var(--u) * 9.8)",
-                            color: "#86efac",
-                          }}
-                        >
-                          uptime 14d 06h · KVM healthy
-                        </div>
+                        <span className={styles.prompt}>root@vps-xl-01:~#</span> lscpu | grep
+                        &quot;Model name&quot;
                       </div>
-                    </div>
-                    <Activity
-                      style={{
-                        width: "calc(var(--u) * 16)",
-                        height: "calc(var(--u) * 16)",
-                        color: "#86efac",
-                      }}
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <div className={styles.sparkCard}>
-                    <div className={styles.sparkHead}>
-                      <span className={styles.sparkName}>CPU · 10 vCPU Ryzen 9</span>
-                      <span className={styles.sparkVal}>14.2%</span>
-                    </div>
-                    <svg className={styles.sparkSvg} viewBox="0 0 240 42" aria-hidden="true">
-                      <path
-                        className={styles.sparkPath}
-                        stroke="#3b82f6"
-                        pathLength={1}
-                        d="M 2 32 L 26 28 L 52 30 L 76 22 L 104 25 L 130 16 L 158 20 L 186 14 L 214 18 L 238 15"
-                      />
-                    </svg>
-                  </div>
-
-                  <div className={styles.sparkCard}>
-                    <div className={styles.sparkHead}>
-                      <span className={styles.sparkName}>RAM · DDR4 ECC</span>
-                      <span className={styles.sparkVal}>11.8 / 50 GB</span>
-                    </div>
-                    <svg className={styles.sparkSvg} viewBox="0 0 240 42" aria-hidden="true">
-                      <path
-                        className={styles.sparkPath}
-                        stroke="#22c55e"
-                        pathLength={1}
-                        d="M 2 34 L 30 33 L 64 29 L 96 26 L 132 24 L 166 23 L 204 22 L 238 22"
-                      />
-                    </svg>
-                  </div>
-
-                  {!compact && (
-                    <div className={styles.sparkCard}>
-                      <div className={styles.sparkHead}>
-                        <span className={styles.sparkName}>Tunnel I/O · Zero-IPv4</span>
-                        <span className={styles.sparkVal}>48.6 ↓ / 22.1 ↑ Mbps</span>
+                      <div className={styles.termMuted}>
+                        Model name: AMD Ryzen 9 5950X 16-Core Processor
                       </div>
-                      <svg className={styles.sparkSvg} viewBox="0 0 240 42" aria-hidden="true">
-                        <path
-                          className={styles.sparkPath}
-                          stroke="#f59e0b"
-                          pathLength={1}
-                          d="M 2 34 L 24 24 L 48 28 L 74 14 L 100 22 L 128 18 L 156 10 L 184 20 L 212 16 L 238 19"
-                        />
-                      </svg>
-                    </div>
+                      <div>
+                        <span className={styles.prompt}>root@vps-xl-01:~#</span> systemctl
+                        is-active wings cloudflared
+                      </div>
+                      <div className={styles.logOk}>active · active</div>
+                      <div>
+                        <span className={styles.prompt}>root@vps-xl-01:~#</span>
+                        <span className={styles.cursor} aria-hidden="true" />
+                      </div>
+                    </>
                   )}
                 </div>
+              </div>
+
+              {/* Chart.js-modeled CPU & Memory Area Telemetry Cards */}
+              <div className={styles.telemetryCol}>
+                <div className={styles.chartCard}>
+                  <div className={styles.chartHead}>
+                    <span className={styles.chartName}>CPU · 10 vCPU Ryzen 9</span>
+                    <span className={styles.chartVal}>14.2%</span>
+                  </div>
+                  <svg className={styles.sparkSvg} viewBox="0 0 240 48" aria-hidden="true">
+                    <path
+                      className={styles.sparkAreaBlue}
+                      d="M 2 48 L 2 34 L 28 30 L 54 32 L 80 24 L 108 27 L 136 18 L 164 22 L 192 16 L 218 20 L 238 17 L 238 48 Z"
+                    />
+                    <path
+                      className={styles.sparkPath}
+                      stroke="#3b82f6"
+                      pathLength={1}
+                      d="M 2 34 L 28 30 L 54 32 L 80 24 L 108 27 L 136 18 L 164 22 L 192 16 L 218 20 L 238 17"
+                    />
+                  </svg>
+                </div>
+
+                <div className={styles.chartCard}>
+                  <div className={styles.chartHead}>
+                    <span className={styles.chartName}>Memory · DDR4 ECC</span>
+                    <span className={styles.chartVal}>11.8 / 50 GB</span>
+                  </div>
+                  <svg className={styles.sparkSvg} viewBox="0 0 240 48" aria-hidden="true">
+                    <path
+                      className={styles.sparkAreaEmerald}
+                      d="M 2 48 L 2 36 L 32 35 L 66 31 L 98 28 L 134 26 L 168 25 L 204 24 L 238 24 L 238 48 Z"
+                    />
+                    <path
+                      className={styles.sparkPath}
+                      stroke="#10b981"
+                      pathLength={1}
+                      d="M 2 36 L 32 35 L 66 31 L 98 28 L 134 26 L 168 25 L 204 24 L 238 24"
+                    />
+                  </svg>
+                </div>
+
+                {!compact && (
+                  <div className={styles.networkWell}>
+                    <div className={styles.netRow}>
+                      <span className={styles.netLbl}>Access rail</span>
+                      <span className={styles.netVal}>sish · tmate · noVNC</span>
+                    </div>
+                    <div className={styles.netRow}>
+                      <span className={styles.netLbl}>Guest agent</span>
+                      <span className={styles.logOk}>Heartbeat 12ms</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

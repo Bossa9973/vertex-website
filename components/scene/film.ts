@@ -10,23 +10,26 @@ export const CHAPTERS = ["intro", "deploy", "pterodactyl", "terminal"] as const;
 export type Chapter = (typeof CHAPTERS)[number];
 export const LAST = CHAPTERS.length - 1;
 
-/** Screens of scroll: hero rise, brief hold, each chapter transition + hold, and exit into page. */
-export const SCROLL = { intro: 0.85, rest: 0.3, chapter: 0.95, exit: 0.85 } as const;
+/**
+ * Tightened 3.4-screen scroll runway:
+ * 0.48 (intro) + 0.12 (rest) + 3 * 0.45 (chapters) + 0.45 (exit) + 1 = 3.40 screens.
+ */
+export const SCROLL = { intro: 0.48, rest: 0.12, chapter: 0.45, exit: 0.45 } as const;
 
 /** Portion of each chapter's scroll slice spent animating; the remaining 30% holds at rest. */
 const MOVING = 0.7;
 
 /** Maximum playback velocity in chapters/second regardless of scroll flick speed. */
-export const MAX_RATE = 2.2;
+export const MAX_RATE = 2.6;
 
 export type Camera = { x: number; y: number; zoom: number };
 
 /** Subtle camera framing per chapter in desktop 1196×700 design space. */
 const CAMERA: Record<Chapter, Camera> = {
   intro: { x: 598, y: 350, zoom: 1.0 },
-  deploy: { x: 598, y: 344, zoom: 1.02 },
-  pterodactyl: { x: 604, y: 352, zoom: 1.01 },
-  terminal: { x: 598, y: 350, zoom: 1.02 },
+  deploy: { x: 598, y: 346, zoom: 1.015 },
+  pterodactyl: { x: 602, y: 352, zoom: 1.01 },
+  terminal: { x: 598, y: 350, zoom: 1.015 },
 };
 
 /** Portrait mobile camera framing in 460×706 design space. */
@@ -64,7 +67,7 @@ export function restAt(chapter: number): number {
   );
 }
 
-/** Total height of the pinned scene container in viewport screens (`100svh` units). */
+/** Total height of the pinned scene container in viewport screens (`100svh` units = 3.4). */
 export const SCENE_SCREENS =
   SCROLL.intro + SCROLL.rest + LAST * SCROLL.chapter + SCROLL.exit + 1;
 
@@ -90,27 +93,17 @@ export function flagsAt(p: number) {
   const chapter = Math.min(LAST, Math.floor(p + 0.55));
   const tab: PanelTab = p < 1.45 ? "deploy" : p < 2.45 ? "apps" : "terminal";
   const pteroStep =
-    p >= 1.88
-      ? 5
-      : p >= 1.72
-        ? 4
-        : p >= 1.56
-          ? 3
-          : p >= 1.4
-            ? 2
-            : p >= 1.24
-              ? 1
-              : 0;
+    p >= 1.84 ? 4 : p >= 1.62 ? 3 : p >= 1.4 ? 2 : p >= 1.2 ? 1 : 0;
 
   return {
     chapter,
     tab,
     xlSelected: p >= 0.35,
-    deployDone: p >= 0.9,
+    deployDone: p >= 0.88,
     pteroStep,
-    tunnelLive: p >= 1.88,
-    sshConnected: p >= 2.42,
-    telemetryLive: p >= 2.72,
+    tunnelLive: p >= 1.84,
+    sshConnected: p >= 2.38,
+    telemetryLive: p >= 2.68,
   };
 }
 

@@ -11,7 +11,10 @@
     "check": "next typegen && eslint && tsc --noEmit"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "@number-flow/react": "^0.6.2",
     "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
     "geist": "^1.7.2",
     "lucide-react": "^0.511.0",
     "next": "16.3.4",

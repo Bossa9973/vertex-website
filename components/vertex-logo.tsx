@@ -23,17 +23,21 @@ export function VertexMark({
   );
 }
 
-export function VertexBoltIcon({
+/** Authentic BOLTs currency mark using the Vertex geometric V path with currentColor */
+export function BoltMark({
   className,
   ...props
 }: ComponentProps<"svg">) {
   return (
     <VertexMark
-      className={cn("h-4 w-4 text-bolts", className)}
+      className={cn("h-4 w-4 text-amber-400", className)}
       {...props}
     />
   );
 }
+
+/** Backward-compatible alias for existing subpages */
+export const VertexBoltIcon = BoltMark;
 
 export function VertexLogo({
   compact = false,
@@ -44,18 +48,12 @@ export function VertexLogo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <span
-        className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-accent text-accent-contrast shadow-[0_0_24px_-4px_var(--v-glow-primary)] transition-transform duration-200 group-hover:scale-105"
-        aria-hidden="true"
-      >
-        <VertexMark className="h-4 w-4" />
-      </span>
-      <span className="flex items-baseline gap-1.5 leading-none tracking-[-0.03em]">
-        <span className="text-[15.5px] font-semibold text-current">Vertex</span>
-        {!compact && (
-          <span className="text-[15.5px] font-normal opacity-65">Nodes</span>
-        )}
-      </span>
+      <VertexMark className="h-[18px] w-[20px] text-white" />
+      {!compact && (
+        <span className="text-[15px] font-semibold leading-none tracking-[-0.03em] text-white">
+          Vertex
+        </span>
+      )}
     </span>
   );
 }

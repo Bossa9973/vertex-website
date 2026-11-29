@@ -63,7 +63,7 @@ const TABS: readonly {
 
 const EMBED_SNIPPET = `<div id="cloud-vps-store"></div>
 <script
-  src="https://vertexnodes.net/storefront/embed.js"
+  src="https://vertexnodes.top/storefront/embed.js"
   data-store="your-brand-slug"
   data-theme="auto"
   async
@@ -164,8 +164,8 @@ export function StorefrontPreviews() {
             <div className="ml-2 flex items-center gap-1.5 rounded-capsule border border-line bg-plate px-3 py-1 font-mono text-[11px] text-muted">
               <Globe className="h-3 w-3 text-accent" aria-hidden="true" />
               <span>
-                {activeTab === "pay-link" && "https://vertexnodes.net/pay/9f4c2a1e-8b3d"}
-                {activeTab === "hosted-store" && "https://vertexnodes.net/store/nova-compute"}
+                {activeTab === "pay-link" && "https://vertexnodes.top/pay/9f4c2a1e-8b3d"}
+                {activeTab === "hosted-store" && "https://vertexnodes.top/store/nova-compute"}
                 {activeTab === "embed-widget" && "https://yourbrand.io/vps-hosting (Shadow DOM)"}
                 {activeTab === "mini-panel" && "https://panel.yourbrand.io/vm?token=vmp_live_84k2..."}
               </span>

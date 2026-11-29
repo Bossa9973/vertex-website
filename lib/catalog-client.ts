@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   FALLBACK_CATALOG,
-  VERTEX_LINKS,
   type VertexCatalogResponse,
 } from "./vertex-data";
 
@@ -16,6 +15,11 @@ export interface CatalogResult {
 }
 
 const DEFAULT_TIMEOUT_MS = 5000;
+const CACHE_TTL_MS = 15_000;
+const CATALOG_PROXY_PATH = "/api/catalog";
+
+let inflightRequest: Promise<CatalogResult> | null = null;
+let cachedEntry: { result: CatalogResult; expiresAt: number } | null = null;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -32,23 +36,12 @@ function isValidCatalogPayload(payload: unknown): payload is VertexCatalogRespon
   );
 }
 
-/**
- * Fetches live plans, nodes, templates, and platform status from GET /api/public/catalog
- * with a strict timeout and safe fallback to static canonical data.
- */
-export async function fetchVertexCatalog(options?: {
-  timeoutMs?: number;
-  signal?: AbortSignal;
-}): Promise<CatalogResult> {
-  const timeoutMs = options?.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+async function requestCatalogOnce(timeoutMs: number): Promise<CatalogResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  const onExternalAbort = () => controller.abort();
-  options?.signal?.addEventListener("abort", onExternalAbort, { once: true });
-
   try {
-    const response = await fetch(VERTEX_LINKS.catalogApi, {
+    const response = await fetch(CATALOG_PROXY_PATH, {
       method: "GET",
       headers: { Accept: "application/json" },
       cache: "no-store",
@@ -56,15 +49,18 @@ export async function fetchVertexCatalog(options?: {
     });
 
     if (!response.ok) {
-      throw new Error(`Catalog API returned HTTP ${response.status}`);
+      throw new Error(`Catalog proxy returned HTTP ${response.status}`);
     }
 
     const json: unknown = await response.json();
     if (!isValidCatalogPayload(json)) {
-      throw new Error("Catalog API returned unexpected schema");
+      throw new Error("Catalog proxy returned unexpected schema");
     }
 
-    const merged: VertexCatalogResponse = {
+    const rawSource = isRecord(json) ? json.source : undefined;
+    const source: CatalogSource = rawSource === "live" ? "live" : "fallback";
+
+    const data: VertexCatalogResponse = {
       platform_plans:
         json.platform_plans.length > 0
           ? json.platform_plans
@@ -81,14 +77,14 @@ export async function fetchVertexCatalog(options?: {
       meta: json.meta,
     };
 
-    return { data: merged, source: "live", error: null };
+    return { data, source, error: null };
   } catch (err) {
     const message =
       err instanceof Error
         ? err.name === "AbortError"
           ? "Catalog request timed out"
           : err.message
-        : "Unable to reach Vertex catalog API";
+        : "Unable to reach Vertex catalog endpoint";
 
     return {
       data: FALLBACK_CATALOG,
@@ -97,8 +93,41 @@ export async function fetchVertexCatalog(options?: {
     };
   } finally {
     clearTimeout(timer);
-    options?.signal?.removeEventListener("abort", onExternalAbort);
   }
+}
+
+/**
+ * Fetches plans, nodes, templates, and platform status from the resilient server proxy
+ * GET /api/catalog (which always returns HTTP 200) and deduplicates concurrent callers
+ * via a module-level in-flight promise and short TTL cache.
+ */
+export async function fetchVertexCatalog(options?: {
+  timeoutMs?: number;
+  signal?: AbortSignal;
+  force?: boolean;
+}): Promise<CatalogResult> {
+  const timeoutMs = options?.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const force = options?.force ?? false;
+
+  if (!force && cachedEntry && Date.now() < cachedEntry.expiresAt) {
+    return cachedEntry.result;
+  }
+
+  if (!inflightRequest) {
+    inflightRequest = requestCatalogOnce(timeoutMs)
+      .then((result) => {
+        cachedEntry = {
+          result,
+          expiresAt: Date.now() + CACHE_TTL_MS,
+        };
+        return result;
+      })
+      .finally(() => {
+        inflightRequest = null;
+      });
+  }
+
+  return inflightRequest;
 }
 
 export interface UseVertexCatalogState {
@@ -111,8 +140,9 @@ export interface UseVertexCatalogState {
 }
 
 /**
- * React hook for client components (/plans, /status, homepage stock pills) that
- * immediately renders fallback data (zero layout shift) and hydrates with live API data.
+ * React hook for client components (/plans, /status, homepage capacity & deploy console)
+ * that immediately renders fallback data (zero layout shift) and shares a single deduplicated
+ * /api/catalog fetch across all mounted consumers.
  */
 export function useVertexCatalog(options?: {
   timeoutMs?: number;
@@ -126,21 +156,12 @@ export function useVertexCatalog(options?: {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
 
   const loadCatalog = useCallback(
-    async (markLoading: boolean) => {
-      abortRef.current?.abort();
-      const controller = new AbortController();
-      abortRef.current = controller;
+    async (markLoading: boolean, force: boolean) => {
       if (markLoading) setLoading(true);
 
-      const result = await fetchVertexCatalog({
-        timeoutMs,
-        signal: controller.signal,
-      });
-
-      if (controller.signal.aborted) return;
+      const result = await fetchVertexCatalog({ timeoutMs, force });
 
       setData(result.data);
       setSource(result.source);
@@ -151,19 +172,14 @@ export function useVertexCatalog(options?: {
     [timeoutMs],
   );
 
-  const refresh = useCallback(() => loadCatalog(true), [loadCatalog]);
+  const refresh = useCallback(() => loadCatalog(true, true), [loadCatalog]);
 
   useEffect(() => {
     let active = true;
-    const controller = new AbortController();
-    abortRef.current = controller;
 
     const run = async () => {
-      const result = await fetchVertexCatalog({
-        timeoutMs,
-        signal: controller.signal,
-      });
-      if (!active || controller.signal.aborted) return;
+      const result = await fetchVertexCatalog({ timeoutMs, force: false });
+      if (!active) return;
       setData(result.data);
       setSource(result.source);
       setError(result.error);
@@ -176,20 +192,27 @@ export function useVertexCatalog(options?: {
     if (!pollIntervalMs || pollIntervalMs <= 0) {
       return () => {
         active = false;
-        controller.abort();
       };
     }
 
     const id = window.setInterval(() => {
-      void loadCatalog(false);
+      void fetchVertexCatalog({ timeoutMs, force: true }).then((result) => {
+        if (!active) return;
+        setData(result.data);
+        setSource(result.source);
+        setError(result.error);
+        setLastUpdatedAt(
+          result.data.meta.generated_at || new Date().toISOString(),
+        );
+        setLoading(false);
+      });
     }, pollIntervalMs);
 
     return () => {
       active = false;
       window.clearInterval(id);
-      controller.abort();
     };
-  }, [timeoutMs, pollIntervalMs, loadCatalog]);
+  }, [timeoutMs, pollIntervalMs]);
 
   return { data, source, loading, error, lastUpdatedAt, refresh };
 }

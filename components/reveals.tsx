@@ -2,44 +2,51 @@
 
 import { useEffect } from "react";
 
+let activeInstances = 0;
+
 /**
- * Progressive-enhancement scroll reveal observer.
- * Marks [data-reveal] elements with data-revealed & data-shown once they enter
- * the viewport. Without JS or under prefers-reduced-motion, everything stays visible.
+ * Eon zero-flicker multipage reveal observer.
+ * Marks [data-reveal] elements with data-shown the first time they enter the viewport.
+ * Elements already on screen are shown before the root opts into [data-reveals],
+ * and a MutationObserver automatically adopts new elements after Next.js route changes.
  */
 export function Reveals() {
   useEffect(() => {
     const root = document.documentElement;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    activeInstances += 1;
+    if (activeInstances > 1) {
+      return () => {
+        activeInstances = Math.max(0, activeInstances - 1);
+      };
     }
 
-    const reveal = (element: Element) => {
-      element.setAttribute("data-revealed", "");
+    const show = (element: Element) => {
       element.setAttribute("data-shown", "");
+      element.setAttribute("data-revealed", "");
     };
 
-    const observer = new IntersectionObserver(
+    const watch = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          reveal(entry.target);
-          observer.unobserve(entry.target);
+          show(entry.target);
+          watch.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -12% 0px" },
     );
 
     const adopt = (scope: ParentNode) => {
-      const nodes = scope.querySelectorAll(
-        "[data-reveal]:not([data-revealed]):not([data-shown])",
-      );
-      for (const element of nodes) {
+      for (const element of scope.querySelectorAll(
+        "[data-reveal]:not([data-shown])",
+      )) {
         const box = element.getBoundingClientRect();
-        if (box.top < window.innerHeight * 0.9 && box.bottom > 0) {
-          reveal(element);
+        if (box.top < window.innerHeight * 0.88 && box.bottom > 0) {
+          show(element);
         } else {
-          observer.observe(element);
+          watch.observe(element);
         }
       }
     };
@@ -48,24 +55,23 @@ export function Reveals() {
     root.setAttribute("data-reveals", "");
 
     let frame = 0;
-    const mutationObserver = new MutationObserver(() => {
+    const added = new MutationObserver(() => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         adopt(document);
       });
     });
-
-    mutationObserver.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
+    added.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      mutationObserver.disconnect();
-      root.removeAttribute("data-reveals");
+      watch.disconnect();
+      added.disconnect();
+      activeInstances = Math.max(0, activeInstances - 1);
+      if (activeInstances === 0) {
+        root.removeAttribute("data-reveals");
+      }
     };
   }, []);
 

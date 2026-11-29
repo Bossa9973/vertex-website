@@ -17,7 +17,7 @@
   );
   --w: calc(var(--h) * 1.7086);
   --top: calc(var(--above) + (100svh - var(--above) - var(--below) - var(--h)) / 2);
-  --start: max(63svh, 490px);
+  --start: max(64svh, 496px);
 
   position: sticky;
   top: 0;
@@ -32,7 +32,7 @@
   z-index: -2;
 }
 
-/* Seamless fade into var(--v-ground) over the final SCROLL.exit screens. */
+/* Smooth fade into var(--v-ground) over the final SCROLL.exit screens. */
 .dusk {
   position: absolute;
   inset: 0;
@@ -45,7 +45,7 @@
 /* Chapter 0 Hero Copy — drifts up and fades smoothly as the Vertex Panel window rises. */
 .copy {
   position: absolute;
-  top: calc(var(--nav-height) + clamp(24px, 6.2svh, 76px));
+  top: calc(var(--nav-height) + clamp(22px, 5.6svh, 68px));
   left: 50%;
   z-index: 2;
   display: flex;
@@ -64,88 +64,50 @@
   pointer-events: none;
 }
 
-@property --beam {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.chip {
-  position: relative;
+/* Calm translucent glass live-node status bar (no spinning conic border-beam) */
+.statusLink {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
+  height: 32px;
   margin-bottom: 18px;
   padding: 0 14px;
-  border-radius: var(--radius-capsule);
-  color: var(--v-text);
-  font-size: 13px;
-  font-weight: 550;
+  border-radius: 10px;
+  color: rgb(244 244 246 / 0.85);
+  font-size: 12.5px;
+  font-weight: 500;
   letter-spacing: -0.008em;
-  background: color-mix(in srgb, var(--v-plate) 82%, transparent);
-  box-shadow: inset 0 0 0 1px var(--v-line-strong);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition:
     background-color 200ms var(--ease-out),
-    border-color 200ms var(--ease-out);
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
 }
 
-.chip::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--beam),
-    transparent 0deg,
-    transparent 245deg,
-    var(--v-accent) 320deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  pointer-events: none;
+.statusLink:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(59 130 246 / 0.45);
+  color: #ffffff;
 }
 
-.chip:hover {
-  background: var(--v-surface);
-}
-
-.chipDot {
+.statusDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--v-success);
-  box-shadow: 0 0 10px var(--v-success);
+  background: #10b981;
+  box-shadow: 0 0 8px rgb(16 185 129 / 0.7);
   flex: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .chip::before {
-    animation: beam 4.8s linear infinite;
-  }
-}
-
-@keyframes beam {
-  to {
-    --beam: 360deg;
-  }
-}
-
 .title {
-  max-width: 16em;
-  font-size: var(--text-display);
-  font-weight: 650;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  max-width: 18em;
+  font-size: clamp(2.15rem, 1.3rem + 2.55vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -155,14 +117,11 @@
 }
 
 .word[data-line="1"] {
-  color: var(--v-text);
+  color: #f4f4f6;
 }
 
 .word[data-line="2"] {
-  background-image: linear-gradient(120deg, var(--v-accent) 0%, var(--v-accent-soft) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: rgb(244 244 246 / 0.62);
 }
 
 .break {
@@ -190,7 +149,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .primary,
@@ -198,11 +157,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 46px;
+  height: 44px;
   padding-inline: 22px;
-  border-radius: var(--radius-capsule);
-  font-size: 14.5px;
+  border-radius: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.012em;
   transition:
@@ -213,26 +171,27 @@
 }
 
 .primary {
-  background: var(--v-accent);
-  color: var(--v-accent-contrast);
-  box-shadow: 0 12px 32px -10px var(--v-glow-primary);
+  background: linear-gradient(to top, #3b82f6, #2563eb);
+  border: 1px solid rgb(59 130 246 / 0.85);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -10px rgb(30 64 175 / 0.85);
 }
 
 .primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.09);
 }
 
 .secondary {
-  background: color-mix(in srgb, var(--v-plate) 84%, transparent);
-  color: var(--v-text);
-  border: 1px solid var(--v-line-strong);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgb(23 23 23 / 0.82);
+  color: #f4f4f6;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .secondary:hover {
-  background: var(--v-surface);
-  border-color: var(--v-accent);
+  background: rgb(38 38 38 / 0.85);
+  border-color: rgb(255 255 255 / 0.25);
 }
 
 .primary:active,
@@ -281,9 +240,9 @@
   display: grid;
   justify-items: center;
   color: var(--v-text);
-  font-size: clamp(0.92rem, 0.86rem + 0.28vw, 1.08rem);
-  font-weight: 550;
-  letter-spacing: -0.018em;
+  font-size: clamp(0.92rem, 0.86rem + 0.28vw, 1.06rem);
+  font-weight: 500;
+  letter-spacing: -0.016em;
   text-align: center;
 }
 
@@ -345,32 +304,32 @@
 
 .steps button[data-on]::before {
   width: 24px;
-  background: var(--v-accent);
+  background: #3b82f6;
 }
 
 /* Entrance choreography only when reduced motion is NOT requested */
 @media (prefers-reduced-motion: no-preference) {
-  .chip,
+  .statusLink,
   .lede,
   .actions {
     animation: rise 900ms var(--ease-emphasized) backwards;
   }
 
   .lede {
-    animation-delay: 0.28s;
+    animation-delay: 0.24s;
   }
 
   .actions {
-    animation-delay: 0.38s;
+    animation-delay: 0.34s;
   }
 
   .word {
-    animation: word 950ms var(--ease-emphasized) backwards;
-    animation-delay: calc(0.06s + var(--i) * 0.045s);
+    animation: word 900ms var(--ease-emphasized) backwards;
+    animation-delay: calc(0.05s + var(--i) * 0.04s);
   }
 
   .frame > * {
-    animation: lift 1200ms var(--ease-emphasized) 0.22s backwards;
+    animation: lift 1100ms var(--ease-emphasized) 0.18s backwards;
   }
 }
 
@@ -413,9 +372,9 @@
     top: calc(var(--nav-height) + 18px);
   }
 
-  .chip {
+  .statusLink {
     margin-bottom: 14px;
-    font-size: 12px;
+    font-size: 11.5px;
   }
 
   .actions {
@@ -424,8 +383,8 @@
 
   .primary,
   .secondary {
-    height: 44px;
+    height: 42px;
     padding-inline: 18px;
-    font-size: 14px;
+    font-size: 13.5px;
   }
 }

@@ -1,24 +1,32 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useVertexCatalog } from "@/lib/catalog-client";
 import { cn } from "@/lib/utils";
 import { SITE_NAV_LINKS, VERTEX_LINKS } from "@/lib/vertex-data";
-import { ThemeSwitcher } from "./theme-switcher";
 import { VertexLogo } from "./vertex-logo";
-import styles from "./site-nav.module.css";
 
 export function SiteNav() {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const open = openForPath === pathname;
+  const { data } = useVertexCatalog();
+
+  const totalNodes = data.nodes.length;
+  const operationalNodes = data.nodes.filter(
+    (node) => node.status === "operational",
+  ).length;
+  const isMaintenance =
+    Boolean(data.meta.maintenance) || data.meta.status === "maintenance";
 
   const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
     setOpenForPath((prevPath) => {
       const currentlyOpen = prevPath === pathname;
-      const shouldOpen = typeof next === "function" ? next(currentlyOpen) : next;
+      const shouldOpen =
+        typeof next === "function" ? next(currentlyOpen) : next;
       return shouldOpen ? pathname : null;
     });
   };
@@ -33,17 +41,22 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className={styles.nav} data-open={open ? "true" : undefined}>
-      <div className={styles.bar}>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#050506]/85 backdrop-blur-xl">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        {/* Left: Bare Vertex Logo */}
         <Link
           href="/"
           aria-label="Vertex Nodes home"
-          className="group inline-flex shrink-0 items-center rounded-inset text-text focus-visible:outline-accent"
+          className="inline-flex shrink-0 items-center rounded-lg py-1 text-white transition-opacity hover:opacity-85"
         >
           <VertexLogo />
         </Link>
 
-        <nav aria-label="Primary" className={styles.desktopLinks}>
+        {/* Center: 6 Clean Navigation Links */}
+        <nav
+          aria-label="Primary"
+          className="hidden h-full items-center gap-1 lg:flex"
+        >
           {SITE_NAV_LINKS.map((link) => {
             const active =
               pathname === link.href ||
@@ -54,10 +67,10 @@ export function SiteNav() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-capsule px-3.5 py-1.5 text-[14px] font-medium tracking-[-0.01em] transition-colors",
+                  "inline-flex h-full items-center border-b-2 px-3 text-sm font-medium transition-colors",
                   active
-                    ? "bg-surface text-text shadow-[inset_0_0_0_1px_var(--v-line-strong)]"
-                    : "text-muted hover:bg-surface/65 hover:text-text",
+                    ? "border-white text-white"
+                    : "border-transparent text-neutral-400 hover:text-white",
                 )}
               >
                 {link.label}
@@ -66,17 +79,44 @@ export function SiteNav() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <ThemeSwitcher align="right" />
+        {/* Right: Quiet Live Node Pill + Plain Sign in + Cobalt Open Panel */}
+        <div className="flex shrink-0 items-center gap-3.5">
+          <Link
+            href="/status"
+            aria-label={`${operationalNodes} of ${totalNodes} nodes online`}
+            className="hidden items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0d0e11] px-2.5 py-1.5 text-xs text-neutral-300 transition-colors hover:border-white/20 hover:text-white sm:inline-flex"
+          >
+            <span
+              className={cn(
+                "h-1.5 w-1.5 rounded-full",
+                isMaintenance ? "bg-amber-500" : "bg-emerald-500",
+              )}
+              aria-hidden="true"
+            />
+            <span className="font-mono tabular-nums text-white">
+              {operationalNodes}/{totalNodes}
+            </span>
+            <span className="text-neutral-400">
+              {isMaintenance ? "maintenance" : "online"}
+            </span>
+          </Link>
+
+          <a
+            href={VERTEX_LINKS.panelLogin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden text-sm font-medium text-neutral-300 transition-colors hover:text-white sm:inline-flex"
+          >
+            Sign in
+          </a>
 
           <a
             href={VERTEX_LINKS.panel}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-capsule bg-accent px-4 text-[13.5px] font-semibold text-accent-contrast shadow-[0_0_24px_-6px_var(--v-glow-primary)] transition-all hover:brightness-110 active:scale-[0.98] sm:inline-flex"
+            className="panel-cta hidden h-9 items-center justify-center rounded-xl px-4 text-sm font-medium transition-all hover:brightness-110 active:scale-[0.98] sm:inline-flex"
           >
-            <span>Open Panel</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            Open Panel
           </a>
 
           <button
@@ -85,15 +125,12 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="mobile-site-drawer"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className={cn(
-              styles.menuButton,
-              "h-9 w-9 cursor-pointer items-center justify-center rounded-capsule border border-line bg-plate/80 text-text backdrop-blur-md transition-colors hover:border-line-strong",
-            )}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/[0.12] bg-[#0d0e11] text-neutral-200 transition-colors hover:border-white/25 hover:text-white lg:hidden"
           >
             {open ? (
-              <X className="h-4 w-4" aria-hidden="true" />
+              <XMarkIcon className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Bars3Icon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -103,9 +140,12 @@ export function SiteNav() {
       {open && (
         <div
           id="mobile-site-drawer"
-          className="border-b border-line bg-plate/95 px-5 pt-3 pb-6 shadow-2xl backdrop-blur-2xl"
+          className="border-t border-white/[0.08] bg-[#050506]/95 px-5 pt-3 pb-6 backdrop-blur-xl lg:hidden"
         >
-          <nav aria-label="Mobile Navigation" className="container-page flex flex-col gap-1 px-0">
+          <nav
+            aria-label="Mobile Navigation"
+            className="container-page flex flex-col gap-1 px-0"
+          >
             {SITE_NAV_LINKS.map((link) => {
               const active =
                 pathname === link.href ||
@@ -117,10 +157,10 @@ export function SiteNav() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex items-center justify-between rounded-row px-3.5 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-surface text-text shadow-[inset_0_0_0_1px_var(--v-line-strong)]"
-                      : "text-muted hover:bg-surface/70 hover:text-text",
+                      ? "border-l-2 border-white bg-[#12141a] text-white"
+                      : "text-neutral-400 hover:bg-[#0d0e11] hover:text-white",
                   )}
                 >
                   <span>{link.label}</span>
@@ -128,26 +168,24 @@ export function SiteNav() {
               );
             })}
 
-            <div className="mt-3 grid grid-cols-1 gap-2 border-t border-line pt-4 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-2 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
+              <a
+                href={VERTEX_LINKS.panelLogin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25"
+              >
+                Sign in
+              </a>
               <a
                 href={VERTEX_LINKS.panel}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-control bg-accent px-4 text-sm font-semibold text-accent-contrast"
+                className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-all hover:brightness-110"
               >
-                <span>Open Panel</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={VERTEX_LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-control border border-line bg-surface px-4 text-sm font-semibold text-text"
-              >
-                <span>Join Discord</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Open Panel
               </a>
             </div>
           </nav>

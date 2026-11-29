@@ -1,7 +1,5 @@
-import { ArrowUpRight, Terminal } from "lucide-react";
 import Link from "next/link";
 import { VERTEX_LINKS } from "@/lib/vertex-data";
-import { ThemeSwitcher } from "./theme-switcher";
 import { VertexLogo } from "./vertex-logo";
 
 const FOOTER_COLUMNS = [
@@ -63,7 +61,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-line bg-ink/70 text-text">
+    <footer className="relative border-t border-line bg-ink/80 text-text">
       <div className="container-page py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
@@ -72,18 +70,22 @@ export function SiteFooter() {
               <VertexLogo />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted">
-              High-RAM AMD Ryzen 9 5950X KVM virtual servers. Earn 13 GB – 96 GB DDR4 compute with BOLTs, launch 1-click Pterodactyl over Cloudflare Tunnels, or build a crypto-native VPS brand.
+              High-RAM AMD Ryzen 9 5950X KVM virtual servers. Earn 13 GB – 96 GB
+              DDR4 compute with BOLTs, launch 1-click Pterodactyl over Cloudflare
+              Tunnels, or build a crypto-native VPS brand.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="inline-flex items-center gap-2 rounded-capsule border border-line bg-plate px-3 py-1 font-mono text-[11px] text-muted">
-                <Terminal className="h-3 w-3 text-accent" aria-hidden="true" />
-                <span>ssh {VERTEX_LINKS.sshHost}</span>
-              </span>
+              <code className="panel-well inline-flex items-center px-3 py-1 font-mono text-[11px] text-muted">
+                ssh {VERTEX_LINKS.sshHost}
+              </code>
               <Link
                 href="/status"
-                className="inline-flex items-center gap-1.5 rounded-capsule border border-line bg-plate px-3 py-1 font-mono text-[11px] text-success transition-colors hover:border-line-strong"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-plate px-3 py-1 font-mono text-[11px] text-success transition-colors hover:border-line-strong"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-success"
+                  aria-hidden="true"
+                />
                 <span>Status</span>
               </Link>
             </div>
@@ -93,7 +95,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="space-y-3">
-                <h2 className="font-mono text-[11px] font-semibold tracking-wider text-faint uppercase">
+                <h2 className="text-xs font-semibold text-faint">
                   {col.title}
                 </h2>
                 <ul className="space-y-2.5 text-sm">
@@ -104,10 +106,9 @@ export function SiteFooter() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-muted transition-colors hover:text-text"
+                          className="text-muted transition-colors hover:text-text"
                         >
-                          <span>{item.label}</span>
-                          <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
+                          {item.label}
                         </a>
                       ) : (
                         <Link
@@ -126,32 +127,29 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <div className="space-y-1 text-xs text-faint">
-            <p>© {year} Vertex Nodes. Powered by Proxmox VE KVM &amp; AMD Ryzen 9 5950X.</p>
-            <p>
-              Panel:{" "}
-              <a
-                href={VERTEX_LINKS.panel}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-muted underline-offset-4 hover:text-text hover:underline"
-              >
-                dash.vertexnodes.top
-              </a>{" "}
-              · Community:{" "}
-              <a
-                href={VERTEX_LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-muted underline-offset-4 hover:text-text hover:underline"
-              >
-                discord.gg/freevps
-              </a>
-            </p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center">
+          <p>
+            © {year} Vertex Nodes. Powered by Proxmox VE KVM &amp; AMD Ryzen 9
+            5950X.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={VERTEX_LINKS.panel}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-muted underline-offset-4 hover:text-text hover:underline"
+            >
+              dash.vertexnodes.top
+            </a>
+            <a
+              href={VERTEX_LINKS.discord}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-muted underline-offset-4 hover:text-text hover:underline"
+            >
+              discord.gg/freevps
+            </a>
           </div>
-
-          <ThemeSwitcher variant="inline" />
         </div>
       </div>
     </footer>

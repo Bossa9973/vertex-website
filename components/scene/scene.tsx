@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import {
   Fragment,
@@ -33,20 +32,20 @@ import styles from "./scene.module.css";
 const COMPACT = "(max-width: 720px)";
 
 const CLAUSE_1 = ["Ryzen", "9", "KVM", "VPS."];
-const CLAUSE_2 = ["Zero", "Friction."];
+const CLAUSE_2 = ["Free", "with", "BOLTs", "or", "dedicated", "IPv4."];
 
 const CHAPTER_LABELS = [
   "Intro",
   "Deploy KVM VPS",
   "1-Click Pterodactyl + Cloudflare Tunnel",
-  "Zero-IPv4 SSH Terminal",
+  "Zero-IPv4 SSH Console",
 ] as const;
 
 const CAPTIONS = [
-  "AMD Ryzen 9 5950X bare-metal KVM VPS — earn compute free with BOLTs or scale dedicated IPv4.",
-  "Select VPS XL (10 vCPU · 50 GB DDR4 · 400 GB NVMe) and deploy Ubuntu 24.04 Cloud-Init in seconds.",
-  "QEMU Guest Agent installs Pterodactyl + Wings over Cloudflare Zero Trust Tunnel — zero IPv4 required.",
-  "Connect instantly via ssh.vertexnodes.top (sish) with tmate 1-Click Repair and live KVM telemetry.",
+  "AMD Ryzen 9 5950X bare-metal KVM VPS — earn compute free with BOLTs or run dedicated IPv4.",
+  "Select VPS XL (10 vCPU / 50 GB DDR4 / 400 GB NVMe) and deploy Ubuntu 24.04 Cloud-Init in seconds.",
+  "QEMU Guest Agent installs Pterodactyl + Wings over Cloudflare Zero Trust Tunnel with zero public IPv4.",
+  "Connect directly via ssh.vertexnodes.top (sish) or tmate.io with live CPU and RAM telemetry.",
 ] as const;
 
 function useCompact(): boolean {
@@ -62,7 +61,7 @@ function useCompact(): boolean {
 }
 
 /**
- * Scroll-driven cinematic opening for Vertex Nodes.
+ * Scroll-driven opening scene for Vertex Nodes.
  * Uses native position: sticky with a critically damped, speed-capped spring rAF loop
  * that idles at 0% CPU when settled and writes only CSS custom properties during motion.
  */
@@ -126,11 +125,11 @@ export function Scene() {
       if (still || now.p < 0) {
         Object.assign(now, goal);
       } else {
-        const step = (goal.p - now.p) * (1 - Math.exp(-dt * 7));
+        const step = (goal.p - now.p) * (1 - Math.exp(-dt * 8));
         const cap = MAX_RATE * dt;
         now.p += Math.max(-cap, Math.min(cap, step));
-        now.intro += (goal.intro - now.intro) * (1 - Math.exp(-dt * 9));
-        now.exit += (goal.exit - now.exit) * (1 - Math.exp(-dt * 9));
+        now.intro += (goal.intro - now.intro) * (1 - Math.exp(-dt * 10));
+        now.exit += (goal.exit - now.exit) * (1 - Math.exp(-dt * 10));
       }
 
       const moving =
@@ -203,18 +202,17 @@ export function Scene() {
 
         {/* Chapter 0 Hero Copy */}
         <div className={styles.copy}>
-          <Link href="/status" className={styles.chip}>
-            <span className={styles.chipDot} aria-hidden="true" />
+          <Link href="/status" className={styles.statusLink}>
+            <span className={styles.statusDot} aria-hidden="true" />
             <span>
               {operationalNodes}/{totalNodes} Proxmox Nodes Live · AMD Ryzen 9 5950X
             </span>
-            <ArrowRight className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
           </Link>
 
           <h1
             id="hero-title"
             className={styles.title}
-            aria-label="Ryzen 9 KVM VPS. Zero Friction."
+            aria-label="Ryzen 9 KVM VPS. Free with BOLTs or dedicated IPv4."
           >
             {CLAUSE_1.map((word, index) => (
               <Fragment key={`c1-${word}-${index}`}>
@@ -246,8 +244,8 @@ export function Scene() {
 
           <p className={styles.lede}>
             Deploy 13 GB to 96 GB DDR4 KVM virtual servers on bare-metal AMD Ryzen 9 5950X nodes.
-            Earn free compute with BOLTs, launch 1-click Pterodactyl over Cloudflare Tunnels, or
-            scale dedicated IPv4.
+            Earn free compute with BOLTs, install 1-click Pterodactyl over Cloudflare Tunnels, or
+            run dedicated IPv4.
           </p>
 
           <div className={styles.actions}>
@@ -257,12 +255,10 @@ export function Scene() {
               rel="noopener noreferrer"
               className={styles.primary}
             >
-              <span>Deploy on Panel</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Deploy on Panel
             </a>
             <Link href="/plans" className={styles.secondary}>
-              <span>Explore Plans</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Explore plans
             </Link>
           </div>
         </div>
@@ -297,7 +293,7 @@ export function Scene() {
           </nav>
         </div>
 
-        {/* Seamless Exit Veil into var(--v-ground) */}
+        {/* Exit Veil into var(--v-ground) */}
         <span className={styles.dusk} aria-hidden="true" />
       </div>
     </section>

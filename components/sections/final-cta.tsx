@@ -1,4 +1,3 @@
-import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { VertexMark } from "@/components/vertex-logo";
 import { VERTEX_LINKS } from "@/lib/vertex-data";
 
@@ -11,25 +10,19 @@ export function FinalCta() {
       <div className="container-page">
         <div
           data-reveal=""
-          className="plate-card relative overflow-hidden px-6 py-14 text-center sm:px-12 sm:py-20"
+          className="plate-card relative overflow-hidden border-t-blue-500/35 px-6 py-14 text-center sm:px-12 sm:py-20"
         >
           <div
-            className="pointer-events-none absolute inset-0 grid-backdrop opacity-50"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute top-0 left-1/2 h-56 w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-3xl"
-            style={{ background: "var(--v-glow-primary)" }}
+            className="pointer-events-none absolute inset-0 grid-backdrop opacity-45"
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto flex max-w-2xl flex-col items-center">
-            <span
-              className="flex h-12 w-12 items-center justify-center rounded-control bg-accent text-accent-contrast shadow-[0_0_32px_-4px_var(--v-glow-primary)]"
-              aria-hidden="true"
-            >
-              <VertexMark className="h-6 w-6" />
-            </span>
+          <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
+            <VertexMark className="h-8 w-9 text-white" />
 
             <h2
               id="final-cta-heading"
@@ -39,9 +32,9 @@ export function FinalCta() {
             </h2>
 
             <p className="mt-4 max-w-xl text-lede text-muted">
-              Sign in with Discord, Google, or email on Vertex Panel to claim BOLTs,
-              launch 1-click Pterodactyl over Cloudflare Tunnels, or request a dedicated
-              public IPv4 node.
+              Sign in with Discord, Google, or email on Vertex Panel to claim
+              BOLTs, launch 1-click Pterodactyl over Cloudflare Tunnels, or
+              request a dedicated public IPv4 node.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -49,21 +42,18 @@ export function FinalCta() {
                 href={VERTEX_LINKS.panel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-capsule bg-accent px-6 text-sm font-semibold text-accent-contrast shadow-[0_12px_32px_-10px_var(--v-glow-primary)] transition-all hover:brightness-110 active:scale-[0.98]"
+                className="panel-cta inline-flex h-12 items-center px-6 text-sm font-semibold transition-all hover:brightness-110 active:scale-[0.98]"
               >
-                <span>Open Vertex Panel</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Open Vertex Panel
               </a>
 
               <a
                 href={VERTEX_LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-capsule border border-line-strong bg-surface px-6 text-sm font-semibold text-text transition-colors hover:border-accent hover:bg-raised active:scale-[0.98]"
+                className="panel-btn-secondary inline-flex h-12 items-center px-6 text-sm font-semibold transition-colors hover:border-line-strong hover:bg-raised active:scale-[0.98]"
               >
-                <MessageCircle className="h-4 w-4 text-discord" aria-hidden="true" />
-                <span>Join Discord Community</span>
-                <ArrowUpRight className="h-4 w-4 text-muted" aria-hidden="true" />
+                Join Discord Community
               </a>
             </div>
           </div>

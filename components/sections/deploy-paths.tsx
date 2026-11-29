@@ -1,18 +1,13 @@
 "use client";
 
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Coins,
-  Globe,
-  ShieldCheck,
-  Zap,
-} from "lucide-react";
+import { CheckIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { BoltMark } from "@/components/vertex-logo";
 import { useVertexCatalog } from "@/lib/catalog-client";
 import { formatBolts, formatRamGb } from "@/lib/utils";
 import {
+  FALLBACK_PAID_PLANS,
   FREE_BOLTS_PLANS,
   PAID_VPS_CONFIG,
   VERTEX_LINKS,
@@ -34,7 +29,9 @@ export function DeployPaths() {
     ),
   );
 
-  const paidPreview = data.paid_plans.slice(0, 4);
+  const paidPreview = (
+    data.paid_plans.length > 0 ? data.paid_plans : [...FALLBACK_PAID_PLANS]
+  ).slice(0, 4);
 
   return (
     <section
@@ -44,18 +41,18 @@ export function DeployPaths() {
       <div className="container-page">
         {/* Section Header */}
         <div className="max-w-2xl" data-reveal="">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-            Compute Architecture
+          <p className="text-sm font-medium text-accent">
+            Compute architecture
           </p>
           <h2
             id="deploy-paths-heading"
-            className="mt-3 text-headline font-semibold text-text"
+            className="mt-2.5 text-headline font-semibold text-text"
           >
             Two ways to deploy bare-metal Ryzen 9 KVM.
           </h2>
           <p className="mt-4 text-lede text-muted">
             Start free with community-earned BOLTs on full Linux KVM instances, or
-            unlock unmetered dedicated public IPv4 servers with zero renewal timers.
+            provision unmetered dedicated public IPv4 servers with zero renewal timers.
           </p>
         </div>
 
@@ -64,16 +61,21 @@ export function DeployPaths() {
           {/* LEFT: Free BOLTs KVM VPS */}
           <article
             data-reveal="fade"
-            className="plate-card flex flex-col justify-between p-6 sm:p-8"
+            className="plate-card relative flex flex-col justify-between overflow-hidden border-t-blue-500/30 p-6 sm:p-8"
           >
-            <div>
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-capsule border border-bolts/30 bg-bolts-soft px-3 py-1 font-mono text-xs font-semibold text-bolts">
-                  <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                  Free · BOLTs Economy
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-bolts">
+                  <BoltMark className="h-3.5 w-3.5" />
+                  <span>Free / BOLTs Economy</span>
                 </span>
-                <span className="font-mono text-xs text-muted">
-                  10 Tiers · Up to 96 GB DDR4
+                <span className="font-mono text-xs tabular-nums text-muted">
+                  10 Tiers / Up to 96 GB DDR4
                 </span>
               </div>
 
@@ -82,13 +84,13 @@ export function DeployPaths() {
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
                 Earn non-transferable BOLTs via Discord invites, boosts, chat quests,
-                and 2× events to run high-RAM Linux KVM virtual servers on AMD Ryzen 9
+                and 2x events to run high-RAM Linux KVM virtual servers on AMD Ryzen 9
                 5950X nodes with zero credit card required.
               </p>
 
-              {/* Tier Range Mini-Table */}
-              <div className="mt-6 overflow-hidden rounded-row border border-line bg-surface/70">
-                <div className="grid grid-cols-[1.2fr_1fr_1fr_auto] gap-2 border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-faint">
+              {/* Tier Range Mini-Table with 2px Cobalt Left-Edge Hover Bar */}
+              <div className="mt-6 overflow-hidden rounded-row border border-line bg-surface/75">
+                <div className="grid grid-cols-[1.2fr_1fr_1fr_auto] gap-2 border-b border-line px-4 py-2.5 text-xs font-medium text-faint">
                   <span>Tier</span>
                   <span>Compute</span>
                   <span>Storage</span>
@@ -98,17 +100,22 @@ export function DeployPaths() {
                   {freeSpotlights.map((plan) => (
                     <li
                       key={plan.id}
-                      className="grid grid-cols-[1.2fr_1fr_1fr_auto] items-center gap-2 px-4 py-3 text-sm"
+                      className="group relative grid grid-cols-[1.2fr_1fr_1fr_auto] items-center gap-2 px-4 py-3 text-sm transition-colors hover:bg-white/[0.04]"
                     >
+                      <span
+                        className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-blue-500 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
                       <span className="font-semibold text-text">{plan.name}</span>
-                      <span className="font-mono text-xs text-muted">
-                        {plan.cpu}C · {formatRamGb(plan.ram_mb)}
+                      <span className="font-mono text-xs tabular-nums text-muted">
+                        {plan.cpu}C / {formatRamGb(plan.ram_mb)}
                       </span>
-                      <span className="font-mono text-xs text-muted">
+                      <span className="font-mono text-xs tabular-nums text-muted">
                         {plan.disk_gb} GB NVMe
                       </span>
-                      <span className="text-right font-mono text-xs font-semibold text-bolts">
-                        {formatBolts(plan.bolts)} BOLTs
+                      <span className="inline-flex items-center justify-end gap-1 font-mono text-xs font-semibold tabular-nums text-bolts">
+                        <BoltMark className="h-3 w-3" />
+                        <span>{formatBolts(plan.bolts)}</span>
                       </span>
                     </li>
                   ))}
@@ -117,19 +124,32 @@ export function DeployPaths() {
 
               <ul className="mt-6 space-y-2.5 text-sm text-muted">
                 <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-bolts" aria-hidden="true" />
+                  <CheckIcon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-bolts"
+                    aria-hidden="true"
+                  />
                   <span>
                     Linux KVM (Ubuntu, Debian, Alpine, Arch, AlmaLinux) + nested VM/LXC support
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-bolts" aria-hidden="true" />
+                  <CheckIcon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-bolts"
+                    aria-hidden="true"
+                  />
                   <span>
-                    Zero-IPv4 access via sish (<code className="font-mono text-xs text-text">ssh.vertexnodes.top</code>), tmate, sshx, noVNC &amp; Cloudflare Tunnels
+                    Zero-IPv4 access via sish (
+                    <code className="font-mono text-xs text-text">
+                      {VERTEX_LINKS.sshHost}
+                    </code>
+                    ), tmate, sshx, noVNC &amp; Cloudflare Tunnels
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-bolts" aria-hidden="true" />
+                  <CheckIcon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-bolts"
+                    aria-hidden="true"
+                  />
                   <span>
                     Sustained by 30-day BOLTs renewal &amp; 72-hour Shrinkme.io + Turnstile activity checks
                   </span>
@@ -137,22 +157,20 @@ export function DeployPaths() {
               </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+            <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
               <Link
                 href="/plans"
-                className="inline-flex h-11 items-center gap-2 rounded-capsule bg-lit px-5 text-sm font-semibold text-on-lit transition-opacity hover:opacity-90"
+                className="panel-cta inline-flex h-11 items-center px-5 text-sm font-semibold transition-all hover:brightness-110"
               >
-                <span>Compare All 10 Free Plans</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Compare All 10 Free Plans
               </Link>
               <a
                 href={VERTEX_LINKS.panel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-1.5 rounded-capsule border border-line bg-surface px-4 text-sm font-medium text-text transition-colors hover:border-line-strong hover:bg-raised"
+                className="panel-btn-secondary inline-flex h-11 items-center px-4 text-sm font-medium transition-colors hover:border-line-strong hover:bg-raised"
               >
-                <span>Deploy on Panel</span>
-                <ArrowUpRight className="h-4 w-4 text-muted" aria-hidden="true" />
+                Deploy on Panel
               </a>
             </div>
           </article>
@@ -160,23 +178,21 @@ export function DeployPaths() {
           {/* RIGHT: Paid Dedicated-IPv4 KVM VPS */}
           <article
             data-reveal="fade"
-            style={{ "--delay": "90ms" } as React.CSSProperties}
-            className="plate-card relative flex flex-col justify-between overflow-hidden border-line-strong p-6 sm:p-8"
+            style={{ "--delay": "90ms" } as CSSProperties}
+            className="plate-card relative flex flex-col justify-between overflow-hidden border-line-strong border-t-blue-500/35 p-6 sm:p-8"
           >
             <div
-              className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-45 blur-3xl"
-              style={{ background: "var(--v-glow-primary)" }}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent"
               aria-hidden="true"
             />
 
-            <div className="relative">
+            <div className="relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-capsule border border-accent/35 bg-accent/12 px-3 py-1 font-mono text-xs font-semibold text-accent">
-                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                  Paid · Dedicated Public IPv4
+                <span className="text-xs font-semibold text-accent">
+                  Paid / Dedicated Public IPv4
                 </span>
                 <span className="font-mono text-xs text-muted">
-                  {source === "live" && paidPreview.length > 0
+                  {source === "live" && data.paid_plans.length > 0
                     ? "Live Catalog Tiers"
                     : "Crypto-First Settlement"}
                 </span>
@@ -190,73 +206,87 @@ export function DeployPaths() {
                 ISOs with full direct port control and priority host placement.
               </p>
 
-              {/* Live Paid Plans Preview */}
-              {paidPreview.length > 0 && (
-                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {paidPreview.map((plan) => (
-                    <div
-                      key={plan.id}
-                      className="rounded-row border border-line bg-surface/80 p-3.5"
-                    >
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-sm font-semibold text-text">
-                          {plan.name}
-                        </span>
-                        <span className="font-mono text-xs font-semibold text-accent">
-                          ${plan.price_usd}/mo
-                        </span>
-                      </div>
-                      <p className="mt-1.5 font-mono text-xs text-muted">
-                        {plan.cpu} vCPU · {formatRamGb(plan.ram_mb)} · {plan.disk_gb} GB NVMe
-                      </p>
+              {/* Live Paid Plans Preview with 2px Cobalt Left-Edge Hover Bar */}
+              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {paidPreview.map((plan) => (
+                  <div
+                    key={plan.id}
+                    className="group relative overflow-hidden rounded-row border border-line bg-surface/80 p-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+                  >
+                    <span
+                      className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-blue-500 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-sm font-semibold text-text">
+                        {plan.name}
+                      </span>
+                      <span className="font-mono text-xs font-semibold tabular-nums text-accent">
+                        ${plan.price_usd}/mo
+                      </span>
                     </div>
-                  ))}
-                </div>
-              )}
+                    <p className="mt-1.5 font-mono text-xs tabular-nums text-muted">
+                      {plan.cpu} vCPU / {formatRamGb(plan.ram_mb)} / {plan.disk_gb} GB NVMe
+                    </p>
+                  </div>
+                ))}
+              </div>
 
               <ul className="mt-6 space-y-2.5 text-sm text-muted">
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <CheckIcon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
                   <span>
-                    <strong className="font-medium text-text">Zero 72-hour checks</strong>{" "}
+                    <strong className="font-medium text-text">
+                      Zero 72-hour checks
+                    </strong>{" "}
                     and zero ad-unlock gates — unmetered 24/7 uptime
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <CheckIcon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
                   <span>
-                    Full <strong className="font-medium text-text">Windows &amp; Linux</strong>{" "}
+                    Full{" "}
+                    <strong className="font-medium text-text">
+                      Windows &amp; Linux
+                    </strong>{" "}
                     support with custom ISO mounts and dedicated public IPv4
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Coins className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <CheckIcon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
                   <span>
                     Provisioned via Discord sales tickets with crypto settlement:{" "}
                     <span className="font-mono text-xs text-text">
-                      {PAID_VPS_CONFIG.paymentCoins.join(" · ")}
+                      {PAID_VPS_CONFIG.paymentCoins.join(", ")}
                     </span>
                   </span>
                 </li>
               </ul>
             </div>
 
-            <div className="relative mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+            <div className="relative z-10 mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-6">
               <a
                 href={VERTEX_LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-capsule bg-accent px-5 text-sm font-semibold text-accent-contrast shadow-[0_10px_28px_-10px_var(--v-glow-primary)] transition-all hover:brightness-110"
+                className="panel-cta inline-flex h-11 items-center px-5 text-sm font-semibold transition-all hover:brightness-110"
               >
-                <span>Order via Discord Ticket</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Order via Discord Ticket
               </a>
               <Link
                 href="/plans#compare"
-                className="inline-flex h-11 items-center gap-1.5 rounded-capsule border border-line bg-surface px-4 text-sm font-medium text-text transition-colors hover:border-line-strong hover:bg-raised"
+                className="panel-btn-secondary inline-flex h-11 items-center px-4 text-sm font-medium transition-colors hover:border-line-strong hover:bg-raised"
               >
-                <span>Compare Free vs Paid</span>
-                <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
+                Compare Free vs Paid
               </Link>
             </div>
           </article>
