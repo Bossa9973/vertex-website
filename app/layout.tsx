@@ -4,13 +4,18 @@ import type { Metadata, Viewport } from "next";
 import { VERTEX_LINKS } from "@/lib/vertex-data";
 import "./globals.css";
 
+const SEO_TITLE =
+  "Vertex Nodes | Free & Crypto Bare Metal Ryzen 9 KVM VPS Hosting";
+const SEO_DESCRIPTION =
+  "Deploy 13 GB to 96 GB DDR4 ECC Proxmox KVM servers on AMD Ryzen 9 5950X nodes. Earn free compute with Discord BOLTs or launch dedicated IPv4 VPS tiers from $14 a month.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(VERTEX_LINKS.site),
   title: {
-    default: `${VERTEX_LINKS.brandName} — High-RAM Ryzen 9 5950X KVM VPS Hosting`,
+    default: SEO_TITLE,
     template: `%s · ${VERTEX_LINKS.brandName}`,
   },
-  description: VERTEX_LINKS.description,
+  description: SEO_DESCRIPTION,
   applicationName: VERTEX_LINKS.brandName,
   keywords: [
     "Vertex Nodes",
@@ -24,7 +29,11 @@ export const metadata: Metadata = {
     "Crypto VPS Reseller",
     "Incus Discord Bot",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "https://vertexnodes.top" },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: "/favicon.svg",
@@ -32,15 +41,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: VERTEX_LINKS.brandName,
-    title: `${VERTEX_LINKS.brandName} — High-RAM Ryzen 9 5950X KVM VPS Hosting`,
-    description: VERTEX_LINKS.description,
-    url: "/",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    url: "https://vertexnodes.top",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${VERTEX_LINKS.brandName} — High-RAM Ryzen 9 5950X KVM VPS Hosting`,
-    description: VERTEX_LINKS.description,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
   },
   formatDetection: { telephone: false, email: false, address: false },
 };
@@ -55,7 +64,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: VERTEX_LINKS.brandName,
   url: VERTEX_LINKS.site,
-  description: VERTEX_LINKS.description,
+  description: SEO_DESCRIPTION,
   sameAs: [VERTEX_LINKS.discord, VERTEX_LINKS.panel],
 };
 

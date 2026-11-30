@@ -102,6 +102,8 @@ export interface CatalogMeta {
   app_installation_enabled: boolean;
   earn_awards_settings: Record<string, unknown>;
   generated_at: string;
+  discord_members?: number | null;
+  discord_online?: number | null;
 }
 
 export interface VertexCatalogResponse {
@@ -555,6 +557,8 @@ export const FALLBACK_CATALOG: VertexCatalogResponse = {
       messages_enabled: true,
     },
     generated_at: "2026-01-01T00:00:00.000Z",
+    discord_members: null,
+    discord_online: null,
   },
 };
 
@@ -869,6 +873,21 @@ function isCatalogTemplate(value: unknown): value is CatalogTemplate {
   return isNonEmptyString(value.uuid) && isNonEmptyString(value.name);
 }
 
+function isOptionalCount(value: unknown): value is number | null | undefined {
+  return (
+    value === undefined ||
+    value === null ||
+    (isFiniteNumber(value) && value >= 0)
+  );
+}
+
+function sanitizeOptionalCount(value: unknown): number | null {
+  if (isFiniteNumber(value) && value >= 0) {
+    return Math.floor(value);
+  }
+  return null;
+}
+
 function isCatalogMeta(value: unknown): value is CatalogMeta {
   if (!isRecord(value)) return false;
   return (
@@ -876,7 +895,9 @@ function isCatalogMeta(value: unknown): value is CatalogMeta {
     typeof value.maintenance === "boolean" &&
     typeof value.app_installation_enabled === "boolean" &&
     isRecord(value.earn_awards_settings) &&
-    typeof value.generated_at === "string"
+    typeof value.generated_at === "string" &&
+    isOptionalCount(value.discord_members) &&
+    isOptionalCount(value.discord_online)
   );
 }
 
@@ -921,6 +942,12 @@ export function sanitizeCatalogPayload(
     nodes.length !== payload.nodes.length ||
     templates.length !== payload.templates.length;
 
+  const meta: CatalogMeta = {
+    ...payload.meta,
+    discord_members: sanitizeOptionalCount(payload.meta.discord_members),
+    discord_online: sanitizeOptionalCount(payload.meta.discord_online),
+  };
+
   return {
     data: {
       platform_plans:
@@ -932,7 +959,7 @@ export function sanitizeCatalogPayload(
       nodes: nodes.length > 0 ? nodes : [...FALLBACK_CATALOG.nodes],
       templates:
         templates.length > 0 ? templates : [...FALLBACK_CATALOG.templates],
-      meta: payload.meta,
+      meta,
     },
     isCompleteLive: hasValidNonEmptyArrays && !hadDroppedInvalidItems,
   };

@@ -91,6 +91,7 @@
   --text-lede--letter-spacing: -0.011em;
 
   /* Motion Curves */
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -200,6 +201,27 @@ body {
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.65);
 }
 
+/* Warm contrast surface (#131209) with 4-sided border */
+@utility panel-callout-warm {
+  background-color: #131209;
+  border: 1px solid rgb(245 158 11 / 0.22);
+  border-radius: var(--radius-card);
+}
+
+/* Fine architectural blueprint grid (24px minor / 48px major) */
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    48px 48px,
+    48px 48px;
+}
+
 /* Tactile fine SVG fractalNoise grain overlay */
 @utility grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -230,7 +252,134 @@ body {
 
 /* ── Smooth Native CSS FAQ Accordion (details.eon-faq) ───────────────────── */
 
+/* ── B1 Typography Scale & Hero Gradient ─────────────────────────────────── */
+
 @layer components {
+  .hero-heading-gradient {
+    @apply bg-gradient-to-r from-white to-[#9B9B9B] bg-clip-text text-transparent;
+  }
+
+  .heading-1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight;
+    text-wrap: balance;
+  }
+
+  .heading-3 {
+    @apply text-2xl sm:text-3xl font-semibold tracking-tight leading-tight;
+    text-wrap: balance;
+  }
+
+  .heading-4 {
+    @apply text-xl sm:text-2xl font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .heading-5 {
+    @apply text-lg sm:text-xl font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .heading-6 {
+    @apply text-base sm:text-lg font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .title-1 {
+    @apply text-xl font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .title-2 {
+    @apply text-lg font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .title-3 {
+    @apply text-base font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .title-4 {
+    @apply text-sm font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .title-5 {
+    @apply text-xs font-semibold tracking-tight leading-snug;
+    text-wrap: balance;
+  }
+
+  .body-1 {
+    @apply text-xl font-normal leading-relaxed tracking-normal;
+    text-wrap: pretty;
+  }
+
+  .body-2 {
+    @apply text-lg font-normal leading-relaxed tracking-normal;
+    text-wrap: pretty;
+  }
+
+  .body-3 {
+    @apply text-base font-normal leading-relaxed tracking-normal;
+    text-wrap: pretty;
+  }
+
+  .body-4 {
+    @apply text-sm font-normal leading-relaxed tracking-normal;
+    text-wrap: pretty;
+  }
+
+  .body-5 {
+    @apply text-sm font-normal leading-normal tracking-normal;
+    text-wrap: pretty;
+  }
+
+  .body-6 {
+    @apply text-xs font-normal leading-normal tracking-normal;
+    text-wrap: pretty;
+  }
+
+  .button-lg {
+    @apply text-base font-medium leading-none tracking-tight;
+  }
+
+  .button-md {
+    @apply text-sm font-medium leading-none tracking-tight;
+  }
+
+  .button-sm {
+    @apply text-xs font-medium leading-none;
+  }
+
+  .button-xsm {
+    @apply text-xs font-medium leading-none tracking-wide;
+  }
+
+  .caption-1 {
+    @apply text-sm font-medium leading-snug tracking-normal;
+  }
+
+  .caption-2 {
+    @apply text-sm font-normal leading-snug tracking-normal;
+  }
+
+  .caption-3 {
+    @apply text-xs font-medium leading-snug tracking-wide;
+  }
+
+  .caption-4 {
+    @apply text-xs font-normal leading-snug tracking-normal;
+  }
+
+  .caption-5 {
+    @apply text-xs font-medium uppercase leading-none tracking-wider;
+  }
+
   details.eon-faq {
     border-bottom: 1px solid rgb(255 255 255 / 0.08);
     interpolate-size: allow-keywords;

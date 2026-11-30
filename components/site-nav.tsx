@@ -1,18 +1,30 @@
 "use client";
 
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { ArrowRight, List, X } from "@phosphor-icons/react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useVertexCatalog } from "@/lib/catalog-client";
 import { cn } from "@/lib/utils";
-import { SITE_NAV_LINKS, VERTEX_LINKS } from "@/lib/vertex-data";
+import { VERTEX_LINKS } from "@/lib/vertex-data";
 import { VertexLogo } from "./vertex-logo";
+
+const NAV_LINKS = [
+  { href: "/plans", label: "Plans" },
+  { href: "/apps", label: "Apps" },
+  { href: "/status", label: "Status" },
+  { href: "/faq", label: "FAQ" },
+] as const;
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function SiteNav() {
   const pathname = usePathname();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const open = openForPath === pathname;
+  const prefersReducedMotion = useReducedMotion();
+  const reduced = Boolean(prefersReducedMotion);
   const { data } = useVertexCatalog();
 
   const totalNodes = data.nodes.length;
@@ -33,31 +45,44 @@ export function SiteNav() {
 
   useEffect(() => {
     if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpenForPath(null);
     };
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
+  const statusAriaLabel = `${operationalNodes} of ${totalNodes} nodes ${
+    isMaintenance ? "in maintenance" : "online"
+  }`;
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-black">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+    <header className="fixed inset-x-0 top-4 z-50 px-4">
+      <div className="relative z-50 mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-2xl border border-white/[0.10] border-t-blue-500/35 bg-[#0a0c12]/80 px-4 py-2 backdrop-blur-xl">
         {/* Left: Vertex Brand Mark */}
         <Link
           href="/"
           aria-label="Vertex Nodes home"
-          className="inline-flex shrink-0 items-center rounded-xl py-1 text-white transition-opacity hover:opacity-85"
+          onClick={() => setOpen(false)}
+          className="inline-flex shrink-0 items-center rounded-lg py-1 text-white transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-85 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400"
         >
           <VertexLogo />
         </Link>
 
-        {/* Center: Navigation Links */}
+        {/* Center: Primary Navigation (4 links) */}
         <nav
           aria-label="Primary"
-          className="hidden h-full items-center gap-1 lg:flex"
+          className="hidden items-center gap-2 lg:flex"
         >
-          {SITE_NAV_LINKS.map((link) => {
+          {NAV_LINKS.map((link) => {
             const active =
               pathname === link.href ||
               Boolean(pathname?.startsWith(`${link.href}/`));
@@ -67,10 +92,10 @@ export function SiteNav() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-full items-center border-b-2 px-3 text-sm font-medium transition-colors",
+                  "title-4 inline-flex items-center rounded-lg px-3 py-2 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400",
                   active
-                    ? "border-blue-500 text-white"
-                    : "border-transparent text-neutral-400 hover:text-white",
+                    ? "bg-white/[0.08] text-white"
+                    : "text-neutral-400 hover:text-white",
                 )}
               >
                 {link.label}
@@ -79,41 +104,37 @@ export function SiteNav() {
           })}
         </nav>
 
-        {/* Right: Live Node Status + Sign in + Open Panel */}
-        <div className="flex shrink-0 items-center gap-3.5">
+        {/* Right: Node Status Pill + Primary CTA + Mobile Toggle */}
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/status"
-            aria-label={`${operationalNodes} of ${totalNodes} nodes online`}
-            className="hidden items-center gap-2 rounded-xl border border-white/[0.08] bg-black px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:border-white/20 hover:text-white sm:inline-flex"
+            aria-label={statusAriaLabel}
+            className="caption-4 hidden items-center gap-2 rounded-lg border border-white/[0.08] bg-black/60 px-3 py-2 text-neutral-300 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/20 hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400 sm:inline-flex"
           >
+            <span
+              className={cn(
+                "h-2 w-2 rounded-full",
+                isMaintenance ? "bg-amber-400" : "bg-emerald-400",
+              )}
+              aria-hidden="true"
+            />
             <span className="font-mono tabular-nums text-white">
               {operationalNodes}/{totalNodes}
             </span>
             <span
-              className={
-                isMaintenance ? "text-amber-400" : "text-emerald-400"
-              }
+              className={isMaintenance ? "text-amber-400" : "text-emerald-400"}
             >
               {isMaintenance ? "maintenance" : "online"}
             </span>
           </Link>
 
           <a
-            href={VERTEX_LINKS.panelLogin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden text-sm font-medium text-neutral-300 transition-colors hover:text-white sm:inline-flex"
-          >
-            Sign in
-          </a>
-
-          <a
             href={VERTEX_LINKS.panel}
             target="_blank"
             rel="noopener noreferrer"
-            className="panel-cta hidden h-9 items-center justify-center rounded-xl px-4 text-sm font-medium transition-all hover:brightness-110 active:scale-[0.98] sm:inline-flex"
+            className="panel-cta button-sm hidden items-center justify-center rounded-lg px-3 py-2 whitespace-nowrap transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400 sm:inline-flex"
           >
-            Open Panel
+            Deploy a free 13 GB VPS
           </a>
 
           <button
@@ -122,92 +143,150 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="mobile-site-drawer"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-black text-neutral-200 transition-colors hover:border-white/20 hover:text-white lg:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/[0.08] bg-black/60 text-neutral-200 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/20 hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400 lg:hidden"
           >
-            {open ? (
-              <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Bars3Icon className="h-5 w-5" aria-hidden="true" />
-            )}
+            <span className="relative h-5 w-5" aria-hidden="true">
+              <List
+                size={20}
+                weight="regular"
+                className={cn(
+                  "absolute inset-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  open
+                    ? "scale-75 rotate-90 opacity-0"
+                    : "scale-100 rotate-0 opacity-100",
+                )}
+              />
+              <X
+                size={20}
+                weight="regular"
+                className={cn(
+                  "absolute inset-0 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  open
+                    ? "scale-100 rotate-0 opacity-100"
+                    : "scale-75 -rotate-90 opacity-0",
+                )}
+              />
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {open && (
-        <div
-          id="mobile-site-drawer"
-          className="border-t border-white/[0.08] bg-black pt-3 pb-6 lg:hidden"
-        >
-          <nav
-            aria-label="Mobile Navigation"
-            className="container-page flex flex-col gap-1"
+      {/* Full-Height Mobile Navigation Overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-site-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: reduced ? 0.01 : 0.24,
+              ease: EASE_OUT,
+            }}
+            className="fixed inset-0 z-40 flex min-h-[100dvh] flex-col bg-black/95 px-4 pt-24 pb-8 backdrop-blur-xl lg:hidden"
           >
-            {SITE_NAV_LINKS.map((link) => {
-              const active =
-                pathname === link.href ||
-                Boolean(pathname?.startsWith(`${link.href}/`));
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
-                    active
-                      ? "border-l-2 border-blue-500 bg-neutral-950 text-white"
-                      : "text-neutral-400 hover:bg-neutral-950 hover:text-white",
-                  )}
-                >
-                  <span>{link.label}</span>
-                </Link>
-              );
-            })}
-
-            <Link
-              href="/status"
-              onClick={() => setOpen(false)}
-              className="mt-2 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black px-3.5 py-2.5 text-sm transition-colors hover:border-white/20"
+            <nav
+              aria-label="Mobile navigation"
+              className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-8"
             >
-              <span className="font-medium text-neutral-300">Live Node Status</span>
-              <span className="flex items-center gap-2 font-mono text-xs tabular-nums">
-                <span className="text-white">
-                  {operationalNodes}/{totalNodes}
-                </span>
-                <span
-                  className={
-                    isMaintenance ? "text-amber-400" : "text-emerald-400"
-                  }
-                >
-                  {isMaintenance ? "maintenance" : "online"}
-                </span>
-              </span>
-            </Link>
+              <div className="flex flex-col gap-2">
+                {NAV_LINKS.map((link, index) => {
+                  const active =
+                    pathname === link.href ||
+                    Boolean(pathname?.startsWith(`${link.href}/`));
+                  const delay = reduced ? 0 : Math.min(index * 0.06, 0.4);
 
-            <div className="mt-3 grid grid-cols-1 gap-2 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
-              <a
-                href={VERTEX_LINKS.panelLogin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/20"
+                  return (
+                    <motion.div
+                      key={link.href}
+                      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                      transition={{
+                        duration: reduced ? 0.01 : 0.32,
+                        delay,
+                        ease: EASE_OUT,
+                      }}
+                    >
+                      <Link
+                        href={link.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={cn(
+                          "title-2 flex items-center justify-between rounded-xl border px-4 py-3 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400",
+                          active
+                            ? "border-white/[0.16] bg-white/[0.08] text-white"
+                            : "border-white/[0.08] bg-transparent text-neutral-300 hover:border-white/[0.14] hover:bg-white/[0.04] hover:text-white",
+                        )}
+                      >
+                        <span>{link.label}</span>
+                        {link.href === "/status" ? (
+                          <span className="caption-4 flex items-center gap-2 font-mono tabular-nums">
+                            <span
+                              className={cn(
+                                "h-2 w-2 rounded-full",
+                                isMaintenance
+                                  ? "bg-amber-400"
+                                  : "bg-emerald-400",
+                              )}
+                              aria-hidden="true"
+                            />
+                            <span className="text-white">
+                              {operationalNodes}/{totalNodes}
+                            </span>
+                            <span
+                              className={
+                                isMaintenance
+                                  ? "text-amber-400"
+                                  : "text-emerald-400"
+                              }
+                            >
+                              {isMaintenance ? "maintenance" : "online"}
+                            </span>
+                          </span>
+                        ) : (
+                          <ArrowRight
+                            size={16}
+                            weight="regular"
+                            className="text-neutral-400"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              <motion.div
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                transition={{
+                  duration: reduced ? 0.01 : 0.32,
+                  delay: reduced ? 0 : Math.min(NAV_LINKS.length * 0.06, 0.4),
+                  ease: EASE_OUT,
+                }}
+                className="border-t border-white/[0.08] pt-6"
               >
-                Sign in
-              </a>
-              <a
-                href={VERTEX_LINKS.panel}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-all hover:brightness-110"
-              >
-                Open Panel
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
+                <a
+                  href={VERTEX_LINKS.panel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="panel-cta button-md flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-blue-400"
+                >
+                  <span>Deploy a free 13 GB VPS</span>
+                  <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                </a>
+              </motion.div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

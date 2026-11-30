@@ -1,6 +1,7 @@
 "use client";
 
 import NumberFlow from "@number-flow/react";
+import { ArrowRight } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { type KeyboardEvent, useRef, useState } from "react";
 import { BoltMark } from "@/components/vertex-logo";
@@ -56,27 +57,26 @@ function resolveTierPlan(
   );
 }
 
-function formatNodeLocation(node: CatalogNode): string {
+function formatNodeCity(node: CatalogNode): string {
   const raw = (node.location_name ?? node.name).trim();
   const code = node.location_code?.toUpperCase();
 
-  if (raw === "Frankfurt, Germany" || (code === "DE" && !raw.includes(","))) {
-    return "Frankfurt, DE";
+  if (raw.includes("Frankfurt") || code === "DE") {
+    return "Frankfurt";
   }
-  if (raw === "New York, USA") {
-    return "New York, USA";
+  if (raw.includes("New York") || code === "US") {
+    return "New York";
   }
-  if (raw === "Singapore" || (code === "SG" && !raw.includes(","))) {
-    return "Singapore, SG";
+  if (raw.includes("Singapore") || code === "SG") {
+    return "Singapore";
   }
-  if (raw.includes(",")) return raw;
-  return code ? `${raw}, ${code}` : raw;
+  return raw.split(",")[0]?.trim() || raw;
 }
 
 export function BeastComparisonHero() {
   const [selectedId, setSelectedId] = useState<string>("medium");
   const prefersReducedMotion = useReducedMotion();
-  const { data } = useVertexCatalog();
+  const { data, loading, source } = useVertexCatalog();
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const sourcePlans =
@@ -101,10 +101,16 @@ export function BeastComparisonHero() {
     (node) => node.status === "operational",
   ).length;
   const totalNodes = data.nodes.length;
+  const nodeCities = data.nodes.map(formatNodeCity).join(", ");
+  const isSkeletonLoading = loading && source === "fallback";
+  const discordMembers =
+    typeof data.meta.discord_members === "number"
+      ? data.meta.discord_members
+      : null;
 
-  const springTransition = prefersReducedMotion
+  const pillTransition = prefersReducedMotion
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 400, damping: 30, mass: 0.8 };
+    : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const };
 
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -130,12 +136,13 @@ export function BeastComparisonHero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-black pt-28 pb-14 sm:pt-32 sm:pb-20">
-      {/* Subtle Cobalt Ambient Glow + Tactile Grain Material */}
+    <section className="relative overflow-x-hidden bg-black pt-28 pb-16 sm:pt-32 sm:pb-20">
+      {/* Subtle Cobalt Horizon Glow (Hero Only) + Architectural Grid + Tactile Grain */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
+        <div className="blueprint-grid absolute inset-0 opacity-70" />
         <div
           className="absolute left-1/2 top-0 h-[480px] w-[860px] max-w-[96vw] -translate-x-1/2 rounded-full opacity-90 blur-3xl"
           style={{
@@ -143,54 +150,78 @@ export function BeastComparisonHero() {
               "radial-gradient(ellipse at center, var(--v-glow-primary) 0%, var(--v-glow-secondary) 45%, transparent 72%)",
           }}
         />
-        <div className="grain absolute inset-0 opacity-[0.035]" />
+        <div className="grain absolute inset-0 opacity-[0.04]" />
       </div>
 
       <div className="container-page relative z-10">
-        {/* Factual Spec Header */}
+        {/* Hero Headline, Subheadline & Primary Action */}
         <div className="max-w-3xl">
-          <h1 className="text-[clamp(2.2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
-            Bare-metal Ryzen 9 5950X KVM servers.{" "}
-            <span className="text-neutral-400">
-              Community-earned or dedicated IPv4.
-            </span>
+          <h1 className="heading-1 hero-heading-gradient max-w-[680px]">
+            Run bare metal Ryzen 9 KVM servers
+            <br className="hidden sm:inline" /> without paying monthly hosting
+            bills
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-400">
-            Deploy 13 GB to 96 GB DDR4 ECC and NVMe Gen4 Proxmox KVM instances.
-            Free tiers run on Discord BOLTs with a 72-hour renewal check; paid
-            dedicated-IPv4 tiers start at $14/mo.
+          <p className="body-3 mt-4 max-w-[680px] text-neutral-300">
+            Deploy 13 GB to 96 GB DDR4 ECC instances on Proxmox VE for game
+            servers, Docker stacks, and Linux labs. Earn free capacity with
+            Discord BOLTs or unlock dedicated IPv4 from $14 a month in crypto.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-6">
             <a
               href={VERTEX_LINKS.panel}
               target="_blank"
               rel="noopener noreferrer"
-              className="panel-cta inline-flex h-11 items-center justify-center rounded-xl px-5 text-sm font-medium transition-all hover:brightness-110"
+              className="panel-cta inline-flex items-center gap-2 rounded-lg py-2 px-3 button-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
-              Open Panel
+              <span>Deploy a free 13 GB VPS</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
+
             <a
               href="#plans"
-              className="panel-btn-secondary inline-flex h-11 items-center justify-center rounded-xl px-5 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
+              className="button-md text-neutral-300 underline decoration-white/25 underline-offset-4 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white hover:decoration-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
             >
-              See all plans
+              Explore all 10 sizes
             </a>
           </div>
+
+          {/* Live Proof Line */}
+          <p className="caption-1 mt-6 text-neutral-400" aria-live="polite">
+            {isSkeletonLoading ? (
+              <span className="inline-flex flex-wrap items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-4 w-8 animate-pulse rounded bg-white/15"
+                />
+                <span>Proxmox nodes online · {nodeCities}</span>
+              </span>
+            ) : (
+              <span>
+                <span className="font-mono tabular-nums text-neutral-200">
+                  {operationalNodes}/{totalNodes}
+                </span>{" "}
+                Proxmox nodes online · {nodeCities}
+                {discordMembers !== null
+                  ? ` · ${discordMembers.toLocaleString("en-US")} builders on Discord`
+                  : null}
+              </span>
+            )}
+          </p>
         </div>
 
-        {/* Live Catalog-Hydrated Tier Preview */}
-        <div className="panel-surface relative mt-10 overflow-hidden rounded-2xl border-t-blue-500/45 shadow-[0px_0px_110px_-24px_rgba(37,99,235,0.38)] sm:mt-12">
-          {/* Top Bar: Live Nodes & Tier Tabs */}
-          <div className="flex flex-col gap-4 border-b border-white/[0.08] bg-black/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="space-y-1">
-              <p className="font-mono text-xs tabular-nums text-white">
+        {/* Interactive 4-Tier Ryzen 9 Hardware Selector */}
+        <div className="panel-surface relative mt-10 overflow-hidden rounded-2xl p-2 shadow-[0px_0px_110px_-24px_rgba(37,99,235,0.38)] sm:mt-12">
+          {/* Header Bar: Hardware Context & Tier Tabs */}
+          <div className="flex flex-col gap-4 rounded-lg p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 space-y-1">
+              <p className="title-4 text-white">
                 {isMaintenance
-                  ? `Maintenance active · ${operationalNodes}/${totalNodes} Proxmox nodes online`
-                  : `${operationalNodes}/${totalNodes} Proxmox nodes operational`}
+                  ? "Cluster maintenance window active"
+                  : "AMD Ryzen 9 5950X bare metal clusters"}
               </p>
-              <p className="text-xs text-neutral-400">
+              <p className="caption-2 text-neutral-400">
                 {data.nodes.map((node, index) => (
                   <span key={node.id}>
                     {index > 0 ? " · " : ""}
@@ -203,7 +234,7 @@ export function BeastComparisonHero() {
                             : "text-neutral-300"
                       }
                     >
-                      {formatNodeLocation(node)}
+                      {formatNodeCity(node)}
                     </span>
                   </span>
                 ))}
@@ -213,7 +244,7 @@ export function BeastComparisonHero() {
             <div
               role="tablist"
               aria-label="Free BOLTs tier preview"
-              className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.1] bg-black/60 p-1 sm:inline-flex"
+              className="grid grid-cols-2 gap-2 rounded-2xl border border-white/[0.1] bg-black/70 p-2 sm:inline-flex sm:items-center"
             >
               {resolvedTiers.map((tier, index) => {
                 const isSelected = tier.id === selectedTier.id;
@@ -232,7 +263,7 @@ export function BeastComparisonHero() {
                     onClick={() => setSelectedId(tier.id)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
                     className={cn(
-                      "relative z-10 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium tabular-nums transition-colors",
+                      "button-sm relative z-10 cursor-pointer rounded-lg px-3 py-2 font-mono tabular-nums transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400",
                       isSelected
                         ? "text-white"
                         : "text-neutral-400 hover:text-white",
@@ -241,8 +272,8 @@ export function BeastComparisonHero() {
                     {isSelected && (
                       <motion.span
                         layoutId="beast-tier-active-pill"
-                        transition={springTransition}
-                        className="absolute inset-0 -z-10 rounded-xl border border-blue-400/50 bg-gradient-to-t from-blue-500 to-blue-600 shadow-lg shadow-blue-900/45"
+                        transition={pillTransition}
+                        className="absolute inset-0 -z-10 rounded-lg border border-blue-400/50 bg-gradient-to-t from-blue-600 to-blue-500 shadow-lg shadow-blue-900/45"
                       />
                     )}
                     <span>{tier.shortLabel}</span>
@@ -252,16 +283,16 @@ export function BeastComparisonHero() {
             </div>
           </div>
 
-          {/* Animated Spec Readout */}
+          {/* Animated Spec Readout Grid */}
           <div
             role="tabpanel"
             id="hero-tier-panel"
             aria-labelledby={`hero-tier-tab-${selectedTier.id}`}
-            className="grid grid-cols-2 gap-px bg-white/[0.08] sm:grid-cols-4"
+            className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4"
           >
-            <div className="bg-[#090b10] p-5 sm:p-6">
-              <div className="text-xs text-neutral-400">Memory</div>
-              <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+            <div className="panel-well rounded-lg p-4 sm:p-6">
+              <div className="caption-3 text-neutral-400">Memory</div>
+              <div className="heading-3 mt-2 font-mono tabular-nums text-white">
                 <NumberFlow
                   value={selectedTier.ramGb}
                   locales="en-US"
@@ -269,12 +300,12 @@ export function BeastComparisonHero() {
                 />{" "}
                 GB
               </div>
-              <div className="mt-1 text-xs text-neutral-500">DDR4 ECC</div>
+              <div className="caption-4 mt-1 text-neutral-400">DDR4 ECC</div>
             </div>
 
-            <div className="bg-[#090b10] p-5 sm:p-6">
-              <div className="text-xs text-neutral-400">Compute</div>
-              <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+            <div className="panel-well rounded-lg p-4 sm:p-6">
+              <div className="caption-3 text-neutral-400">Compute</div>
+              <div className="heading-3 mt-2 font-mono tabular-nums text-white">
                 <NumberFlow
                   value={selectedTier.plan.cpu}
                   locales="en-US"
@@ -282,14 +313,14 @@ export function BeastComparisonHero() {
                 />{" "}
                 vCPU
               </div>
-              <div className="mt-1 text-xs text-neutral-500">
+              <div className="caption-4 mt-1 font-mono text-neutral-400">
                 Ryzen 9 5950X
               </div>
             </div>
 
-            <div className="bg-[#090b10] p-5 sm:p-6">
-              <div className="text-xs text-neutral-400">Storage</div>
-              <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+            <div className="panel-well rounded-lg p-4 sm:p-6">
+              <div className="caption-3 text-neutral-400">Storage</div>
+              <div className="heading-3 mt-2 font-mono tabular-nums text-white">
                 <NumberFlow
                   value={selectedTier.plan.disk_gb}
                   locales="en-US"
@@ -297,22 +328,24 @@ export function BeastComparisonHero() {
                 />{" "}
                 GB
               </div>
-              <div className="mt-1 text-xs text-neutral-500">NVMe Gen4</div>
+              <div className="caption-4 mt-1 font-mono text-neutral-400">
+                NVMe Gen4
+              </div>
             </div>
 
-            <div className="bg-[#090b10] p-5 sm:p-6">
-              <div className="text-xs text-neutral-400">
+            <div className="panel-well rounded-lg p-4 sm:p-6">
+              <div className="caption-3 text-neutral-400">
                 {selectedTier.plan.name}
               </div>
-              <div className="mt-2 flex items-center gap-1.5 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
-                <BoltMark className="h-4 w-4 text-amber-400" />
+              <div className="heading-3 mt-2 flex items-center gap-2 font-mono tabular-nums text-white">
+                <BoltMark className="h-4 w-4 shrink-0 text-amber-400" />
                 <NumberFlow
                   value={selectedTier.plan.bolts}
                   locales="en-US"
                   format={{ useGrouping: true }}
                 />
               </div>
-              <div className="mt-1 text-xs text-neutral-500">
+              <div className="caption-4 mt-1 font-mono text-neutral-400">
                 {selectedTier.plan.invites} invites
                 {selectedTier.boostNote ? ` · ${selectedTier.boostNote}` : ""} ·
                 72h check
@@ -321,13 +354,15 @@ export function BeastComparisonHero() {
           </div>
 
           {/* Factual Runtime Strip */}
-          <div className="border-t border-white/[0.08] px-5 py-3.5 text-xs leading-relaxed text-neutral-400 sm:px-6">
-            Proxmox VE KVM with root and nested LXC support · Outbound SSH (
-            <span className="font-mono text-neutral-300">
-              {VERTEX_LINKS.sshHost}
-            </span>
-            ), tmate, sshx, and noVNC · 1-Click Pterodactyl over Cloudflare
-            Tunnel
+          <div className="panel-well mt-2 rounded-lg px-4 py-3">
+            <p className="caption-2 break-words text-neutral-400">
+              Proxmox VE KVM with root and nested LXC support · Outbound SSH (
+              <span className="font-mono break-words text-neutral-200">
+                ssh {VERTEX_LINKS.sshHost}
+              </span>
+              ), tmate, sshx, and noVNC · One click Pterodactyl over Cloudflare
+              Tunnel
+            </p>
           </div>
         </div>
       </div>

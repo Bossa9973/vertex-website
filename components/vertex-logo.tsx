@@ -48,9 +48,9 @@ export function VertexLogo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <VertexMark className="h-[18px] w-[20px] text-white" />
+      <VertexMark className="h-5 w-5 text-white" />
       {!compact && (
-        <span className="text-[15px] font-semibold leading-none tracking-[-0.03em] text-white">
+        <span className="title-3 font-semibold text-white">
           Vertex
         </span>
       )}

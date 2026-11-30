@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { VERTEX_LOGO_PATH } from "@/components/vertex-logo";
 
-export const alt = "Vertex Nodes — High-RAM Ryzen 9 5950X KVM VPS Hosting";
+export const alt =
+  "Vertex Nodes | Free & Crypto Bare Metal Ryzen 9 KVM VPS Hosting";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -81,7 +82,7 @@ export default function OpenGraphImage() {
               maxWidth: "960px",
             }}
           >
-            High-RAM KVM VPS. Free with BOLTs or Dedicated IPv4.
+            Bare Metal Ryzen 9 KVM VPS. Free with BOLTs or Dedicated IPv4.
           </div>
           <div
             style={{
@@ -91,7 +92,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            13 GB to 96 GB DDR4 · 1-Click Pterodactyl over Cloudflare Tunnels · Zero-IPv4 SSH · Crypto-Native Reseller Platform
+            Deploy 13 GB to 96 GB DDR4 ECC Proxmox KVM servers on AMD Ryzen 9 5950X nodes. Earn free compute with Discord BOLTs or launch dedicated IPv4 VPS tiers from $14 a month.
           </div>
         </div>
 
@@ -115,7 +116,7 @@ export default function OpenGraphImage() {
             <span>ssh.vertexnodes.top</span>
           </div>
           <span style={{ color: "#f59e0b", fontWeight: 600 }}>
-            1,000 – 8,000 BOLTs
+            1,000 to 8,000 BOLTs
           </span>
         </div>
       </div>
