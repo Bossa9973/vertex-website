@@ -183,7 +183,7 @@ export function StatusDashboard() {
       {/* Overall Status + Summary Metrics Connected Hairline Container */}
       <section
         aria-label="Overall Platform Status"
-        className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]"
+        className="panel-surface overflow-hidden rounded-2xl border-t-blue-500/35"
       >
         <div className="flex flex-col gap-5 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1.5">
@@ -455,7 +455,7 @@ export function StatusDashboard() {
           </h2>
         </div>
 
-        <div className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]">
+        <div className="panel-surface divide-y divide-white/[0.08] overflow-hidden rounded-2xl">
           {platformServices.map((service) => {
             const isHealthy = service.state === "operational";
             const statusText =
@@ -524,7 +524,7 @@ export function StatusDashboard() {
       {/* OS Templates Strip */}
       <section
         aria-labelledby="status-templates-heading"
-        className="rounded-2xl border border-white/[0.08] bg-[#0b0c10] p-6"
+        className="plate-card rounded-2xl p-6"
       >
         <div className="flex flex-col gap-2 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

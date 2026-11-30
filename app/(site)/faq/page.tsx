@@ -90,7 +90,7 @@ export default function FaqPage() {
         <FaqExplorer items={EXTENDED_FAQ_ITEMS} />
 
         {/* Bottom Support Banner */}
-        <section className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-white/[0.08] bg-[#07080b] p-6 sm:flex-row sm:items-center sm:p-7">
+        <section className="panel-surface flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-7">
           <div className="space-y-1">
             <h2 className="text-lg font-semibold text-white">
               Still have a specific question?

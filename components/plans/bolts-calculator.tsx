@@ -134,7 +134,7 @@ export function BoltsCalculator({
     <section
       id="calculator"
       aria-labelledby="bolts-calculator-heading"
-      className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]"
+      className="panel-surface overflow-hidden rounded-2xl border-t-blue-500/35"
     >
       {/* Header */}
       <div className="flex flex-col gap-4 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">

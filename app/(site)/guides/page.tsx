@@ -18,8 +18,21 @@ export const metadata: Metadata = {
 
 export default function GuidesPage() {
   return (
-    <div className="bg-black pb-20 pt-[calc(var(--nav-height)+40px)] sm:pb-24">
-      <div className="container-page space-y-10">
+    <div className="relative overflow-hidden bg-black pb-20 pt-[calc(var(--nav-height)+40px)] sm:pb-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-80"
+        style={{
+          background:
+            "radial-gradient(60% 60% at 50% 0%, var(--v-glow-primary) 0%, transparent 72%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="grain pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-[0.035]"
+      />
+
+      <div className="container-page relative z-10 space-y-10">
         <header className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
@@ -56,7 +69,7 @@ export default function GuidesPage() {
         <GuidesHub />
 
         {/* Bottom Support Band */}
-        <section className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-white/[0.08] bg-[#07080b] p-6 sm:flex-row sm:items-center sm:p-7">
+        <section className="panel-surface flex flex-col items-start justify-between gap-5 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-7">
           <div className="space-y-1">
             <h2 className="text-lg font-semibold text-white">
               Need help with a Tunnel route or SSH session?

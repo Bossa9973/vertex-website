@@ -363,7 +363,7 @@ export function PlansExplorer() {
               })}
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]">
+            <div className="panel-surface overflow-hidden rounded-2xl">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[680px] border-collapse text-left">
                   <thead>
@@ -455,7 +455,7 @@ export function PlansExplorer() {
           className="space-y-6"
         >
           {/* Overview + 6 Benefits Connected Hairline Block */}
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]">
+          <div className="panel-surface overflow-hidden rounded-2xl">
             <div className="flex flex-col gap-6 border-b border-white/[0.08] p-6 sm:p-8 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-2xl space-y-2">
                 <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
@@ -619,7 +619,7 @@ export function PlansExplorer() {
       <section
         id="templates"
         aria-labelledby="os-templates-heading"
-        className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]"
+        className="panel-surface overflow-hidden rounded-2xl"
       >
         <div className="flex flex-col gap-3 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
           <div className="space-y-1.5">

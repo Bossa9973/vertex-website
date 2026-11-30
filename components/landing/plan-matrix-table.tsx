@@ -85,7 +85,7 @@ export function PlanMatrixTable() {
           <div
             role="tablist"
             aria-label="Plan tier category"
-            className="relative inline-flex w-fit rounded-xl border border-white/[0.08] bg-black p-1"
+            className="relative inline-flex w-fit rounded-xl border border-white/[0.1] bg-[#090b10] p-1"
           >
             {tabs.map((tab, index) => {
               const active = mode === tab.id;
@@ -114,7 +114,7 @@ export function PlanMatrixTable() {
                     <motion.span
                       layoutId="planMatrixSwitch"
                       transition={springTransition}
-                      className="absolute inset-0 -z-10 rounded-xl border border-blue-400/50 bg-gradient-to-t from-blue-500 to-blue-600"
+                      className="absolute inset-0 -z-10 rounded-xl border border-blue-400/50 bg-gradient-to-t from-blue-500 to-blue-600 shadow-lg shadow-blue-900/45"
                     />
                   )}
                   <span>{tab.label}</span>
@@ -125,7 +125,7 @@ export function PlanMatrixTable() {
         </div>
 
         {/* Hairline Table & Connected Reseller Row */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-black">
+        <div className="panel-surface mt-8 overflow-hidden rounded-2xl border-t-blue-500/35">
           <div
             role="tabpanel"
             id={`plan-matrix-panel-${mode}`}

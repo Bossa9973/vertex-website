@@ -4,9 +4,22 @@ export function HostingClosingCta() {
   return (
     <section
       aria-labelledby="hosting-closing-heading"
-      className="border-t border-white/[0.08] bg-black py-14 sm:py-20"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[#06070a] py-14 sm:py-20"
     >
-      <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(50% 90% at 85% 50%, rgba(37, 99, 235, 0.16) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="grain pointer-events-none absolute inset-0 opacity-[0.035]"
+      />
+
+      <div className="container-page relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
           <h2
             id="hosting-closing-heading"

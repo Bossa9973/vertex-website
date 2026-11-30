@@ -45,9 +45,22 @@ const DELIVERY_SURFACES = [
 
 export default function ResellersPage() {
   return (
-    <div className="bg-black">
+    <div className="relative overflow-hidden bg-black">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-80"
+        style={{
+          background:
+            "radial-gradient(60% 60% at 50% 0%, var(--v-glow-primary) 0%, transparent 72%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="grain pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-[0.035]"
+      />
+
       {/* Page Header */}
-      <section className="border-b border-white/[0.08] pt-[calc(var(--nav-height)+40px)] pb-10 sm:pt-[calc(var(--nav-height)+56px)] sm:pb-12">
+      <section className="relative z-10 border-b border-white/[0.08] pt-[calc(var(--nav-height)+40px)] pb-10 sm:pt-[calc(var(--nav-height)+56px)] sm:pb-12">
         <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
@@ -105,7 +118,7 @@ export default function ResellersPage() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]">
+          <div className="panel-surface overflow-hidden rounded-2xl border-t-blue-500/35">
             <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
               {/* Zero-Cost Partner */}
               <article className="flex flex-col justify-between p-6 sm:p-8">
@@ -282,7 +295,7 @@ export default function ResellersPage() {
         </section>
 
         {/* Onboarding CTA */}
-        <section className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#0b0c10] p-6 sm:flex-row sm:items-center sm:p-8">
+        <section className="panel-surface flex flex-col items-start justify-between gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="max-w-xl space-y-1.5">
             <h2 className="text-xl font-semibold tracking-tight text-white">
               Partner Onboarding

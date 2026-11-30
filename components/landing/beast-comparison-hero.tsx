@@ -130,8 +130,23 @@ export function BeastComparisonHero() {
   };
 
   return (
-    <section className="bg-black pt-28 pb-14 sm:pt-32 sm:pb-20">
-      <div className="container-page">
+    <section className="relative overflow-hidden bg-black pt-28 pb-14 sm:pt-32 sm:pb-20">
+      {/* Subtle Cobalt Ambient Glow + Tactile Grain Material */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          className="absolute left-1/2 top-0 h-[480px] w-[860px] max-w-[96vw] -translate-x-1/2 rounded-full opacity-90 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, var(--v-glow-primary) 0%, var(--v-glow-secondary) 45%, transparent 72%)",
+          }}
+        />
+        <div className="grain absolute inset-0 opacity-[0.035]" />
+      </div>
+
+      <div className="container-page relative z-10">
         {/* Factual Spec Header */}
         <div className="max-w-3xl">
           <h1 className="text-[clamp(2.2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
@@ -166,9 +181,9 @@ export function BeastComparisonHero() {
         </div>
 
         {/* Live Catalog-Hydrated Tier Preview */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-black sm:mt-12">
+        <div className="panel-surface relative mt-10 overflow-hidden rounded-2xl border-t-blue-500/45 shadow-[0px_0px_110px_-24px_rgba(37,99,235,0.38)] sm:mt-12">
           {/* Top Bar: Live Nodes & Tier Tabs */}
-          <div className="flex flex-col gap-4 border-b border-white/[0.08] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-4 border-b border-white/[0.08] bg-black/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="space-y-1">
               <p className="font-mono text-xs tabular-nums text-white">
                 {isMaintenance
@@ -198,7 +213,7 @@ export function BeastComparisonHero() {
             <div
               role="tablist"
               aria-label="Free BOLTs tier preview"
-              className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-black p-1 sm:inline-flex"
+              className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.1] bg-black/60 p-1 sm:inline-flex"
             >
               {resolvedTiers.map((tier, index) => {
                 const isSelected = tier.id === selectedTier.id;
@@ -227,7 +242,7 @@ export function BeastComparisonHero() {
                       <motion.span
                         layoutId="beast-tier-active-pill"
                         transition={springTransition}
-                        className="absolute inset-0 -z-10 rounded-xl border border-blue-400/50 bg-gradient-to-t from-blue-500 to-blue-600"
+                        className="absolute inset-0 -z-10 rounded-xl border border-blue-400/50 bg-gradient-to-t from-blue-500 to-blue-600 shadow-lg shadow-blue-900/45"
                       />
                     )}
                     <span>{tier.shortLabel}</span>
@@ -244,7 +259,7 @@ export function BeastComparisonHero() {
             aria-labelledby={`hero-tier-tab-${selectedTier.id}`}
             className="grid grid-cols-2 gap-px bg-white/[0.08] sm:grid-cols-4"
           >
-            <div className="bg-black p-5 sm:p-6">
+            <div className="bg-[#090b10] p-5 sm:p-6">
               <div className="text-xs text-neutral-400">Memory</div>
               <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
                 <NumberFlow
@@ -257,7 +272,7 @@ export function BeastComparisonHero() {
               <div className="mt-1 text-xs text-neutral-500">DDR4 ECC</div>
             </div>
 
-            <div className="bg-black p-5 sm:p-6">
+            <div className="bg-[#090b10] p-5 sm:p-6">
               <div className="text-xs text-neutral-400">Compute</div>
               <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
                 <NumberFlow
@@ -272,7 +287,7 @@ export function BeastComparisonHero() {
               </div>
             </div>
 
-            <div className="bg-black p-5 sm:p-6">
+            <div className="bg-[#090b10] p-5 sm:p-6">
               <div className="text-xs text-neutral-400">Storage</div>
               <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
                 <NumberFlow
@@ -285,7 +300,7 @@ export function BeastComparisonHero() {
               <div className="mt-1 text-xs text-neutral-500">NVMe Gen4</div>
             </div>
 
-            <div className="bg-black p-5 sm:p-6">
+            <div className="bg-[#090b10] p-5 sm:p-6">
               <div className="text-xs text-neutral-400">
                 {selectedTier.plan.name}
               </div>

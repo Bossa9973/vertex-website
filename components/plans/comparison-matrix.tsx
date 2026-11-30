@@ -92,7 +92,7 @@ export function ComparisonMatrix() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]">
+      <div className="panel-surface overflow-hidden rounded-2xl border-t-blue-500/35">
         {/* Desktop Table */}
         <div className="hidden md:block">
           <table className="w-full border-collapse text-left">

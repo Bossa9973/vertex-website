@@ -120,8 +120,21 @@ const TERMINAL_LAYERS = [
 
 export default function AppsPage() {
   return (
-    <div className="bg-black pb-20 pt-[calc(var(--nav-height)+40px)] sm:pb-24">
-      <div className="container-page space-y-12 sm:space-y-16">
+    <div className="relative overflow-hidden bg-black pb-20 pt-[calc(var(--nav-height)+40px)] sm:pb-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-80"
+        style={{
+          background:
+            "radial-gradient(60% 60% at 50% 0%, var(--v-glow-primary) 0%, transparent 72%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="grain pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-[0.035]"
+      />
+
+      <div className="container-page relative z-10 space-y-12 sm:space-y-16">
         {/* Hero */}
         <header className="space-y-6 border-b border-white/[0.08] pb-10">
           <div className="max-w-3xl space-y-4">
@@ -160,7 +173,7 @@ export default function AppsPage() {
           </nav>
 
           {/* Architectural Summary Strip */}
-          <div className="grid grid-cols-2 divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="plate-card grid grid-cols-2 divide-y divide-white/[0.08] overflow-hidden rounded-2xl sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {[
               { value: "~5 min", label: "Pterodactyl + Wings bootstrap" },
               { value: "VMGuard", label: "Stratum & CPU abuse enforcement" },
@@ -180,7 +193,7 @@ export default function AppsPage() {
         {/* SECTION 1: Pterodactyl Panel + Wings */}
         <section
           id="pterodactyl"
-          className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]"
+          className="panel-surface overflow-hidden rounded-2xl"
         >
           <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] p-6 sm:p-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl space-y-3">
@@ -312,7 +325,7 @@ node1.yourdomain.com  =>  http://localhost:8080  (Wings Daemon API)`}</code>
         {/* SECTION 2: Incus VPS Discord Bot + VMGuard */}
         <section
           id="incus-bot"
-          className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]"
+          className="panel-surface overflow-hidden rounded-2xl"
         >
           <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             <div className="space-y-6 p-6 sm:p-8 lg:col-span-6">
@@ -483,7 +496,7 @@ node1.yourdomain.com  =>  http://localhost:8080  (Wings Daemon API)`}</code>
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] md:grid-cols-2 md:divide-x">
+          <div className="plate-card grid grid-cols-1 divide-y divide-white/[0.08] overflow-hidden rounded-2xl md:grid-cols-2 md:divide-x">
             {TERMINAL_LAYERS.map((layer, index) => (
               <div
                 key={layer.id}
@@ -526,7 +539,7 @@ node1.yourdomain.com  =>  http://localhost:8080  (Wings Daemon API)`}</code>
         {/* SECTION 4: Eon 24/7 AI Support & CLI */}
         <section
           id="eon-ai"
-          className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]"
+          className="panel-surface overflow-hidden rounded-2xl"
         >
           <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             <div className="space-y-6 p-6 sm:p-8 lg:col-span-7">

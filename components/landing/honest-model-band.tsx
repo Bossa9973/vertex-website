@@ -4,9 +4,13 @@ export function HonestModelBand() {
   return (
     <section
       aria-labelledby="honest-model-heading"
-      className="border-t border-white/[0.08] bg-black py-14 sm:py-20"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[#06070a] py-14 sm:py-20"
     >
-      <div className="container-page">
+      <div
+        aria-hidden="true"
+        className="grain pointer-events-none absolute inset-0 opacity-[0.035]"
+      />
+      <div className="container-page relative z-10">
         <div className="max-w-2xl">
           <h2
             id="honest-model-heading"

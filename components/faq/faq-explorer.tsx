@@ -95,7 +95,7 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
   return (
     <div className="space-y-6">
       {/* Search + Category Filter Bar */}
-      <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#07080b] p-4 sm:p-6">
+      <div className="plate-card space-y-4 rounded-2xl p-4 sm:p-6">
         <div className="relative">
           <MagnifyingGlassIcon
             className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-neutral-400"
@@ -194,7 +194,7 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
         aria-labelledby={`faq-tab-${category}`}
       >
         {filteredItems.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.08] bg-[#07080b] p-10 text-center">
+          <div className="plate-card flex flex-col items-center justify-center gap-3 rounded-2xl p-10 text-center">
             <h2 className="text-base font-semibold text-white">
               No exact matches found
             </h2>

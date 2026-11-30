@@ -418,10 +418,10 @@ export function GuidesHub() {
               onClick={() => handleTabSelect(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
               className={cn(
-                "flex cursor-pointer flex-col justify-between gap-1.5 rounded-xl border p-4 text-left transition-colors",
+                "flex cursor-pointer flex-col justify-between gap-1.5 rounded-xl border p-4 text-left transition-all",
                 active
-                  ? "border-blue-500 bg-[#0b1220] text-white"
-                  : "border-white/[0.08] bg-[#07080b] text-neutral-300 hover:border-white/20 hover:text-white",
+                  ? "border-blue-500/60 bg-[#0b1220]/90 text-white shadow-[0_0_24px_-8px_rgba(37,99,235,0.45)]"
+                  : "plate-card text-neutral-300 hover:border-white/20 hover:text-white",
               )}
             >
               <span
@@ -446,7 +446,7 @@ export function GuidesHub() {
           aria-labelledby="guide-tab-pterodactyl"
           className="space-y-6"
         >
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#07080b] p-6 sm:flex-row sm:items-center sm:p-7">
+          <div className="panel-surface flex flex-col justify-between gap-4 rounded-2xl border-t-blue-500/35 p-6 sm:flex-row sm:items-center sm:p-7">
             <div className="space-y-2">
               <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
                 Free · Zero-IPv4 · ~5 min QEMU Guest Agent install
@@ -475,7 +475,7 @@ export function GuidesHub() {
               <li
                 key={step.id}
                 id={`step-${step.id}`}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] p-6 sm:p-7"
+                className="plate-card overflow-hidden rounded-2xl p-6 sm:p-7"
               >
                 <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-start sm:justify-between">
                   <div className="space-y-1">
@@ -591,7 +591,7 @@ export function GuidesHub() {
           aria-labelledby="guide-tab-ssh"
           className="space-y-6"
         >
-          <div className="rounded-2xl border border-white/[0.08] bg-[#07080b] p-6 sm:p-7">
+          <div className="panel-surface rounded-2xl border-t-blue-500/35 p-6 sm:p-7">
             <div className="space-y-2">
               <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
                 Always Included · Relay: {VERTEX_LINKS.sshHost}
@@ -636,7 +636,7 @@ export function GuidesHub() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div className="plate-card grid grid-cols-1 divide-y divide-white/[0.08] overflow-hidden rounded-2xl lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             <div className="space-y-4 p-6 sm:p-7">
               <div className="space-y-1">
                 <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
@@ -732,7 +732,7 @@ export function GuidesHub() {
           className="space-y-6"
         >
           {/* Rules Summary Strip */}
-          <div className="grid grid-cols-2 divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="plate-card grid grid-cols-2 divide-y divide-white/[0.08] overflow-hidden rounded-2xl lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             {[
               {
                 label: "Account Cap",
@@ -768,7 +768,7 @@ export function GuidesHub() {
           </div>
 
           {/* Earning Methods */}
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]">
+          <div className="panel-surface overflow-hidden rounded-2xl">
             <div className="flex flex-col justify-between gap-3 border-b border-white/[0.08] p-6 sm:flex-row sm:items-end sm:p-7">
               <div className="space-y-1">
                 <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
@@ -822,7 +822,7 @@ export function GuidesHub() {
           </div>
 
           {/* 72-Hour Renewal & 15-Day Deletion Lifecycle */}
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]">
+          <div className="panel-surface overflow-hidden rounded-2xl">
             <div className="space-y-1 border-b border-white/[0.08] p-6 sm:p-7">
               <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
                 Keeping Your Free VPS Online

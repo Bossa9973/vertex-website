@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 /*
- * Vertex Nodes — Pure Obsidian (#000000) + Single Cobalt Accent (#2563eb / #3b82f6)
- * Hairline 1px borders (white/[0.08]) and native CSS details.eon-faq accordions.
+ * Vertex Nodes — Pure Obsidian (#000000) + Vertex Panel Deep Cobalt Glass + Tactile Grain
+ * Hairline 1px borders (white/[0.08]), glowing Cobalt actions, and native CSS details.eon-faq accordions.
  */
 
 :root {
   color-scheme: dark;
   --v-ink: #000000;
   --v-ground: #000000;
-  --v-plate: #0a0a0a;
-  --v-surface: #121212;
-  --v-raised: #1a1a1a;
+  --v-plate: #0b0c10;
+  --v-surface: #12141a;
+  --v-raised: #1a1d26;
   --v-text: #f4f5f8;
-  --v-muted: rgb(244 245 248 / 0.66);
-  --v-faint: rgb(244 245 248 / 0.50);
+  --v-muted: rgb(244 245 248 / 0.64);
+  --v-faint: rgb(244 245 248 / 0.46);
   --v-line: rgb(255 255 255 / 0.08);
   --v-line-strong: rgb(255 255 255 / 0.16);
   --v-accent: #2563eb;
@@ -28,8 +28,13 @@
   --v-danger: #f43f5e;
   --v-lit: #f4f5f8;
   --v-on-lit: #000000;
+  --v-glow-primary: rgb(37 99 235 / 0.24);
+  --v-glow-secondary: rgb(32 108 232 / 0.16);
   --v-nav-bg: rgb(0 0 0 / 0.84);
+  --v-vibrant-bg: rgb(255 255 255 / 0.07);
+  --v-vibrant-ring: rgb(255 255 255 / 0.16);
   --v-selection-bg: rgb(37 99 235 / 0.34);
+  --v-grain-opacity: 0.04;
 
   --gutter: clamp(20px, 4vw, 40px);
   --content: 1152px;
@@ -148,34 +153,79 @@ body {
   box-shadow: inset 0 0 0 1px var(--v-line-strong);
 }
 
-/* Primary Cobalt CTA Button (rounded-xl) */
+/* Primary Vertex Panel Cobalt CTA Button (rounded-xl) */
 @utility panel-cta {
-  background-image: linear-gradient(to top, #3b82f6, #2563eb);
-  border: 1px solid #3b82f6;
+  background-image: linear-gradient(to top, #2563eb, #3b82f6);
+  border: 1px solid rgb(96 165 250 / 0.6);
   border-radius: 12px;
   color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 10px 24px -8px rgb(37 99 235 / 0.52);
 }
 
-/* Secondary Obsidian CTA Button (rounded-xl) */
+/* Secondary Translucent Obsidian Glass Button (rounded-xl) */
 @utility panel-btn-secondary {
-  background-color: rgb(23 23 23 / 0.78);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  background-color: rgb(18 20 26 / 0.78);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.04) 0%,
+    transparent 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 12px;
   color: var(--v-text);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
-/* Flat Obsidian Surface (rounded-xl, 1px hairline) */
+/* Featured Cobalt Top-Edge Obsidian Glass Surface */
 @utility panel-surface {
-  background-color: var(--v-plate);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 12px;
+  background-color: rgb(14 16 22 / 0.76);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.035) 0%,
+    transparent 44%
+  );
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-top-color: rgb(59 130 246 / 0.35);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(16px);
 }
 
-/* Inset Code / Command / Credentials Well (rounded-xl, 1px hairline) */
+/* Inset Code / Command / Credentials Well */
 @utility panel-well {
-  background-color: #000000;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  background-color: rgb(0 0 0 / 0.65);
+  border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 12px;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.65);
+}
+
+/* Tactile fine SVG fractalNoise grain overlay */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@utility plate-card {
+  background-color: rgb(14 16 22 / 0.72);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.03) 0%,
+    transparent 44%
+  );
+  border: 1px solid var(--v-line);
+  border-radius: var(--radius-card);
+}
+
+@utility glass-panel {
+  background-color: rgb(14 16 22 / 0.76);
+  border: 1px solid var(--v-line);
+  backdrop-filter: blur(16px);
+}
+
+@utility vibrant {
+  background: var(--v-vibrant-bg);
+  box-shadow: inset 0 0 0 0.5px var(--v-vibrant-ring);
 }
 
 /* ── Smooth Native CSS FAQ Accordion (details.eon-faq) ───────────────────── */
