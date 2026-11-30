@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: VERTEX_LINKS.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#050506",
-    theme_color: "#0070f3",
+    background_color: "#000000",
+    theme_color: "#2563eb",
     icons: [
       {
         src: "/favicon.svg",

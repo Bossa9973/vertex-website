@@ -1,335 +1,318 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import NumberFlow from "@number-flow/react";
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { type KeyboardEvent, useRef, useState } from "react";
 import { BoltMark } from "@/components/vertex-logo";
 import { useVertexCatalog } from "@/lib/catalog-client";
-import { cn, formatBolts } from "@/lib/utils";
-import { VERTEX_LINKS } from "@/lib/vertex-data";
+import { cn } from "@/lib/utils";
+import {
+  type CatalogNode,
+  FREE_BOLTS_PLANS,
+  type PlatformPlan,
+  VERTEX_LINKS,
+} from "@/lib/vertex-data";
 
-interface BeastTier {
+interface TierPreset {
   id: string;
-  name: string;
+  targetRamGb: number;
+  fallbackPlanId: number;
   shortLabel: string;
-  ramGb: number;
-  vcpu: number;
-  diskGb: number;
-  bolts: number;
-  invites: number;
   boostNote?: string;
 }
 
-const BEAST_TIERS: readonly BeastTier[] = [
-  {
-    id: "nano",
-    name: "VPS Nano",
-    shortLabel: "13 GB Nano",
-    ramGb: 13,
-    vcpu: 3,
-    diskGb: 100,
-    bolts: 1000,
-    invites: 5,
-  },
+const TIER_PRESETS: readonly TierPreset[] = [
+  { id: "nano", targetRamGb: 13, fallbackPlanId: 1, shortLabel: "13 GB" },
   {
     id: "medium",
-    name: "VPS Medium",
-    shortLabel: "32 GB Medium",
-    ramGb: 32,
-    vcpu: 8,
-    diskGb: 300,
-    bolts: 3000,
-    invites: 15,
+    targetRamGb: 32,
+    fallbackPlanId: 5,
+    shortLabel: "32 GB",
     boostNote: "or 1 Boost",
   },
-  {
-    id: "xl",
-    name: "VPS XL",
-    shortLabel: "50 GB XL",
-    ramGb: 50,
-    vcpu: 10,
-    diskGb: 400,
-    bolts: 4000,
-    invites: 20,
-  },
+  { id: "xl", targetRamGb: 50, fallbackPlanId: 7, shortLabel: "50 GB" },
   {
     id: "enterprise",
-    name: "VPS Enterprise",
-    shortLabel: "96 GB Enterprise",
-    ramGb: 96,
-    vcpu: 16,
-    diskGb: 800,
-    bolts: 8000,
-    invites: 40,
+    targetRamGb: 96,
+    fallbackPlanId: 10,
+    shortLabel: "96 GB",
   },
 ];
 
-const FLAG_NODES = [
-  { code: "de", label: "Frankfurt, DE" },
-  { code: "us", label: "Ashburn, US" },
-  { code: "sg", label: "Singapore, SG" },
-] as const;
+function resolveTierPlan(
+  preset: TierPreset,
+  platformPlans: readonly PlatformPlan[],
+): PlatformPlan {
+  const fromCatalog =
+    platformPlans.find(
+      (p) => Math.round(p.ram_mb / 1024) === preset.targetRamGb,
+    ) ?? platformPlans.find((p) => p.id === preset.fallbackPlanId);
+
+  if (fromCatalog) return fromCatalog;
+
+  return (
+    FREE_BOLTS_PLANS.find((p) => p.id === preset.fallbackPlanId) ??
+    FREE_BOLTS_PLANS[0]
+  );
+}
+
+function formatNodeLocation(node: CatalogNode): string {
+  const raw = (node.location_name ?? node.name).trim();
+  const code = node.location_code?.toUpperCase();
+
+  if (raw === "Frankfurt, Germany" || (code === "DE" && !raw.includes(","))) {
+    return "Frankfurt, DE";
+  }
+  if (raw === "New York, USA") {
+    return "New York, USA";
+  }
+  if (raw === "Singapore" || (code === "SG" && !raw.includes(","))) {
+    return "Singapore, SG";
+  }
+  if (raw.includes(",")) return raw;
+  return code ? `${raw}, ${code}` : raw;
+}
 
 export function BeastComparisonHero() {
   const [selectedId, setSelectedId] = useState<string>("medium");
   const prefersReducedMotion = useReducedMotion();
   const { data } = useVertexCatalog();
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const sourcePlans =
+    data.platform_plans.length > 0 ? data.platform_plans : FREE_BOLTS_PLANS;
+
+  const resolvedTiers = TIER_PRESETS.map((preset) => {
+    const plan = resolveTierPlan(preset, sourcePlans);
+    const ramGb = Math.round(plan.ram_mb / 1024);
+    return {
+      ...preset,
+      plan,
+      ramGb,
+    };
+  });
 
   const selectedTier =
-    BEAST_TIERS.find((t) => t.id === selectedId) ?? BEAST_TIERS[1];
+    resolvedTiers.find((t) => t.id === selectedId) ?? resolvedTiers[1];
 
-  const operationalNodes =
-    data.nodes.length > 0
-      ? data.nodes.filter((n) => n.status === "operational").length
-      : 3;
-  const totalNodes = data.nodes.length > 0 ? data.nodes.length : 3;
+  const isMaintenance =
+    Boolean(data.meta.maintenance) || data.meta.status === "maintenance";
+  const operationalNodes = data.nodes.filter(
+    (node) => node.status === "operational",
+  ).length;
+  const totalNodes = data.nodes.length;
 
   const springTransition = prefersReducedMotion
     ? { duration: 0 }
     : { type: "spring" as const, stiffness: 400, damping: 30, mass: 0.8 };
 
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    let nextIndex: number | null = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (index + 1) % resolvedTiers.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (index - 1 + resolvedTiers.length) % resolvedTiers.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = resolvedTiers.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const target = resolvedTiers[nextIndex];
+      setSelectedId(target.id);
+      tabRefs.current[target.id]?.focus();
+    }
+  };
+
   return (
-    <section className="relative overflow-hidden bg-black pb-20 pt-28 sm:pb-24 sm:pt-32">
-      {/* Cobalt Ambient Background (Hue < 228° to keep pure dark cobalt, 0 purple P0s) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[520px] w-[860px] max-w-[96vw] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.22)_0%,rgba(32,108,232,0.12)_45%,transparent_72%)] blur-3xl" />
-        <div className="grain absolute inset-0 opacity-[0.035]" />
-      </div>
+    <section className="bg-black pt-28 pb-14 sm:pt-32 sm:pb-20">
+      <div className="container-page">
+        {/* Factual Spec Header */}
+        <div className="max-w-3xl">
+          <h1 className="text-[clamp(2.2rem,4.4vw,3.75rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
+            Bare-metal Ryzen 9 5950X KVM servers.{" "}
+            <span className="text-neutral-400">
+              Community-earned or dedicated IPv4.
+            </span>
+          </h1>
 
-      {/* Editorial Header */}
-      <div
-        data-reveal=""
-        className="mx-auto mb-10 max-w-5xl px-5 text-center sm:mb-12 sm:px-8"
-      >
-        <h1 className="text-[clamp(2.35rem,5.2vw,4.4rem)] font-semibold leading-[1.03] tracking-[-0.04em]">
-          <span className="block text-white">
-            A free VPS that doesn&apos;t feel free.
-          </span>
-          <span className="mt-1 block text-neutral-400">
-            Up to 96 GB DDR4 on Ryzen 9 5950X.
-          </span>
-        </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-neutral-400">
+            Deploy 13 GB to 96 GB DDR4 ECC and NVMe Gen4 Proxmox KVM instances.
+            Free tiers run on Discord BOLTs with a 72-hour renewal check; paid
+            dedicated-IPv4 tiers start at $14/mo.
+          </p>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base text-neutral-300 sm:text-lg">
-          Real Proxmox VE KVM servers earned through our Discord community with
-          zero credit card. Need dedicated public IPv4 and zero checks? Paid
-          tiers start at $14/mo.
-        </p>
-
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={VERTEX_LINKS.panel}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="panel-cta rounded-xl px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white transition-opacity hover:opacity-95"
-          >
-            Claim a free VPS
-          </a>
-          <a
-            href="#plans"
-            className="panel-btn-secondary rounded-xl px-6 py-3 text-sm font-medium tracking-[-0.01em] text-white/90 hover:text-white"
-          >
-            See all plans
-          </a>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={VERTEX_LINKS.panel}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="panel-cta inline-flex h-11 items-center justify-center rounded-xl px-5 text-sm font-medium transition-all hover:brightness-110"
+            >
+              Open Panel
+            </a>
+            <a
+              href="#plans"
+              className="panel-btn-secondary inline-flex h-11 items-center justify-center rounded-xl px-5 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
+            >
+              See all plans
+            </a>
+          </div>
         </div>
-      </div>
 
-      {/* Hero Centerpiece — Interactive "Vertex Free Beast vs Typical Free Host" Glass Card */}
-      <div data-reveal="" className="mx-auto max-w-5xl px-5 sm:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 border-t-blue-500/45 bg-neutral-900/70 shadow-[0px_0px_130px_-24px_rgba(37,99,235,0.45)] backdrop-blur-xl">
-          {/* Top Control Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] bg-black/40 px-5 py-4 sm:px-6">
-            {/* Live Fleet Proof */}
-            <div className="flex items-center gap-2.5">
-              <div className="flex -space-x-1.5 overflow-hidden">
-                {FLAG_NODES.map((node) => (
-                  <span
-                    key={node.code}
-                    className="relative inline-flex h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/60"
-                    title={node.label}
-                  >
-                    <Image
-                      src={`https://flagcdn.com/w40/${node.code}.png`}
-                      alt={node.label}
-                      fill
-                      sizes="20px"
-                      className="object-cover"
-                      unoptimized
-                    />
+        {/* Live Catalog-Hydrated Tier Preview */}
+        <div className="mt-10 overflow-hidden rounded-2xl border border-white/[0.08] bg-black sm:mt-12">
+          {/* Top Bar: Live Nodes & Tier Tabs */}
+          <div className="flex flex-col gap-4 border-b border-white/[0.08] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="space-y-1">
+              <p className="font-mono text-xs tabular-nums text-white">
+                {isMaintenance
+                  ? `Maintenance active · ${operationalNodes}/${totalNodes} Proxmox nodes online`
+                  : `${operationalNodes}/${totalNodes} Proxmox nodes operational`}
+              </p>
+              <p className="text-xs text-neutral-400">
+                {data.nodes.map((node, index) => (
+                  <span key={node.id}>
+                    {index > 0 ? " · " : ""}
+                    <span
+                      className={
+                        node.status === "maintenance"
+                          ? "text-amber-400"
+                          : node.status === "full"
+                            ? "text-neutral-500"
+                            : "text-neutral-300"
+                      }
+                    >
+                      {formatNodeLocation(node)}
+                    </span>
                   </span>
                 ))}
-              </div>
-              <div className="flex items-center gap-1.5 text-xs font-mono text-neutral-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>
-                  {operationalNodes}/{totalNodes} Proxmox nodes online
-                </span>
-              </div>
+              </p>
             </div>
 
-            {/* Spring Tier Switcher */}
             <div
               role="tablist"
-              aria-label="Free Tier Presets"
-              className="inline-flex rounded-xl border border-white/[0.08] bg-black/60 p-1"
+              aria-label="Free BOLTs tier preview"
+              className="grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-black p-1 sm:inline-flex"
             >
-              {BEAST_TIERS.map((tier) => {
-                const isSelected = tier.id === selectedId;
+              {resolvedTiers.map((tier, index) => {
+                const isSelected = tier.id === selectedTier.id;
                 return (
                   <button
                     key={tier.id}
+                    ref={(el) => {
+                      tabRefs.current[tier.id] = el;
+                    }}
+                    type="button"
                     role="tab"
+                    id={`hero-tier-tab-${tier.id}`}
                     aria-selected={isSelected}
+                    aria-controls="hero-tier-panel"
+                    tabIndex={isSelected ? 0 : -1}
                     onClick={() => setSelectedId(tier.id)}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
                     className={cn(
-                      "relative rounded-lg px-2.5 py-1.5 text-xs font-medium tracking-tight transition-colors sm:px-3 sm:text-xs",
+                      "relative z-10 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-medium tabular-nums transition-colors",
                       isSelected
                         ? "text-white"
-                        : "text-neutral-400 hover:text-white"
+                        : "text-neutral-400 hover:text-white",
                     )}
                   >
                     {isSelected && (
                       <motion.span
                         layoutId="beast-tier-active-pill"
                         transition={springTransition}
-                        className="absolute inset-0 rounded-lg bg-blue-600 shadow-sm"
+                        className="absolute inset-0 -z-10 rounded-xl border border-blue-400/50 bg-gradient-to-t from-blue-500 to-blue-600"
                       />
                     )}
-                    <span className="relative z-10">{tier.shortLabel}</span>
+                    <span>{tier.shortLabel}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Hairline Comparison Table */}
-          <div className="overflow-x-auto">
-            <div className="min-w-[620px] divide-y divide-white/[0.07] text-sm">
-              {/* Table Column Headers */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] px-5 py-3 text-xs font-mono uppercase tracking-wider text-neutral-400 sm:px-6">
-                <div>Specification</div>
-                <div>Typical free VPS host</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 font-semibold text-white">
-                  Vertex Nodes · {selectedTier.name}
-                </div>
+          {/* Animated Spec Readout */}
+          <div
+            role="tabpanel"
+            id="hero-tier-panel"
+            aria-labelledby={`hero-tier-tab-${selectedTier.id}`}
+            className="grid grid-cols-2 gap-px bg-white/[0.08] sm:grid-cols-4"
+          >
+            <div className="bg-black p-5 sm:p-6">
+              <div className="text-xs text-neutral-400">Memory</div>
+              <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+                <NumberFlow
+                  value={selectedTier.ramGb}
+                  locales="en-US"
+                  format={{ useGrouping: true }}
+                />{" "}
+                GB
               </div>
+              <div className="mt-1 text-xs text-neutral-500">DDR4 ECC</div>
+            </div>
 
-              {/* Row 1: Memory */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] items-center px-5 py-3.5 sm:px-6">
-                <div className="font-medium text-neutral-300">Memory (RAM)</div>
-                <div className="text-neutral-500">512 MB – 1 GB shared</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 font-semibold text-white">
-                  <span className="font-mono text-base text-white">
-                    <NumberFlow
-                      value={selectedTier.ramGb}
-                      locales="en-US"
-                    />{" "}
-                    GB
-                  </span>{" "}
-                  <span className="text-xs font-normal text-neutral-300">
-                    DDR4 ECC
-                  </span>
-                </div>
+            <div className="bg-black p-5 sm:p-6">
+              <div className="text-xs text-neutral-400">Compute</div>
+              <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+                <NumberFlow
+                  value={selectedTier.plan.cpu}
+                  locales="en-US"
+                  format={{ useGrouping: true }}
+                />{" "}
+                vCPU
               </div>
-
-              {/* Row 2: Processor */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] items-center px-5 py-3.5 sm:px-6">
-                <div className="font-medium text-neutral-300">Processor</div>
-                <div className="text-neutral-500">Throttled 1 vCPU (fair-share)</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 font-semibold text-white">
-                  <span className="font-mono text-base text-white">
-                    <NumberFlow
-                      value={selectedTier.vcpu}
-                      locales="en-US"
-                    />{" "}
-                    vCPU
-                  </span>{" "}
-                  <span className="text-xs font-normal text-neutral-300">
-                    AMD Ryzen 9 5950X
-                  </span>
-                </div>
+              <div className="mt-1 text-xs text-neutral-500">
+                Ryzen 9 5950X
               </div>
+            </div>
 
-              {/* Row 3: Virtualization */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] items-center px-5 py-3.5 sm:px-6">
-                <div className="font-medium text-neutral-300">Virtualization</div>
-                <div className="text-neutral-500">Locked container, no Docker / root</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 font-medium text-white">
-                  Full Proxmox VE KVM{" "}
-                  <span className="text-xs text-neutral-400">
-                    (root + nested VM / LXC)
-                  </span>
-                </div>
+            <div className="bg-black p-5 sm:p-6">
+              <div className="text-xs text-neutral-400">Storage</div>
+              <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+                <NumberFlow
+                  value={selectedTier.plan.disk_gb}
+                  locales="en-US"
+                  format={{ useGrouping: true }}
+                />{" "}
+                GB
               </div>
+              <div className="mt-1 text-xs text-neutral-500">NVMe Gen4</div>
+            </div>
 
-              {/* Row 4: Storage */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] items-center px-5 py-3.5 sm:px-6">
-                <div className="font-medium text-neutral-300">NVMe Storage</div>
-                <div className="text-neutral-500">5 – 10 GB shared HDD/SATA</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 font-semibold text-white">
-                  <span className="font-mono text-base text-white">
-                    <NumberFlow
-                      value={selectedTier.diskGb}
-                      locales="en-US"
-                    />{" "}
-                    GB
-                  </span>{" "}
-                  <span className="text-xs font-normal text-neutral-300">
-                    NVMe Gen4
-                  </span>
-                </div>
+            <div className="bg-black p-5 sm:p-6">
+              <div className="text-xs text-neutral-400">
+                {selectedTier.plan.name}
               </div>
-
-              {/* Row 5: Apps & Access */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] items-center px-5 py-3.5 sm:px-6">
-                <div className="font-medium text-neutral-300">Apps & Access</div>
-                <div className="text-neutral-500">Blocked ports, web-only terminal</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 text-xs leading-relaxed text-white">
-                  1-Click Pterodactyl + CF Tunnel & Zero-IPv4 SSH (sish, tmate,
-                  sshx)
-                </div>
+              <div className="mt-2 flex items-center gap-1.5 font-mono text-2xl font-semibold tracking-tight tabular-nums text-white sm:text-3xl">
+                <BoltMark className="h-4 w-4 text-amber-400" />
+                <NumberFlow
+                  value={selectedTier.plan.bolts}
+                  locales="en-US"
+                  format={{ useGrouping: true }}
+                />
               </div>
-
-              {/* Row 6: Honest Requirement */}
-              <div className="grid grid-cols-[1.1fr_1.4fr_1.6fr] items-center px-5 py-3.5 sm:px-6">
-                <div className="font-medium text-neutral-300">Requirement</div>
-                <div className="text-neutral-500">Credit card auto-charge trap</div>
-                <div className="border-l border-blue-500/20 bg-blue-500/[0.04] px-4 font-medium text-white">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1 font-mono text-sm font-semibold text-amber-400">
-                      <BoltMark className="h-3.5 w-3.5 text-amber-400" />
-                      {formatBolts(selectedTier.bolts)} BOLTs
-                    </span>
-                    <span className="text-xs text-neutral-300">
-                      ({selectedTier.invites} Discord invites
-                      {selectedTier.boostNote
-                        ? ` · ${selectedTier.boostNote}`
-                        : ""}
-                      ) · 72h check
-                    </span>
-                  </div>
-                </div>
+              <div className="mt-1 text-xs text-neutral-500">
+                {selectedTier.plan.invites} invites
+                {selectedTier.boostNote ? ` · ${selectedTier.boostNote}` : ""} ·
+                72h check
               </div>
             </div>
           </div>
 
-          {/* Footer Sub-Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-black/60 px-5 py-3 text-xs text-neutral-400 sm:px-6">
-            <span>
-              All free tiers renew monthly using community BOLTs with zero credit
-              card required.
+          {/* Factual Runtime Strip */}
+          <div className="border-t border-white/[0.08] px-5 py-3.5 text-xs leading-relaxed text-neutral-400 sm:px-6">
+            Proxmox VE KVM with root and nested LXC support · Outbound SSH (
+            <span className="font-mono text-neutral-300">
+              {VERTEX_LINKS.sshHost}
             </span>
-            <Link
-              href="/plans"
-              className="font-medium text-blue-400 transition-colors hover:text-blue-300"
-            >
-              Compare all 10 free & 4 paid tiers →
-            </Link>
+            ), tmate, sshx, and noVNC · 1-Click Pterodactyl over Cloudflare
+            Tunnel
           </div>
         </div>
       </div>

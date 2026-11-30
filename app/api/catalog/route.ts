@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   FALLBACK_CATALOG,
+  sanitizeCatalogPayload,
   VERTEX_LINKS,
   type VertexCatalogResponse,
 } from "@/lib/vertex-data";
@@ -8,23 +9,21 @@ import {
 export const dynamic = "force-dynamic";
 
 const UPSTREAM_TIMEOUT_MS = 4000;
+const SERVER_CACHE_TTL_MS = 15_000;
+const LIVE_CACHE_HEADER = "public, s-maxage=15, stale-while-revalidate=30";
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+interface UpstreamCatalogEnvelope {
+  source: "live" | "fallback";
+  data: VertexCatalogResponse;
 }
 
-function isValidCatalogPayload(payload: unknown): payload is VertexCatalogResponse {
-  if (!isRecord(payload)) return false;
-  return (
-    Array.isArray(payload.platform_plans) &&
-    Array.isArray(payload.paid_plans) &&
-    Array.isArray(payload.nodes) &&
-    Array.isArray(payload.templates) &&
-    isRecord(payload.meta)
-  );
-}
+let inflightUpstream: Promise<UpstreamCatalogEnvelope> | null = null;
+let cachedLiveEnvelope: {
+  envelope: UpstreamCatalogEnvelope;
+  expiresAt: number;
+} | null = null;
 
-export async function GET() {
+async function fetchUpstreamCatalog(): Promise<UpstreamCatalogEnvelope> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
@@ -37,47 +36,63 @@ export async function GET() {
     });
 
     if (!response.ok) {
-      return NextResponse.json(
-        { source: "fallback" as const, ...FALLBACK_CATALOG },
-        { status: 200, headers: { "Cache-Control": "no-store" } },
-      );
+      return { source: "fallback", data: FALLBACK_CATALOG };
     }
 
     const json: unknown = await response.json();
-    if (!isValidCatalogPayload(json)) {
-      return NextResponse.json(
-        { source: "fallback" as const, ...FALLBACK_CATALOG },
-        { status: 200, headers: { "Cache-Control": "no-store" } },
-      );
+    const sanitized = sanitizeCatalogPayload(json);
+    if (!sanitized) {
+      return { source: "fallback", data: FALLBACK_CATALOG };
     }
 
-    const merged: VertexCatalogResponse = {
-      platform_plans:
-        json.platform_plans.length > 0
-          ? json.platform_plans
-          : FALLBACK_CATALOG.platform_plans,
-      paid_plans:
-        json.paid_plans.length > 0
-          ? json.paid_plans
-          : FALLBACK_CATALOG.paid_plans,
-      nodes: json.nodes.length > 0 ? json.nodes : FALLBACK_CATALOG.nodes,
-      templates:
-        json.templates.length > 0
-          ? json.templates
-          : FALLBACK_CATALOG.templates,
-      meta: json.meta,
+    return {
+      source: sanitized.isCompleteLive ? "live" : "fallback",
+      data: sanitized.data,
     };
-
-    return NextResponse.json(
-      { source: "live" as const, ...merged },
-      { status: 200, headers: { "Cache-Control": "no-store" } },
-    );
   } catch {
-    return NextResponse.json(
-      { source: "fallback" as const, ...FALLBACK_CATALOG },
-      { status: 200, headers: { "Cache-Control": "no-store" } },
-    );
+    return { source: "fallback", data: FALLBACK_CATALOG };
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function GET() {
+  if (cachedLiveEnvelope && Date.now() < cachedLiveEnvelope.expiresAt) {
+    return NextResponse.json(
+      {
+        source: cachedLiveEnvelope.envelope.source,
+        ...cachedLiveEnvelope.envelope.data,
+      },
+      { status: 200, headers: { "Cache-Control": LIVE_CACHE_HEADER } },
+    );
+  }
+
+  if (!inflightUpstream) {
+    inflightUpstream = fetchUpstreamCatalog()
+      .then((envelope) => {
+        if (envelope.source === "live") {
+          cachedLiveEnvelope = {
+            envelope,
+            expiresAt: Date.now() + SERVER_CACHE_TTL_MS,
+          };
+        }
+        return envelope;
+      })
+      .finally(() => {
+        inflightUpstream = null;
+      });
+  }
+
+  const envelope = await inflightUpstream;
+
+  return NextResponse.json(
+    { source: envelope.source, ...envelope.data },
+    {
+      status: 200,
+      headers: {
+        "Cache-Control":
+          envelope.source === "live" ? LIVE_CACHE_HEADER : "no-store",
+      },
+    },
+  );
 }

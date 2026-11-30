@@ -61,18 +61,18 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-line bg-ink/80 text-text">
+    <footer className="border-t border-white/[0.08] bg-black text-text">
       <div className="container-page py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-4">
-            <Link href="/" className="group inline-flex items-center">
+            <Link href="/" className="inline-flex items-center">
               <VertexLogo />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted">
-              High-RAM AMD Ryzen 9 5950X KVM virtual servers. Earn 13 GB – 96 GB
-              DDR4 compute with BOLTs, launch 1-click Pterodactyl over Cloudflare
-              Tunnels, or build a crypto-native VPS brand.
+              High-RAM AMD Ryzen 9 5950X KVM virtual servers. Earn 13 GB to
+              96 GB DDR4 compute with BOLTs, launch 1-click Pterodactyl over
+              Cloudflare Tunnels, or build a crypto-native VPS brand.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <code className="panel-well inline-flex items-center px-3 py-1 font-mono text-[11px] text-muted">
@@ -80,13 +80,9 @@ export function SiteFooter() {
               </code>
               <Link
                 href="/status"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-plate px-3 py-1 font-mono text-[11px] text-success transition-colors hover:border-line-strong"
+                className="inline-flex items-center rounded-xl border border-white/[0.08] bg-black px-3 py-1 font-mono text-[11px] text-emerald-400 transition-colors hover:border-white/20"
               >
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-success"
-                  aria-hidden="true"
-                />
-                <span>Status</span>
+                Node Status
               </Link>
             </div>
           </div>
@@ -95,7 +91,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title} className="space-y-3">
-                <h2 className="text-xs font-semibold text-faint">
+                <h2 className="text-xs font-semibold text-neutral-400">
                   {col.title}
                 </h2>
                 <ul className="space-y-2.5 text-sm">
@@ -127,7 +123,7 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-neutral-400 sm:flex-row sm:items-center">
           <p>
             © {year} Vertex Nodes. Powered by Proxmox VE KVM &amp; AMD Ryzen 9
             5950X.

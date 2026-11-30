@@ -1,8 +1,6 @@
-import { ArrowUpRight, Cpu, Layers, Scale } from "lucide-react";
 import type { Metadata } from "next";
 import { ComparisonMatrix } from "@/components/plans/comparison-matrix";
 import { PlansExplorer } from "@/components/plans/plans-explorer";
-import { VertexBoltIcon } from "@/components/vertex-logo";
 import { HARDWARE_SPECS, VERTEX_LINKS } from "@/lib/vertex-data";
 
 export const metadata: Metadata = {
@@ -25,101 +23,63 @@ export const metadata: Metadata = {
 
 export default function PlansPage() {
   return (
-    <div className="relative overflow-x-clip">
-      {/* Page Hero */}
-      <section className="relative border-b border-line pt-[calc(var(--nav-height)+40px)] pb-12 sm:pt-[calc(var(--nav-height)+56px)] sm:pb-16">
-        <div
-          aria-hidden="true"
-          className="grid-backdrop pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_78%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[min(760px,92vw)] -translate-x-1/2 rounded-full opacity-55 blur-3xl"
-          style={{ background: "var(--v-glow-primary)" }}
-        />
-
-        <div className="container-page relative space-y-6">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-capsule border border-line-strong bg-plate/90 px-3.5 py-1.5 font-mono text-[11px] font-medium text-muted backdrop-blur-md">
-            <Cpu className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-            <span className="text-text">{HARDWARE_SPECS.cpuModel}</span>
-            <span className="opacity-40" aria-hidden="true">
-              ·
-            </span>
-            <span>{HARDWARE_SPECS.hypervisor}</span>
-            <span className="opacity-40" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-bolts">13 GB – 96 GB DDR4</span>
-          </div>
-
+    <div className="bg-black">
+      {/* Page Header */}
+      <section className="border-b border-white/[0.08] pt-[calc(var(--nav-height)+40px)] pb-10 sm:pt-[calc(var(--nav-height)+56px)] sm:pb-12">
+        <div className="container-page space-y-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl space-y-4">
-              <h1 className="text-display font-semibold tracking-tight text-text">
+            <div className="max-w-3xl space-y-3">
+              <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                {HARDWARE_SPECS.cpuModel} · {HARDWARE_SPECS.hypervisor} · 13 GB to 96 GB DDR4
+              </p>
+              <h1 className="text-display font-semibold tracking-tight text-white">
                 Ryzen 9 5950X KVM Plans
               </h1>
-              <p className="text-lede max-w-2xl text-muted">
-                Earn high-RAM Linux KVM servers for free through the community{" "}
-                <span className="font-medium text-text">BOLTs economy</span>, or
-                deploy unmetered{" "}
-                <span className="font-medium text-text">Dedicated Public IPv4</span>{" "}
-                machines with zero 72-hour checks and full Windows &amp; Linux support.
+              <p className="text-lede max-w-2xl text-neutral-400">
+                Deploy high-RAM Linux KVM instances with community BOLTs, or run
+                unmetered Dedicated Public IPv4 servers with Windows &amp; Linux
+                support and no 72-hour checks.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={VERTEX_LINKS.panel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-capsule bg-accent px-5 text-sm font-semibold text-accent-contrast shadow-[0_0_24px_-6px_var(--v-glow-primary)] transition-all hover:brightness-110"
+                className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-semibold transition-opacity hover:opacity-95"
               >
-                <span>Open Vertex Panel</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Open Vertex Panel
               </a>
               <a
                 href={VERTEX_LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-capsule border border-line-strong bg-plate px-5 text-sm font-semibold text-text transition-colors hover:bg-surface"
+                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
               >
-                <span>Join Discord</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Join Discord
               </a>
             </div>
           </div>
 
-          {/* Section Quick-Jump Nav */}
           <nav
             aria-label="On this page"
-            className="flex flex-wrap items-center gap-2 pt-2"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-4 text-xs font-medium text-neutral-400"
           >
-            <a
-              href="#tiers"
-              className="inline-flex items-center gap-1.5 rounded-capsule border border-line bg-plate px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-text"
-            >
-              <Cpu className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span>VPS Tiers</span>
+            <a href="#tiers" className="transition-colors hover:text-white">
+              VPS Tiers
             </a>
             <a
               href="#calculator"
-              className="inline-flex items-center gap-1.5 rounded-capsule border border-bolts/25 bg-bolts-soft px-3.5 py-1.5 text-xs font-medium text-bolts transition-colors hover:brightness-110"
+              className="text-amber-400 transition-colors hover:text-amber-300"
             >
-              <VertexBoltIcon className="h-3.5 w-3.5" />
-              <span>BOLTs Calculator</span>
+              BOLTs Calculator
             </a>
-            <a
-              href="#templates"
-              className="inline-flex items-center gap-1.5 rounded-capsule border border-line bg-plate px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-text"
-            >
-              <Layers className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span>OS Templates</span>
+            <a href="#templates" className="transition-colors hover:text-white">
+              OS Templates
             </a>
-            <a
-              href="#compare"
-              className="inline-flex items-center gap-1.5 rounded-capsule border border-line bg-plate px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-text"
-            >
-              <Scale className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span>Free vs. Paid</span>
+            <a href="#compare" className="transition-colors hover:text-white">
+              Free vs. Paid
             </a>
           </nav>
         </div>

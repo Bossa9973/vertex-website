@@ -1,321 +1,315 @@
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  Coins,
-  Globe2,
-  Percent,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  Wallet,
-} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProfitSimulator } from "@/components/resellers/profit-simulator";
-import { StorefrontPreviews } from "@/components/resellers/storefront-previews";
 import { RESELLER_PROGRAM, VERTEX_LINKS } from "@/lib/vertex-data";
 
 export const metadata: Metadata = {
   title: "Crypto-Native VPS Reseller Program",
   description:
-    "Launch a white-label KVM VPS brand on Vertex infrastructure. Choose Zero-Cost ($0 upfront, up to 30% markup) or Own-Inventory (100% revenue credit), earn 10% referral commissions, and withdraw in USDT, SOL, BTC, LTC, or ETH.",
+    "Sell Vertex Ryzen 9 5950X KVM servers under your own brand. Choose Zero-Cost ($0 upfront, up to 30% markup) or Own-Inventory (100% revenue credit), earn 10% lifetime referrals, and withdraw in USDT, SOL, BTC, LTC, or ETH.",
+  alternates: { canonical: "/resellers" },
   openGraph: {
     title: "Crypto-Native VPS Reseller Program · Vertex Nodes",
     description:
-      "Zero-Cost or Own-Inventory KVM reselling with automated Proxmox provisioning, /pay links, hosted /store storefronts, Shadow DOM embed widget, and zero-login client mini-panel.",
+      "White-label KVM reselling with automated Proxmox provisioning, NOWPayments & Maxelpay crypto checkout, 10% lifetime referrals, and crypto payouts.",
+    url: "/resellers",
+  },
+  twitter: {
+    title: "Crypto-Native VPS Reseller Program · Vertex Nodes",
+    description:
+      "Zero-Cost or Own-Inventory KVM reselling on Ryzen 9 5950X hardware with NOWPayments & Maxelpay settlement.",
   },
 };
 
+const DELIVERY_SURFACES = [
+  {
+    title: "Automated Proxmox Provisioning",
+    description:
+      "Paid orders trigger KVM deployment automatically after crypto confirmation with no manual ticket fulfillment.",
+  },
+  {
+    title: "NOWPayments & Maxelpay Checkout",
+    description:
+      "NOWPayments handles primary crypto settlement with Maxelpay configured as an automatic fallback gateway.",
+  },
+  {
+    title: "White-Label Storefront & Checkout Links",
+    description:
+      "Sell through a hosted reseller storefront, single-use checkout links, or an embeddable storefront widget.",
+  },
+  {
+    title: "Zero-Login Client Mini-Panel",
+    description:
+      "Buyers manage power actions, live telemetry, and browser noVNC console via a token-authenticated mini-panel.",
+  },
+] as const;
+
 export default function ResellersPage() {
   return (
-    <div className="relative pb-24 pt-[calc(var(--nav-height)+40px)]">
-      {/* Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[460px] opacity-60"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 50% 0%, var(--v-glow-primary) 0%, transparent 72%)",
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="container-page relative">
-        <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-capsule border border-line bg-plate/90 px-3.5 py-1.5 font-mono text-xs font-medium text-accent">
-            <Coins className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Crypto-Native B2B VPS Infrastructure</span>
+    <div className="bg-black">
+      {/* Page Header */}
+      <section className="border-b border-white/[0.08] pt-[calc(var(--nav-height)+40px)] pb-10 sm:pt-[calc(var(--nav-height)+56px)] sm:pb-12">
+        <div className="container-page flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl space-y-3">
+            <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+              B2B Partner Infrastructure
+            </p>
+            <h1 className="text-display font-semibold tracking-tight text-white">
+              White-Label KVM Reselling
+            </h1>
+            <p className="text-lede max-w-2xl text-neutral-400">
+              Sell Ryzen 9 5950X Proxmox KVM servers under your own brand with
+              automated provisioning, crypto settlement via NOWPayments and
+              Maxelpay, and a token-based client mini-panel.
+            </p>
           </div>
-          <h1 className="text-display font-semibold text-text">
-            {RESELLER_PROGRAM.headline}
-          </h1>
-          <p className="text-lede text-muted">{RESELLER_PROGRAM.subheadline}</p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href={VERTEX_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-capsule bg-accent px-6 text-sm font-semibold text-accent-contrast shadow-[0_0_24px_-6px_var(--v-glow-primary)] transition-all hover:brightness-110 active:scale-[0.99]"
+              className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-semibold transition-opacity hover:opacity-95"
             >
-              <span>Apply on Discord</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Apply on Discord
             </a>
             <a
-              href="#simulator"
-              className="inline-flex h-11 items-center gap-2 rounded-capsule border border-line-strong bg-plate px-5 text-sm font-semibold text-text transition-colors hover:bg-surface"
+              href={VERTEX_LINKS.panelReseller}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
             >
-              <span>Simulate Monthly Profit</span>
+              Reseller Portal
             </a>
           </div>
         </div>
-
-        {/* Key Numbers Strip */}
-        <div
-          data-reveal
-          className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4"
-        >
-          {[
-            { value: "$0 Upfront", label: "Zero-Cost tier (up to 30% markup)" },
-            { value: "100%", label: "Revenue credited on Own-Inventory" },
-            { value: "10%", label: "Lifetime referral commission on partners" },
-            { value: "~$10 USD", label: "Min crypto payout across 5 coins" },
-          ].map((item) => (
-            <div key={item.label} className="plate-card p-4 sm:p-5">
-              <p className="font-mono text-xl font-bold text-text sm:text-2xl">
-                {item.value}
-              </p>
-              <p className="mt-1 text-xs text-muted">{item.label}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
-      {/* Two Business Models Side-by-Side */}
-      <section data-reveal className="container-page mt-16 sm:mt-20">
-        <div className="space-y-2">
-          <p className="font-mono text-xs font-medium tracking-wider text-accent uppercase">
-            Two Business Models
-          </p>
-          <h2 className="text-headline font-semibold text-text">
-            Start at $0 Risk or Scale With Own Inventory
-          </h2>
-          <p className="max-w-2xl text-sm text-muted sm:text-base">
-            Every vetted partner gets automated Proxmox KVM provisioning, NOWPayments &amp; Maxelpay crypto checkout, and white-label client delivery. Pick the financial model that matches your stage.
-          </p>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Model 1: Zero-Cost */}
-          <div className="plate-card flex flex-col justify-between p-6 sm:p-8">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-capsule bg-accent/15 px-3 py-1 font-mono text-xs font-semibold text-accent">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Zero-Cost Partner</span>
-                </span>
-                <span className="font-mono text-xs font-semibold text-bolts">
-                  Max 30% Markup Cap
-                </span>
-              </div>
-
-              <div className="mt-5 flex items-baseline gap-2">
-                <span className="font-mono text-4xl font-bold tracking-tight text-text">
-                  $0
-                </span>
-                <span className="text-sm text-muted">
-                  upfront · no monthly platform fee
-                </span>
-              </div>
-
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Sell directly from Vertex&apos;s wholesale Ryzen 9 5950X KVM inventory with zero upfront capital. Set any markup up to a strict{" "}
-                <strong className="text-text">30% ceiling</strong> above base price — when a client pays, Vertex keeps the base cost and credits 100% of your markup straight to your crypto balance.
-              </p>
-
-              <ul className="mt-6 space-y-3 text-sm text-muted">
-                {RESELLER_PROGRAM.models[0].features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-success"
-                      aria-hidden="true"
-                    />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 rounded-control border border-line bg-surface/70 p-4 text-xs text-muted">
-              <strong className="text-text">How settlement works:</strong> Base $26 + 25% markup ($32.50 retail) → Vertex retains $26 base and credits{" "}
-              <span className="font-mono font-semibold text-success">+$6.50</span> to your balance instantly.
-            </div>
+      {/* Main Content */}
+      <div className="container-page space-y-16 py-12 sm:space-y-20 sm:py-16">
+        {/* Partner Models: Connected Hairline Layout */}
+        <section aria-labelledby="reseller-models-heading" className="space-y-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+              Partner Models
+            </p>
+            <h2
+              id="reseller-models-heading"
+              className="text-headline font-semibold tracking-tight text-white"
+            >
+              Zero-Cost or Own-Inventory
+            </h2>
+            <p className="max-w-2xl text-sm text-neutral-400">
+              Both tiers share automated Proxmox provisioning, crypto checkout,
+              and client delivery. Choose based on whether you draw from shared
+              wholesale inventory or bring allocated node capacity.
+            </p>
           </div>
 
-          {/* Model 2: Own-Inventory */}
-          <div className="plate-card relative flex flex-col justify-between border-accent/50 p-6 shadow-[0_0_40px_-18px_var(--v-glow-primary)] sm:p-8">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-capsule bg-success-soft px-3 py-1 font-mono text-xs font-semibold text-success">
-                  <Server className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Own-Inventory Partner</span>
-                </span>
-                <span className="font-mono text-xs font-semibold text-success">
-                  100% Credited · No Cap
-                </span>
-              </div>
+          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]">
+            <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+              {/* Zero-Cost Partner */}
+              <article className="flex flex-col justify-between p-6 sm:p-8">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-xl font-semibold tracking-tight text-white">
+                      {RESELLER_PROGRAM.models[0].name}
+                    </h3>
+                    <span className="font-mono text-xs font-semibold text-blue-400">
+                      Up to 30% markup
+                    </span>
+                  </div>
 
-              <div className="mt-5 flex items-baseline gap-2">
-                <span className="font-mono text-4xl font-bold tracking-tight text-text">
-                  100%
-                </span>
-                <span className="text-sm text-muted">
-                  of checkout revenue credited to your crypto balance
-                </span>
-              </div>
+                  <p className="mt-4 font-mono text-3xl font-bold tracking-tight text-white">
+                    $0{" "}
+                    <span className="font-sans text-sm font-normal text-neutral-400">
+                      upfront · no monthly platform fee
+                    </span>
+                  </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Designed for established hosts and agencies bringing prepaid wholesale or allocated Proxmox node capacity. Set{" "}
-                <strong className="text-text">arbitrary custom retail prices</strong> with zero markup ceiling and receive 100% of every client checkout into your withdrawable crypto balance.
-              </p>
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                    Resell from Vertex&apos;s wholesale KVM inventory with zero
+                    capital outlay. Set retail markups up to 30% above base cost
+                    and keep 100% of the markup on every confirmed order.
+                  </p>
 
-              <ul className="mt-6 space-y-3 text-sm text-muted">
-                {RESELLER_PROGRAM.models[1].features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-success"
-                      aria-hidden="true"
-                    />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+                  <ul className="mt-6 list-disc space-y-2 pl-4 text-sm text-neutral-300 marker:text-neutral-600">
+                    <li>$0 deposit or recurring platform fee</li>
+                    <li>Instant Proxmox provisioning on payment confirmation</li>
+                    <li>Custom retail pricing up to 30% above wholesale base</li>
+                    <li>Hosted storefront, checkout links, and client mini-panel</li>
+                  </ul>
+                </div>
+
+                <p className="mt-8 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-neutral-400">
+                  <span className="font-semibold text-white">Settlement:</span>{" "}
+                  $26 base with a 25% markup ($32.50 retail) retains $26 base
+                  and credits{" "}
+                  <span className="font-mono font-semibold text-emerald-400">
+                    +$6.50
+                  </span>{" "}
+                  to your balance.
+                </p>
+              </article>
+
+              {/* Own-Inventory Partner */}
+              <article className="flex flex-col justify-between bg-blue-500/[0.02] p-6 sm:p-8">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-xl font-semibold tracking-tight text-white">
+                      {RESELLER_PROGRAM.models[1].name}
+                    </h3>
+                    <span className="font-mono text-xs font-semibold text-emerald-400">
+                      No markup ceiling
+                    </span>
+                  </div>
+
+                  <p className="mt-4 font-mono text-3xl font-bold tracking-tight text-white">
+                    100%{" "}
+                    <span className="font-sans text-sm font-normal text-neutral-400">
+                      of checkout revenue credited
+                    </span>
+                  </p>
+
+                  <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                    For hosts and agencies operating on prepaid wholesale or
+                    allocated node capacity. Set any retail price with no
+                    ceiling and retain 100% of every customer payment.
+                  </p>
+
+                  <ul className="mt-6 list-disc space-y-2 pl-4 text-sm text-neutral-300 marker:text-neutral-600">
+                    <li>Prepaid wholesale capacity with no 30% markup cap</li>
+                    <li>100% of retail checkout credited to your balance</li>
+                    <li>Standalone Next.js storefront and white-label mini-panel</li>
+                    <li>Reserved capacity and priority infrastructure support</li>
+                  </ul>
+                </div>
+
+                <p className="mt-8 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-neutral-400">
+                  <span className="font-semibold text-white">Settlement:</span>{" "}
+                  A $45 retail sale on your allocated capacity credits{" "}
+                  <span className="font-mono font-semibold text-emerald-400">
+                    +$45.00 (100%)
+                  </span>{" "}
+                  directly to your withdrawable balance.
+                </p>
+              </article>
             </div>
 
-            <div className="mt-8 rounded-control border border-line bg-surface/70 p-4 text-xs text-muted">
-              <strong className="text-text">How settlement works:</strong> Sell a VM at $45 retail on your allocated wholesale capacity →{" "}
-              <span className="font-mono font-semibold text-success">+$45.00 (100%)</span> credited straight to your crypto balance.
+            {/* 10% Lifetime Referral Band */}
+            <div className="flex flex-col gap-3 border-t border-white/[0.08] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold text-white">
+                  {RESELLER_PROGRAM.referralCommissionPct}% Lifetime Referral Commission
+                </h3>
+                <p className="max-w-2xl text-xs leading-relaxed text-neutral-400">
+                  Refer other resellers to earn an ongoing 10% commission on
+                  their generated profits. Paid from Vertex&apos;s share without
+                  reducing the referred partner&apos;s payout.
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-xs font-semibold text-amber-400">
+                10% recurring · lifetime
+              </span>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 10% Referral Commission Banner */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-card border border-line-strong bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-row bg-bolts-soft text-bolts">
-              <TrendingUp className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div className="space-y-1">
-              <h3 className="text-base font-semibold text-text">
-                10% Reseller Referral Commission — Paid From Vertex&apos;s Share
-              </h3>
-              <p className="max-w-2xl text-sm text-muted">
-                Invite other VPS resellers to Vertex and earn an ongoing{" "}
-                <span className="font-mono font-semibold text-bolts">10% commission</span> on their generated reseller profits — credited automatically to your same crypto balance without reducing their payout.
-              </p>
-            </div>
+        {/* Provisioning & Checkout Architecture */}
+        <section aria-labelledby="delivery-stack-heading" className="space-y-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+              Platform Stack
+            </p>
+            <h2
+              id="delivery-stack-heading"
+              className="text-headline font-semibold tracking-tight text-white"
+            >
+              Checkout &amp; Client Delivery
+            </h2>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-capsule border border-line bg-plate px-3.5 py-1.5 font-mono text-xs font-semibold text-bolts">
-            <Percent className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>10% Recurring</span>
-          </span>
-        </div>
-      </section>
 
-      {/* Interactive Profit & Referral Simulator */}
-      <div data-reveal className="container-page mt-16 sm:mt-20">
-        <ProfitSimulator />
-      </div>
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
+            {DELIVERY_SURFACES.map((surface) => (
+              <div key={surface.title} className="bg-[#0b0c10] p-6">
+                <h3 className="text-sm font-semibold text-white">
+                  {surface.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                  {surface.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* White-Label Delivery Surface Previews */}
-      <div data-reveal className="container-page mt-16 sm:mt-20">
-        <StorefrontPreviews />
-      </div>
-
-      {/* Crypto Payment Gateways & Minimum Withdrawals */}
-      <section data-reveal className="container-page mt-16 sm:mt-20">
-        <div className="plate-card p-6 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-end">
+        {/* Crypto Gateways & Payout Minimums */}
+        <section aria-labelledby="payouts-heading" className="space-y-6">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-wider text-success uppercase">
-                <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Crypto Settlement &amp; Payouts</span>
-              </div>
-              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-text">
-                Supported Coins &amp; ~$10 USD Minimum Withdrawals
+              <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                Crypto Settlement
+              </p>
+              <h2
+                id="payouts-heading"
+                className="text-headline font-semibold tracking-tight text-white"
+              >
+                Gateways &amp; Minimum Withdrawals
               </h2>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {RESELLER_PROGRAM.paymentGateways.map((gw) => (
-                <span
-                  key={gw}
-                  className="inline-flex items-center gap-1.5 rounded-capsule border border-line bg-surface px-3 py-1 font-mono text-xs text-muted"
-                >
-                  <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-                  <span>{gw}</span>
-                </span>
-              ))}
-            </div>
+            <p className="font-mono text-xs text-neutral-400">
+              {RESELLER_PROGRAM.paymentGateways.join(" · ")}
+            </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-5">
             {RESELLER_PROGRAM.supportedCoins.map((coin) => (
-              <div
-                key={coin.symbol}
-                className="rounded-card border border-line bg-surface/60 p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-base font-bold text-text">
-                    {coin.symbol}
-                  </span>
-                  <Globe2 className="h-4 w-4 text-faint" aria-hidden="true" />
-                </div>
-                <p className="mt-1 text-xs text-muted">{coin.name}</p>
-                <div className="mt-4 border-t border-line pt-3">
-                  <p className="font-mono text-[10.5px] text-faint uppercase">
+              <div key={coin.symbol} className="bg-[#0b0c10] p-5">
+                <p className="font-mono text-base font-bold text-white">
+                  {coin.symbol}
+                </p>
+                <p className="mt-0.5 text-xs text-neutral-400">{coin.name}</p>
+                <div className="mt-4 border-t border-white/[0.08] pt-3">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                     Min Withdrawal
                   </p>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-accent">
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-blue-400 tabular-nums">
                     {coin.minWithdraw}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Final Onboarding CTA */}
-      <section data-reveal className="container-page mt-14">
-        <div className="plate-card flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-text">
-              Ready to Launch Your White-Label VPS Store?
+        {/* Onboarding CTA */}
+        <section className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#0b0c10] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="max-w-xl space-y-1.5">
+            <h2 className="text-xl font-semibold tracking-tight text-white">
+              Partner Onboarding
             </h2>
-            <p className="text-sm text-muted">
-              Reseller accounts are manually vetted for quality and uptime integrity. Open a reseller onboarding ticket in our Discord community to activate your reseller dashboard, hosted storefront slug, and referral link.
+            <p className="text-sm text-neutral-400">
+              Reseller accounts are vetted manually. Open an onboarding ticket
+              on Discord to enable your reseller portal and referral tracking.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/faq"
-              className="inline-flex h-11 items-center rounded-capsule border border-line-strong bg-surface px-5 text-sm font-semibold text-text transition-colors hover:bg-raised"
+              className="panel-btn-secondary inline-flex h-10 items-center rounded-xl px-5 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
             >
-              Read Reseller FAQ
+              Read FAQ
             </Link>
             <a
               href={VERTEX_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-capsule bg-accent px-6 text-sm font-semibold text-accent-contrast shadow-[0_0_24px_-6px_var(--v-glow-primary)] transition-all hover:brightness-110"
+              className="panel-cta inline-flex h-10 items-center rounded-xl px-5 text-sm font-semibold transition-opacity hover:opacity-95"
             >
-              <span>Join discord.gg/freevps</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Join Discord
             </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

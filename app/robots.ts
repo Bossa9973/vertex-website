@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${VERTEX_LINKS.site}/sitemap.xml`,
-    host: VERTEX_LINKS.site,
+    host: "vertexnodes.top",
   };
 }

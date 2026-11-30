@@ -41,18 +41,18 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#050506]/85 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-black">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        {/* Left: Bare Vertex Logo */}
+        {/* Left: Vertex Brand Mark */}
         <Link
           href="/"
           aria-label="Vertex Nodes home"
-          className="inline-flex shrink-0 items-center rounded-lg py-1 text-white transition-opacity hover:opacity-85"
+          className="inline-flex shrink-0 items-center rounded-xl py-1 text-white transition-opacity hover:opacity-85"
         >
           <VertexLogo />
         </Link>
 
-        {/* Center: 6 Clean Navigation Links */}
+        {/* Center: Navigation Links */}
         <nav
           aria-label="Primary"
           className="hidden h-full items-center gap-1 lg:flex"
@@ -69,7 +69,7 @@ export function SiteNav() {
                 className={cn(
                   "inline-flex h-full items-center border-b-2 px-3 text-sm font-medium transition-colors",
                   active
-                    ? "border-white text-white"
+                    ? "border-blue-500 text-white"
                     : "border-transparent text-neutral-400 hover:text-white",
                 )}
               >
@@ -79,24 +79,21 @@ export function SiteNav() {
           })}
         </nav>
 
-        {/* Right: Quiet Live Node Pill + Plain Sign in + Cobalt Open Panel */}
+        {/* Right: Live Node Status + Sign in + Open Panel */}
         <div className="flex shrink-0 items-center gap-3.5">
           <Link
             href="/status"
             aria-label={`${operationalNodes} of ${totalNodes} nodes online`}
-            className="hidden items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0d0e11] px-2.5 py-1.5 text-xs text-neutral-300 transition-colors hover:border-white/20 hover:text-white sm:inline-flex"
+            className="hidden items-center gap-2 rounded-xl border border-white/[0.08] bg-black px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:border-white/20 hover:text-white sm:inline-flex"
           >
-            <span
-              className={cn(
-                "h-1.5 w-1.5 rounded-full",
-                isMaintenance ? "bg-amber-500" : "bg-emerald-500",
-              )}
-              aria-hidden="true"
-            />
             <span className="font-mono tabular-nums text-white">
               {operationalNodes}/{totalNodes}
             </span>
-            <span className="text-neutral-400">
+            <span
+              className={
+                isMaintenance ? "text-amber-400" : "text-emerald-400"
+              }
+            >
               {isMaintenance ? "maintenance" : "online"}
             </span>
           </Link>
@@ -125,7 +122,7 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="mobile-site-drawer"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/[0.12] bg-[#0d0e11] text-neutral-200 transition-colors hover:border-white/25 hover:text-white lg:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-black text-neutral-200 transition-colors hover:border-white/20 hover:text-white lg:hidden"
           >
             {open ? (
               <XMarkIcon className="h-5 w-5" aria-hidden="true" />
@@ -140,11 +137,11 @@ export function SiteNav() {
       {open && (
         <div
           id="mobile-site-drawer"
-          className="border-t border-white/[0.08] bg-[#050506]/95 px-5 pt-3 pb-6 backdrop-blur-xl lg:hidden"
+          className="border-t border-white/[0.08] bg-black pt-3 pb-6 lg:hidden"
         >
           <nav
             aria-label="Mobile Navigation"
-            className="container-page flex flex-col gap-1 px-0"
+            className="container-page flex flex-col gap-1"
           >
             {SITE_NAV_LINKS.map((link) => {
               const active =
@@ -159,8 +156,8 @@ export function SiteNav() {
                   className={cn(
                     "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "border-l-2 border-white bg-[#12141a] text-white"
-                      : "text-neutral-400 hover:bg-[#0d0e11] hover:text-white",
+                      ? "border-l-2 border-blue-500 bg-neutral-950 text-white"
+                      : "text-neutral-400 hover:bg-neutral-950 hover:text-white",
                   )}
                 >
                   <span>{link.label}</span>
@@ -168,13 +165,33 @@ export function SiteNav() {
               );
             })}
 
+            <Link
+              href="/status"
+              onClick={() => setOpen(false)}
+              className="mt-2 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black px-3.5 py-2.5 text-sm transition-colors hover:border-white/20"
+            >
+              <span className="font-medium text-neutral-300">Live Node Status</span>
+              <span className="flex items-center gap-2 font-mono text-xs tabular-nums">
+                <span className="text-white">
+                  {operationalNodes}/{totalNodes}
+                </span>
+                <span
+                  className={
+                    isMaintenance ? "text-amber-400" : "text-emerald-400"
+                  }
+                >
+                  {isMaintenance ? "maintenance" : "online"}
+                </span>
+              </span>
+            </Link>
+
             <div className="mt-3 grid grid-cols-1 gap-2 border-t border-white/[0.08] pt-4 sm:grid-cols-2">
               <a
                 href={VERTEX_LINKS.panelLogin}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25"
+                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/20"
               >
                 Sign in
               </a>

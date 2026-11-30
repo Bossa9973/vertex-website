@@ -1,19 +1,12 @@
 "use client";
 
 import {
-  ArrowUpRight,
-  CheckCircle2,
-  Cpu,
-  HardDrive,
-  MemoryStick,
-  MessageSquare,
-  RotateCcw,
-  Sparkles,
-  Users,
-  Zap,
-} from "lucide-react";
+  ArrowPathIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@heroicons/react/24/outline";
 import { useMemo, useState } from "react";
-import { VertexBoltIcon } from "@/components/vertex-logo";
+import { BoltMark } from "@/components/vertex-logo";
 import { cn, formatBolts, formatRamGb } from "@/lib/utils";
 import {
   BOLTS_RULES,
@@ -23,7 +16,7 @@ import {
 } from "@/lib/vertex-data";
 
 type BoostLevel = 0 | 1 | 2;
-type ChatMilestone = "none" | "200" | "300";
+type ChatQuest = "none" | "milestone";
 
 const BOOST_OPTIONS: readonly {
   level: BoostLevel;
@@ -32,19 +25,23 @@ const BOOST_OPTIONS: readonly {
   note: string;
 }[] = [
   { level: 0, label: "0 Boosts", bolts: 0, note: "None" },
-  { level: 1, label: "1 Boost", bolts: 3000, note: "+3,000 BOLTs" },
-  { level: 2, label: "2 Boosts", bolts: 5000, note: "+5,000 BOLTs" },
+  { level: 1, label: "1 Boost", bolts: 3000, note: "+3,000" },
+  { level: 2, label: "2 Boosts", bolts: 5000, note: "+5,000" },
 ];
 
 const CHAT_OPTIONS: readonly {
-  id: ChatMilestone;
+  id: ChatQuest;
   label: string;
   bolts: number;
   note: string;
 }[] = [
-  { id: "none", label: "None", bolts: 0, note: "0 BOLTs" },
-  { id: "200", label: "200 msgs", bolts: 3000, note: "+3,000 BOLTs" },
-  { id: "300", label: "300 msgs", bolts: 3000, note: "+3,000 BOLTs" },
+  { id: "none", label: "No Chat Quest", bolts: 0, note: "0 BOLTs" },
+  {
+    id: "milestone",
+    label: "Chat Milestone",
+    bolts: 3000,
+    note: "+3,000 (200–300 msgs)",
+  },
 ];
 
 export function BoltsCalculator({
@@ -54,7 +51,7 @@ export function BoltsCalculator({
 }) {
   const [invites, setInvites] = useState<number>(15);
   const [boosts, setBoosts] = useState<BoostLevel>(0);
-  const [chatMilestone, setChatMilestone] = useState<ChatMilestone>("none");
+  const [chatQuest, setChatQuest] = useState<ChatQuest>("none");
   const [doubleEvent, setDoubleEvent] = useState<boolean>(false);
 
   const sortedPlans = useMemo(
@@ -66,7 +63,7 @@ export function BoltsCalculator({
   const boostBolts =
     BOOST_OPTIONS.find((opt) => opt.level === boosts)?.bolts ?? 0;
   const chatBolts =
-    CHAT_OPTIONS.find((opt) => opt.id === chatMilestone)?.bolts ?? 0;
+    CHAT_OPTIONS.find((opt) => opt.id === chatQuest)?.bolts ?? 0;
 
   const baseBolts = inviteBolts + boostBolts + chatBolts;
   const multipliedBolts = doubleEvent ? baseBolts * 2 : baseBolts;
@@ -83,144 +80,137 @@ export function BoltsCalculator({
 
     const next = sortedPlans.find((plan) => plan.bolts > effectiveBolts) ?? null;
 
-    if (!next) {
-      return {
-        unlockedPlan: highest,
-        nextPlan: null,
-        progressPct: 100,
-        boltsToNext: 0,
-      };
-    }
-
-    const floor = highest?.bolts ?? 0;
-    const span = Math.max(next.bolts - floor, 1);
-    const pct = Math.min(
+    // Monotonic progress across the 8,000 BOLTs cap so exact tier unlocks
+    // never drop to 0% or step backwards when adding BOLTs.
+    const capPct = Math.min(
       100,
-      Math.max(0, Math.round(((effectiveBolts - floor) / span) * 100)),
+      Math.max(0, Math.round((effectiveBolts / BOLTS_RULES.accountCap) * 100)),
     );
 
     return {
       unlockedPlan: highest,
       nextPlan: next,
-      progressPct: pct,
-      boltsToNext: next.bolts - effectiveBolts,
+      progressPct: next ? capPct : 100,
+      boltsToNext: next ? next.bolts - effectiveBolts : 0,
     };
   }, [sortedPlans, effectiveBolts]);
 
   const resetCalculator = () => {
     setInvites(0);
     setBoosts(0);
-    setChatMilestone("none");
+    setChatQuest("none");
     setDoubleEvent(false);
   };
 
   const applyPreset = (
     nextInvites: number,
     nextBoosts: BoostLevel,
-    nextChat: ChatMilestone,
+    nextChat: ChatQuest,
     nextDouble: boolean,
   ) => {
     setInvites(nextInvites);
     setBoosts(nextBoosts);
-    setChatMilestone(nextChat);
+    setChatQuest(nextChat);
     setDoubleEvent(nextDouble);
   };
 
+  const selectLadderTier = (targetBolts: number) => {
+    const multiplier = doubleEvent ? 2 : 1;
+    const nonInviteBolts = boostBolts + chatBolts;
+    const requiredInviteBolts = targetBolts / multiplier - nonInviteBolts;
+    const neededInvites = Math.max(
+      0,
+      Math.min(40, Math.ceil(requiredInviteBolts / BOLTS_RULES.boltsPerInvite)),
+    );
+    setInvites(neededInvites);
+  };
+
   const invitesNeededForNext = Math.ceil(
-    boltsToNext / (doubleEvent ? BOLTS_RULES.boltsPerInvite * 2 : BOLTS_RULES.boltsPerInvite),
+    boltsToNext /
+      (doubleEvent ? BOLTS_RULES.boltsPerInvite * 2 : BOLTS_RULES.boltsPerInvite),
   );
 
   return (
     <section
       id="calculator"
       aria-labelledby="bolts-calculator-heading"
-      className="plate-card relative overflow-hidden p-6 sm:p-8 lg:p-10"
+      className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c10]"
     >
-      {/* Subtle ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-24 h-72 w-72 rounded-full opacity-40 blur-3xl"
-        style={{ background: "var(--v-glow-secondary)" }}
-      />
-
-      {/* Section Header */}
-      <div className="relative flex flex-col gap-4 border-b border-line pb-6 md:flex-row md:items-end md:justify-between">
-        <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-capsule border border-bolts/25 bg-bolts-soft px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-bolts uppercase">
-            <VertexBoltIcon className="h-3.5 w-3.5" />
-            <span>Interactive BOLTs Unlock Calculator</span>
-          </div>
+      {/* Header */}
+      <div className="flex flex-col gap-4 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-1.5">
+          <p className="font-mono text-xs uppercase tracking-wider text-amber-400">
+            BOLTs Unlock Calculator
+          </p>
           <h2
             id="bolts-calculator-heading"
-            className="text-headline font-semibold tracking-tight text-text"
+            className="text-headline font-semibold tracking-tight text-white"
           >
-            Calculate Your Free Ryzen 9 Tier
+            Estimate Your Free Ryzen 9 Tier
           </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-[15px]">
-            Combine valid Discord invites, server boosts, chat activity milestones, and{" "}
-            <span className="font-medium text-text">2× multiplier events</span> to see which
-            AMD Ryzen 9 5950X KVM tier you unlock. Accounts cap at{" "}
-            <span className="font-mono font-semibold text-bolts">
+          <p className="max-w-2xl text-sm leading-relaxed text-neutral-400">
+            Combine valid Discord invites (200 BOLTs each), server boosts, active
+            chat quests, and 2× events up to the{" "}
+            <span className="font-mono font-medium text-amber-400">
               {formatBolts(BOLTS_RULES.accountCap)} BOLTs
-            </span>
-            .
+            </span>{" "}
+            account cap.
           </p>
         </div>
 
-        {/* Quick presets */}
+        {/* Presets */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => applyPreset(5, 0, "none", false)}
-            className="cursor-pointer rounded-capsule border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-text"
+            className="cursor-pointer rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
           >
             5 Invites (Nano)
           </button>
           <button
             type="button"
             onClick={() => applyPreset(0, 1, "none", false)}
-            className="cursor-pointer rounded-capsule border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-text"
+            className="cursor-pointer rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
           >
             1 Boost (Medium)
           </button>
           <button
             type="button"
-            onClick={() => applyPreset(0, 2, "200", false)}
-            className="cursor-pointer rounded-capsule border border-line bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-text"
+            onClick={() => applyPreset(0, 2, "milestone", false)}
+            className="cursor-pointer rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
           >
             2 Boosts + Chat (Max)
           </button>
           <button
             type="button"
             onClick={resetCalculator}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-capsule border border-line bg-plate px-3 py-1.5 font-mono text-xs text-faint transition-colors hover:border-line-strong hover:text-text"
             aria-label="Reset BOLTs calculator"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-400 transition-colors hover:border-white/25 hover:text-white"
           >
-            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+            <ArrowPathIcon className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset</span>
           </button>
         </div>
       </div>
 
-      {/* Main Split Grid */}
-      <div className="relative mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left: Controls */}
-        <div className="space-y-6 lg:col-span-7">
-          {/* 1. Discord Invites Slider */}
-          <div className="rounded-card border border-line bg-surface/75 p-5">
+      {/* Split Layout */}
+      <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        {/* Left: Inputs */}
+        <div className="divide-y divide-white/[0.08] lg:col-span-7">
+          {/* 1. Invites */}
+          <div className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="bolts-invites-range"
-                className="flex items-center gap-2 text-sm font-semibold text-text"
+                className="text-sm font-semibold text-white"
               >
-                <Users className="h-4 w-4 text-accent" aria-hidden="true" />
-                <span>Valid Discord Invites</span>
+                Valid Discord Invites
               </label>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-semibold text-text tabular-nums">
+              <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
+                <span className="text-neutral-300">
                   {invites} {invites === 1 ? "invite" : "invites"}
                 </span>
-                <span className="rounded-capsule bg-bolts-soft px-2.5 py-0.5 font-mono text-xs font-semibold text-bolts tabular-nums">
+                <span className="font-semibold text-amber-400">
                   +{formatBolts(inviteBolts)} BOLTs
                 </span>
               </div>
@@ -232,9 +222,9 @@ export function BoltsCalculator({
                 onClick={() => setInvites((v) => Math.max(0, v - 1))}
                 disabled={invites <= 0}
                 aria-label="Decrease Discord invites"
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-inset border border-line bg-plate font-mono text-sm font-semibold text-text transition-colors hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/[0.12] bg-black text-white transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                −
+                <MinusIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <input
                 id="bolts-invites-range"
@@ -244,41 +234,39 @@ export function BoltsCalculator({
                 step={1}
                 value={invites}
                 onChange={(e) => setInvites(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer appearance-none rounded-capsule bg-raised accent-bolts"
+                className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/[0.12] accent-amber-400"
               />
               <button
                 type="button"
                 onClick={() => setInvites((v) => Math.min(40, v + 1))}
                 disabled={invites >= 40}
                 aria-label="Increase Discord invites"
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-inset border border-line bg-plate font-mono text-sm font-semibold text-text transition-colors hover:border-line-strong disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/[0.12] bg-black text-white transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                +
+                <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-faint tabular-nums">
+            <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-neutral-500 tabular-nums">
               <span>0</span>
               <span>10 (2k)</span>
               <span>20 (4k)</span>
               <span>30 (6k)</span>
               <span>40 (8k)</span>
             </div>
-            <p className="mt-3 text-xs text-muted">
-              Invited accounts must be &gt;3 months old and stay in{" "}
-              <span className="font-mono text-text">discord.gg/freevps</span>. Each valid
-              invite awards <span className="font-mono font-medium text-bolts">200 BOLTs</span>.
+            <p className="mt-3 text-xs text-neutral-400">
+              Invited accounts must be &gt;3 months old and remain in{" "}
+              <span className="font-mono text-neutral-200">discord.gg/freevps</span>.
             </p>
           </div>
 
           {/* 2. Server Boosts */}
-          <div className="rounded-card border border-line bg-surface/75 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-text">
-                <Sparkles className="h-4 w-4 text-bolts" aria-hidden="true" />
-                <span>Discord Server Boosts</span>
-              </div>
-              <span className="font-mono text-xs font-semibold text-bolts tabular-nums">
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-white">
+                Discord Server Boosts
+              </span>
+              <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
                 +{formatBolts(boostBolts)} BOLTs
               </span>
             </div>
@@ -298,10 +286,10 @@ export function BoltsCalculator({
                     aria-checked={active}
                     onClick={() => setBoosts(option.level)}
                     className={cn(
-                      "flex cursor-pointer flex-col items-start rounded-control border px-3.5 py-2.5 text-left transition-all",
+                      "flex cursor-pointer flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-colors",
                       active
-                        ? "border-bolts/50 bg-bolts-soft text-text shadow-[inset_0_0_0_1px_var(--v-bolts)]"
-                        : "border-line bg-plate text-muted hover:border-line-strong hover:text-text",
+                        ? "border-amber-400/60 bg-amber-400/10 text-white"
+                        : "border-white/[0.08] bg-black text-neutral-400 hover:border-white/20 hover:text-white",
                     )}
                   >
                     <span className="text-xs font-semibold sm:text-sm">
@@ -310,7 +298,7 @@ export function BoltsCalculator({
                     <span
                       className={cn(
                         "mt-0.5 font-mono text-[11px] tabular-nums",
-                        active ? "font-semibold text-bolts" : "text-faint",
+                        active ? "text-amber-400" : "text-neutral-500",
                       )}
                     >
                       {option.note}
@@ -319,25 +307,16 @@ export function BoltsCalculator({
                 );
               })}
             </div>
-            <p className="mt-3 text-xs text-muted">
-              Active monthly server boost rewards: 1 boost = 3,000 BOLTs (VPS Medium), 2
-              boosts = 5,000 BOLTs (VPS XXL).
-            </p>
           </div>
 
-          {/* 3. Chat Activity Milestones & 2x Event Toggle */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {/* Chat Milestones */}
-            <div className="rounded-card border border-line bg-surface/75 p-5">
+          {/* 3. Chat Quest & 2x Event */}
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="p-6 sm:p-8">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-sm font-semibold text-text">
-                  <MessageSquare
-                    className="h-4 w-4 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>Chat Milestone</span>
-                </div>
-                <span className="font-mono text-xs font-semibold text-bolts tabular-nums">
+                <span className="text-sm font-semibold text-white">
+                  Chat Quest
+                </span>
+                <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
                   +{formatBolts(chatBolts)}
                 </span>
               </div>
@@ -345,47 +324,49 @@ export function BoltsCalculator({
               <div
                 role="radiogroup"
                 aria-label="Chat activity milestone"
-                className="mt-3.5 grid grid-cols-3 gap-1.5"
+                className="mt-3.5 grid grid-cols-2 gap-2"
               >
                 {CHAT_OPTIONS.map((option) => {
-                  const active = chatMilestone === option.id;
+                  const active = chatQuest === option.id;
                   return (
                     <button
                       key={option.id}
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      onClick={() => setChatMilestone(option.id)}
+                      onClick={() => setChatQuest(option.id)}
                       className={cn(
-                        "flex cursor-pointer flex-col items-center justify-center rounded-row border px-2 py-2 text-center transition-all",
+                        "flex cursor-pointer flex-col items-start rounded-xl border px-3 py-2 text-left transition-colors",
                         active
-                          ? "border-accent/50 bg-accent/15 text-text"
-                          : "border-line bg-plate text-muted hover:border-line-strong hover:text-text",
+                          ? "border-blue-500/60 bg-blue-500/10 text-white"
+                          : "border-white/[0.08] bg-black text-neutral-400 hover:border-white/20 hover:text-white",
                       )}
                     >
-                      <span className="text-xs font-semibold">{option.label}</span>
-                      <span className="mt-0.5 font-mono text-[10px] text-faint tabular-nums">
-                        {option.bolts > 0 ? "+3k" : "0"}
+                      <span className="text-xs font-semibold">
+                        {option.label}
+                      </span>
+                      <span className="mt-0.5 font-mono text-[11px] text-neutral-400 tabular-nums">
+                        {option.bolts > 0 ? "+3,000" : "0"}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
-                200 msgs or 300 msgs each grant 3,000 BOLTs when chat quests are enabled.
+              <p className="mt-2.5 text-xs text-neutral-400">
+                Awards 3,000 BOLTs at 200 or 300 messages when chat quests are
+                enabled.
               </p>
             </div>
 
-            {/* 2x Multiplier Event */}
-            <div className="flex flex-col justify-between rounded-card border border-line bg-surface/75 p-5">
+            <div className="flex flex-col justify-between p-6 sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-text">
-                    <Zap className="h-4 w-4 text-bolts" aria-hidden="true" />
-                    <span>2× Multiplier Event</span>
-                  </div>
-                  <p className="text-xs leading-relaxed text-muted">
-                    Simulate scheduled double-BOLTs claim windows announced on Discord.
+                  <span className="text-sm font-semibold text-white">
+                    2× Multiplier Event
+                  </span>
+                  <p className="text-xs leading-relaxed text-neutral-400">
+                    Simulates scheduled double-BOLTs claim windows announced in
+                    Discord.
                   </p>
                 </div>
 
@@ -396,182 +377,150 @@ export function BoltsCalculator({
                   aria-label="Toggle 2x BOLTs multiplier event"
                   onClick={() => setDoubleEvent((v) => !v)}
                   className={cn(
-                    "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-capsule border transition-colors",
+                    "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors",
                     doubleEvent
-                      ? "border-bolts bg-bolts"
-                      : "border-line-strong bg-plate",
+                      ? "border-amber-400 bg-amber-400"
+                      : "border-white/20 bg-black",
                   )}
                 >
                   <span
                     className={cn(
-                      "inline-block h-5 w-5 rounded-full bg-accent-contrast shadow-sm transition-transform",
+                      "inline-block h-4 w-4 rounded-full bg-white transition-transform",
                       doubleEvent ? "translate-x-6" : "translate-x-1",
                     )}
                   />
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-between rounded-row border border-line bg-plate px-3 py-2 font-mono text-xs">
-                <span className="text-muted">Event multiplier</span>
+              <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-xs">
+                <span className="text-neutral-400">Multiplier</span>
                 <span
                   className={cn(
                     "font-semibold tabular-nums",
-                    doubleEvent ? "text-bolts" : "text-faint",
+                    doubleEvent ? "text-amber-400" : "text-neutral-500",
                   )}
                 >
-                  {doubleEvent ? "2.0× ACTIVE" : "1.0× Standard"}
+                  {doubleEvent ? "2.0× active" : "1.0× standard"}
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right: Live Result & Unlocked Tier */}
-        <div className="flex flex-col justify-between rounded-card border border-line-strong bg-ground/70 p-6 lg:col-span-5">
-          <div className="space-y-5">
-            {/* Total BOLTs Readout */}
-            <div className="flex items-start justify-between gap-3 border-b border-line pb-5">
-              <div>
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-faint uppercase">
-                  Effective Account Balance
-                </p>
-                <div className="mt-1.5 flex items-baseline gap-2.5">
-                  <VertexBoltIcon className="h-6 w-6 self-center" />
-                  <span className="font-mono text-4xl font-bold tracking-tight text-text tabular-nums sm:text-[42px]">
-                    {formatBolts(effectiveBolts)}
-                  </span>
-                  <span className="font-mono text-sm font-semibold text-bolts">
-                    BOLTs
-                  </span>
-                </div>
-                <p className="mt-1.5 font-mono text-xs text-muted tabular-nums">
-                  {doubleEvent
-                    ? `Base ${formatBolts(baseBolts)} × 2 = ${formatBolts(multipliedBolts)} BOLTs`
-                    : `Subtotal ${formatBolts(baseBolts)} / ${formatBolts(BOLTS_RULES.accountCap)} max cap`}
-                </p>
-              </div>
-
-              {isCapped && (
-                <span className="inline-flex shrink-0 items-center rounded-capsule border border-warning/35 bg-bolts-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-bolts">
-                  8,000 Cap Reached
+        {/* Right: Output Summary */}
+        <div className="flex flex-col justify-between bg-black/50 p-6 sm:p-8 lg:col-span-5">
+          <div className="space-y-6">
+            <div className="border-b border-white/[0.08] pb-5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                Effective Balance
+              </p>
+              <div className="mt-2 flex items-baseline gap-2.5">
+                <BoltMark className="h-5 w-5 self-center" />
+                <span className="font-mono text-4xl font-bold tracking-tight text-white tabular-nums">
+                  {formatBolts(effectiveBolts)}
                 </span>
-              )}
+                <span className="font-mono text-sm font-semibold text-amber-400">
+                  BOLTs
+                </span>
+              </div>
+              <p className="mt-1.5 font-mono text-xs text-neutral-400 tabular-nums">
+                {doubleEvent
+                  ? `Base ${formatBolts(baseBolts)} × 2 = ${formatBolts(multipliedBolts)} BOLTs`
+                  : `${formatBolts(baseBolts)} / ${formatBolts(BOLTS_RULES.accountCap)} cap`}
+                {isCapped ? " (capped at 8,000)" : ""}
+              </p>
             </div>
 
-            {isCapped && (
-              <div className="rounded-row border border-warning/30 bg-bolts-soft px-3.5 py-2.5 text-xs leading-relaxed text-text">
-                <span className="font-semibold text-bolts">Account cap applied:</span>{" "}
-                Vertex caps free accounts at{" "}
-                <span className="font-mono font-semibold">8,000 BOLTs</span> (your inputs
-                total{" "}
-                <span className="font-mono font-semibold tabular-nums">
-                  {formatBolts(multipliedBolts)}
-                </span>{" "}
-                BOLTs) — enough to deploy the flagship{" "}
-                <span className="font-semibold">VPS Enterprise</span>.
-              </div>
-            )}
-
-            {/* Highest Unlocked Tier Card */}
+            {/* Unlocked Tier Readout */}
             {unlockedPlan ? (
-              <div className="rounded-control border border-bolts/35 bg-plate p-4">
+              <div className="space-y-3 border-b border-white/[0.08] pb-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-success uppercase">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Highest Unlocked Tier</span>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                    Unlocked Tier
                   </span>
-                  <span className="rounded-capsule bg-bolts-soft px-2.5 py-0.5 font-mono text-xs font-semibold text-bolts tabular-nums">
+                  <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
                     {formatBolts(unlockedPlan.bolts)} BOLTs
                   </span>
                 </div>
 
-                <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-semibold tracking-tight text-text">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="text-xl font-semibold tracking-tight text-white">
                     {unlockedPlan.name}
                   </h3>
-                  <span className="font-mono text-xs text-faint">
-                    AMD Ryzen 9 5950X
+                  <span className="font-mono text-xs text-neutral-500">
+                    Ryzen 9 5950X
                   </span>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-3.5">
-                  <div className="rounded-inset bg-surface/80 px-2.5 py-2">
-                    <div className="flex items-center gap-1 text-[10px] font-medium text-faint uppercase">
-                      <Cpu className="h-3 w-3 text-accent" aria-hidden="true" />
-                      <span>CPU</span>
-                    </div>
-                    <p className="mt-0.5 font-mono text-sm font-semibold text-text tabular-nums">
+                <dl className="grid grid-cols-3 divide-x divide-white/[0.08] border-t border-white/[0.08] pt-3 font-mono tabular-nums">
+                  <div className="pr-2">
+                    <dt className="text-[10px] uppercase text-neutral-500">
+                      CPU
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-white">
                       {unlockedPlan.cpu} vCPU
-                    </p>
+                    </dd>
                   </div>
-                  <div className="rounded-inset bg-surface/80 px-2.5 py-2">
-                    <div className="flex items-center gap-1 text-[10px] font-medium text-faint uppercase">
-                      <MemoryStick
-                        className="h-3 w-3 text-accent"
-                        aria-hidden="true"
-                      />
-                      <span>DDR4</span>
-                    </div>
-                    <p className="mt-0.5 font-mono text-sm font-semibold text-text tabular-nums">
+                  <div className="px-2">
+                    <dt className="text-[10px] uppercase text-neutral-500">
+                      DDR4
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-white">
                       {formatRamGb(unlockedPlan.ram_mb)}
-                    </p>
+                    </dd>
                   </div>
-                  <div className="rounded-inset bg-surface/80 px-2.5 py-2">
-                    <div className="flex items-center gap-1 text-[10px] font-medium text-faint uppercase">
-                      <HardDrive
-                        className="h-3 w-3 text-accent"
-                        aria-hidden="true"
-                      />
-                      <span>NVMe</span>
-                    </div>
-                    <p className="mt-0.5 font-mono text-sm font-semibold text-text tabular-nums">
+                  <div className="pl-2">
+                    <dt className="text-[10px] uppercase text-neutral-500">
+                      NVMe
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-white">
                       {unlockedPlan.disk_gb} GB
-                    </p>
+                    </dd>
                   </div>
-                </div>
+                </dl>
               </div>
             ) : (
-              <div className="rounded-control border border-line bg-plate p-4">
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-faint uppercase">
+              <div className="space-y-1.5 border-b border-white/[0.08] pb-5">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
                   No Tier Unlocked Yet
                 </p>
-                <p className="mt-1.5 text-sm text-muted">
-                  Earn{" "}
-                  <span className="font-mono font-semibold text-bolts tabular-nums">
-                    {formatBolts(boltsToNext)} more BOLTs
+                <p className="text-sm text-neutral-400">
+                  Add{" "}
+                  <span className="font-mono font-semibold text-amber-400 tabular-nums">
+                    {formatBolts(boltsToNext)} BOLTs
                   </span>{" "}
                   ({invitesNeededForNext}{" "}
                   {invitesNeededForNext === 1 ? "invite" : "invites"}) to unlock{" "}
-                  <span className="font-semibold text-text">
+                  <span className="font-medium text-white">
                     {nextPlan?.name ?? "VPS Nano"}
-                  </span>{" "}
-                  (3 vCPU · 13 GB DDR4 · 100 GB NVMe).
+                  </span>
+                  .
                 </p>
               </div>
             )}
 
-            {/* Progress to Next Tier */}
+            {/* Monotonic Cap Progress */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 {nextPlan ? (
                   <>
-                    <span className="text-muted">
-                      Next tier:{" "}
-                      <span className="font-semibold text-text">{nextPlan.name}</span>{" "}
-                      <span className="font-mono text-faint">
-                        ({formatRamGb(nextPlan.ram_mb)})
-                      </span>
+                    <span className="text-neutral-400">
+                      Next:{" "}
+                      <span className="font-medium text-white">
+                        {nextPlan.name}
+                      </span>{" "}
+                      ({formatRamGb(nextPlan.ram_mb)})
                     </span>
-                    <span className="font-mono font-semibold text-bolts tabular-nums">
-                      +{formatBolts(boltsToNext)} BOLTs ({invitesNeededForNext} inv)
+                    <span className="font-mono font-semibold text-amber-400 tabular-nums">
+                      +{formatBolts(boltsToNext)} ({invitesNeededForNext} inv)
                     </span>
                   </>
                 ) : (
                   <>
-                    <span className="font-medium text-success">
+                    <span className="font-medium text-emerald-400">
                       Maximum Free Tier Unlocked
                     </span>
-                    <span className="font-mono font-semibold text-success tabular-nums">
+                    <span className="font-mono font-semibold text-emerald-400 tabular-nums">
                       100% · 96 GB DDR4
                     </span>
                   </>
@@ -582,17 +531,13 @@ export function BoltsCalculator({
                 aria-valuenow={progressPct}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-label={
-                  nextPlan
-                    ? `Progress toward ${nextPlan.name}`
-                    : "Maximum tier unlocked"
-                }
-                className="h-2.5 w-full overflow-hidden rounded-capsule bg-surface"
+                aria-label="BOLTs progress toward 8,000 account cap"
+                className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]"
               >
                 <div
                   className={cn(
-                    "h-full rounded-capsule transition-all duration-300",
-                    nextPlan ? "bg-bolts" : "bg-success",
+                    "h-full rounded-full transition-all duration-300",
+                    nextPlan ? "bg-amber-400" : "bg-emerald-400",
                   )}
                   style={{ width: `${progressPct}%` }}
                 />
@@ -600,43 +545,40 @@ export function BoltsCalculator({
             </div>
           </div>
 
-          {/* Direct CTAs */}
-          <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-line pt-5 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
             <a
               href={VERTEX_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-control bg-accent px-4 text-xs font-semibold text-accent-contrast shadow-[0_0_24px_-6px_var(--v-glow-primary)] transition-all hover:brightness-110 active:scale-[0.99] sm:text-[13px]"
+              className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-4 text-xs font-semibold transition-opacity hover:opacity-95 sm:text-sm"
             >
-              <span>Join Discord to Earn</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Join Discord to Earn
             </a>
             <a
               href={VERTEX_LINKS.panel}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-control border border-line-strong bg-plate px-4 text-xs font-semibold text-text transition-colors hover:bg-surface sm:text-[13px]"
+              className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-xs font-medium transition-colors hover:border-white/25 hover:text-white sm:text-sm"
             >
-              <span>Open Panel</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Open Panel
             </a>
           </div>
         </div>
       </div>
 
-      {/* Interactive 10-Tier Ladder Strip */}
-      <div className="relative mt-7 border-t border-line pt-6">
+      {/* 10-Tier Ladder */}
+      <div className="border-t border-white/[0.08] p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[11px] font-semibold tracking-wider text-faint uppercase">
-            10-Tier Unlock Ladder (Click any tier to preview invites)
+          <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+            10-Tier Unlock Ladder (Click a tier to set required invites)
           </span>
-          <span className="font-mono text-[11px] text-muted tabular-nums">
+          <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
             {sortedPlans.filter((p) => effectiveBolts >= p.bolts).length} /{" "}
-            {sortedPlans.length} tiers unlocked
+            {sortedPlans.length} unlocked
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 lg:grid-cols-10">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-5 lg:grid-cols-10">
           {sortedPlans.map((plan) => {
             const isUnlocked = effectiveBolts >= plan.bolts;
             const isCurrent = unlockedPlan?.id === plan.id;
@@ -644,19 +586,14 @@ export function BoltsCalculator({
               <button
                 key={plan.id}
                 type="button"
-                onClick={() => {
-                  setBoosts(0);
-                  setChatMilestone("none");
-                  setDoubleEvent(false);
-                  setInvites(Math.min(40, plan.invites));
-                }}
+                onClick={() => selectLadderTier(plan.bolts)}
                 className={cn(
-                  "flex cursor-pointer flex-col items-start rounded-row border px-2.5 py-2 text-left transition-all",
+                  "flex cursor-pointer flex-col items-start px-3 py-2.5 text-left transition-colors",
                   isCurrent
-                    ? "border-bolts bg-bolts-soft text-text shadow-[0_0_0_1px_var(--v-bolts)]"
+                    ? "bg-amber-400/15 text-white"
                     : isUnlocked
-                      ? "border-bolts/30 bg-surface/90 text-text hover:border-bolts/60"
-                      : "border-line bg-plate/60 text-faint hover:border-line-strong hover:text-muted",
+                      ? "bg-surface text-neutral-200 hover:bg-raised"
+                      : "bg-black text-neutral-500 hover:bg-plate hover:text-neutral-300",
                 )}
               >
                 <span className="truncate text-[11px] font-semibold">
@@ -665,12 +602,12 @@ export function BoltsCalculator({
                 <span
                   className={cn(
                     "font-mono text-[10px] tabular-nums",
-                    isCurrent || isUnlocked ? "text-bolts" : "text-faint",
+                    isCurrent || isUnlocked ? "text-amber-400" : "text-neutral-500",
                   )}
                 >
                   {formatRamGb(plan.ram_mb)}
                 </span>
-                <span className="font-mono text-[10px] opacity-75 tabular-nums">
+                <span className="font-mono text-[10px] text-neutral-500 tabular-nums">
                   {plan.bolts / 1000}k
                 </span>
               </button>

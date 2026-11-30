@@ -1,21 +1,3 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bot,
-  Box,
-  CheckCircle2,
-  Cloud,
-  Cpu,
-  KeyRound,
-  Lock,
-  Monitor,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  Wrench,
-  Zap,
-} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,10 +7,12 @@ export const metadata: Metadata = {
   title: "1-Click Apps & Zero-IPv4 Platform Ecosystem",
   description:
     "Deploy Pterodactyl Panel + Wings over Cloudflare Tunnels, Incus VPS Discord Bot with VMGuard anti-crypto-miner protection, Zero-IPv4 sish/tmate/sshx/noVNC terminals, and Eon 24/7 AI + CLI.",
+  alternates: { canonical: "/apps" },
   openGraph: {
     title: "1-Click Apps & Platform Ecosystem · Vertex Nodes",
     description:
       "QEMU Guest Agent 1-click Pterodactyl, Incus Bot + VMGuard, Zero-IPv4 terminal stack, and Eon AI + CLI on Ryzen 9 5950X KVM servers.",
+    url: "/apps",
   },
 };
 
@@ -36,93 +20,98 @@ const PTERO_SHOWCASE_IMAGES = [
   {
     src: "/images/guides/pterodactyl/deploy-modal-ptero.jpg",
     alt: "Vertex Panel 1-click Pterodactyl deploy modal with Cloudflare Tunnel token",
-    caption: "1. Enable Pterodactyl & paste Cloudflare Tunnel token",
+    caption: "Enable Pterodactyl and paste your Cloudflare Tunnel token",
     width: 863,
     height: 980,
+    wide: false,
   },
   {
     src: "/images/guides/pterodactyl/deploy-status-installing.jpg",
     alt: "Live QEMU Guest Agent Pterodactyl installation progress",
-    caption: "2. ~5 min live QEMU Guest Agent bootstrap",
+    caption: "Live QEMU Guest Agent bootstrap progress (~5 min)",
     width: 838,
     height: 611,
+    wide: false,
   },
   {
     src: "/images/guides/pterodactyl/deploy-status-ready.jpg",
     alt: "Pterodactyl Panel and Wings deployment ready screen",
-    caption: "3. Panel + Wings online with generated admin login",
+    caption: "Panel and Wings online with generated admin login",
     width: 874,
     height: 1024,
+    wide: false,
   },
   {
     src: "/images/guides/pterodactyl/discord-dm-ready.png",
     alt: "Discord DM notification with Pterodactyl credentials",
-    caption: "4. Instant Discord DM credentials delivery",
+    caption: "Instant Discord DM credentials delivery",
     width: 679,
     height: 420,
+    wide: false,
   },
   {
     src: "/images/guides/pterodactyl/cf-tunnel-routes.png",
     alt: "Cloudflare Tunnel Public Hostname routes for Panel localhost:80 and Wings localhost:8080",
-    caption: "5. Zero-IPv4 HTTPS routes (:80 Panel & :8080 Wings)",
+    caption: "Zero-IPv4 HTTPS ingress routes (:80 Panel and :8080 Wings)",
     width: 1024,
     height: 462,
+    wide: true,
   },
 ] as const;
 
 const TERMINAL_LAYERS = [
   {
     id: "sish",
-    badge: "Primary SSH",
-    name: "sish Reverse SSH Relay",
+    label: "Primary SSH Relay",
+    name: "sish Reverse SSH",
     endpoint: VERTEX_LINKS.sshHost,
-    icon: Terminal,
+    command: `ssh root@${VERTEX_LINKS.sshHost}`,
     summary:
-      "Native OpenSSH access to Zero-IPv4 VMs routed through ssh.vertexnodes.top — works with standard terminal clients, VS Code Remote-SSH, and SCP.",
+      "Native OpenSSH access to Zero-IPv4 VMs routed through ssh.vertexnodes.top for standard terminals, VS Code Remote-SSH, and SCP.",
     points: [
-      "Replaces fragile legacy SSH tunnels with clean reverse-proxy routing",
       "Works behind CGNAT, campus Wi-Fi, and NAT-only free VPS tiers",
-      "Supports standard key auth and persistent ~/.ssh/config aliases",
+      "Supports standard SSH key authentication and ~/.ssh/config aliases",
+      "Transfers files over SCP without opening public inbound ports",
     ],
   },
   {
     id: "tmate",
-    badge: "7-Layer Auto-Repair",
+    label: "7-Layer Auto-Repair",
     name: "tmate Web SSH + 1-Click Repair",
     endpoint: "Browser + CLI",
-    icon: Wrench,
+    command: "1-Click Repair in Vertex Panel Console",
     summary:
-      "Instant ephemeral SSH and browser shell backed by Vertex's 7-layer 1-Click Repair pipeline if guest networking or sockets ever stall.",
+      "Ephemeral SSH and browser shell backed by Vertex's 7-layer repair pipeline if guest networking or socket locks stall.",
     points: [
-      "Automated checks across guest agent, DNS, redsocks, binary, keys & sockets",
-      "Repairs broken sessions directly over QEMU Guest Agent without a reboot",
+      "Checks guest agent, DNS, redsocks, binary, keys, and socket locks",
+      "Repairs broken sessions directly over QEMU Guest Agent without rebooting",
       "Generates fresh read-write or read-only collaborative links on demand",
     ],
   },
   {
     id: "sshx",
-    badge: "Multiplayer Shell",
+    label: "Multiplayer Shell",
     name: "sshx Real-Time Terminal",
-    endpoint: "End-to-End Encrypted",
-    icon: Sparkles,
+    endpoint: "Encrypted Web Canvas",
+    command: "curl -sSf https://sshx.io/get | sh -s run",
     summary:
-      "Lightweight browser canvas for fast collaborative debugging, multi-pane shells, and live cursor presence with your dev team.",
+      "Lightweight browser canvas for collaborative debugging, multi-pane shells, and live cursor presence with your team.",
     points: [
-      "Zero firewall rules or inbound ports required on the VM",
-      "Encrypted browser session ideal for pairing on Docker or Pterodactyl setups",
-      "Launches in seconds from any Linux template",
+      "Requires no firewall rules or inbound ports on the guest VM",
+      "Encrypted browser session suited for pairing on Docker or Pterodactyl",
+      "Launches in seconds from any supported Linux template",
     ],
   },
   {
     id: "novnc",
-    badge: "Hypervisor Rescue",
+    label: "Hypervisor Rescue",
     name: "Proxmox noVNC / xterm.js",
     endpoint: "Out-of-Band Console",
-    icon: Monitor,
+    command: "dash.vertexnodes.top / Server Console",
     summary:
-      "Direct hypervisor-level graphical and serial console (Coterm) built right into dash.vertexnodes.top for guaranteed emergency recovery.",
+      "Direct hypervisor-level graphical and serial console built into Vertex Panel for guaranteed emergency recovery.",
     points: [
-      "Accessible even when guest networking or UFW/iptables locks you out",
+      "Accessible even when guest networking or ufw/iptables locks you out",
       "Supports ISO installers, GRUB recovery, and kernel boot diagnostics",
       "Available on every Free BOLTs and Paid Dedicated-IPv4 KVM server",
     ],
@@ -131,33 +120,29 @@ const TERMINAL_LAYERS = [
 
 export default function AppsPage() {
   return (
-    <div className="relative pb-24 pt-[calc(var(--nav-height)+40px)]">
-      {/* Subtle Ambient Header Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[440px] opacity-60"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 50% 0%, var(--v-glow-primary) 0%, transparent 72%)",
-        }}
-      />
-
-      {/* Hero Section */}
-      <section className="container-page relative">
-        <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-capsule border border-line bg-plate/90 px-3.5 py-1.5 font-mono text-xs font-medium text-accent">
-            <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>QEMU Guest Agent · Zero-SSH Automation</span>
+    <div className="bg-black pb-20 pt-[calc(var(--nav-height)+40px)] sm:pb-24">
+      <div className="container-page space-y-12 sm:space-y-16">
+        {/* Hero */}
+        <header className="space-y-6 border-b border-white/[0.08] pb-10">
+          <div className="max-w-3xl space-y-4">
+            <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+              QEMU Guest Agent · Zero-SSH Automation
+            </p>
+            <h1 className="text-3xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
+              1-Click Apps &amp; Platform Ecosystem
+            </h1>
+            <p className="text-base leading-relaxed text-neutral-400 sm:text-lg">
+              Vertex KVM servers include hypervisor-level automation over the
+              Proxmox QEMU Guest Agent: deploy Pterodactyl over Cloudflare
+              Tunnels, run nested Incus containers guarded by VMGuard, reach
+              Zero-IPv4 shells from anywhere, and authorize Eon CLI.
+            </p>
           </div>
-          <h1 className="text-display font-semibold text-text">
-            1-Click Apps &amp; Platform Ecosystem
-          </h1>
-          <p className="text-lede text-muted">
-            Every Vertex KVM server ships with hypervisor-level automation — launch full Pterodactyl game panels over Cloudflare Tunnels, spin up nested Incus Discord hosting bots hardened with VMGuard, reach Zero-IPv4 shells from anywhere, and build faster with Eon AI.
-          </p>
 
-          {/* Quick Jump Anchors */}
-          <div className="flex flex-wrap gap-2 pt-2">
+          <nav
+            aria-label="App ecosystem sections"
+            className="flex flex-wrap gap-2"
+          >
             {[
               { href: "#pterodactyl", label: "Pterodactyl + Wings" },
               { href: "#incus-bot", label: "Incus Bot + VMGuard" },
@@ -167,477 +152,486 @@ export default function AppsPage() {
               <a
                 key={anchor.href}
                 href={anchor.href}
-                className="inline-flex items-center gap-1.5 rounded-capsule border border-line bg-plate px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-line-strong hover:text-text"
+                className="inline-flex items-center rounded-xl border border-white/[0.08] bg-plate px-3.5 py-2 text-xs font-medium text-neutral-300 transition-colors hover:border-white/20 hover:text-white"
               >
-                <span>{anchor.label}</span>
+                {anchor.label}
               </a>
             ))}
-          </div>
-        </div>
+          </nav>
 
-        {/* Highlights Strip */}
-        <div
-          data-reveal
-          className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4"
-        >
-          {[
-            { value: "~5 min", label: "Live Pterodactyl + Wings install" },
-            { value: "VMGuard", label: "Anti-crypto-miner daemon & webhooks" },
-            { value: "4 Layers", label: "sish, tmate Repair, sshx & noVNC" },
-            { value: "10 + 2", label: "Free + Pro LLM models in Eon CLI" },
-          ].map((stat) => (
-            <div key={stat.label} className="plate-card p-4 sm:p-5">
-              <p className="font-mono text-xl font-bold text-text sm:text-2xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-xs text-muted">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FEATURE 1: Pterodactyl Panel + Wings */}
-      <section
-        id="pterodactyl"
-        data-reveal
-        className="container-page mt-16 sm:mt-20"
-      >
-        <div className="plate-card overflow-hidden p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-col justify-between gap-6 border-b border-line pb-7 lg:flex-row lg:items-end">
-            <div className="max-w-2xl space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-capsule bg-success-soft px-3 py-1 font-mono text-[11px] font-semibold text-success">
-                  <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Free · Zero-IPv4</span>
-                </span>
-                <span className="rounded-capsule border border-line bg-surface px-3 py-1 font-mono text-[11px] text-muted">
-                  QEMU Guest Agent Installer
-                </span>
+          {/* Architectural Summary Strip */}
+          <div className="grid grid-cols-2 divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {[
+              { value: "~5 min", label: "Pterodactyl + Wings bootstrap" },
+              { value: "VMGuard", label: "Stratum & CPU abuse enforcement" },
+              { value: "4 Layers", label: "sish, tmate Repair, sshx, noVNC" },
+              { value: "10 + 2", label: "Free + Pro models in Eon CLI" },
+            ].map((stat) => (
+              <div key={stat.label} className="p-4 sm:p-5">
+                <p className="font-mono text-xl font-semibold text-white sm:text-2xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-xs text-neutral-400">{stat.label}</p>
               </div>
-              <h2 className="text-headline font-semibold text-text">
+            ))}
+          </div>
+        </header>
+
+        {/* SECTION 1: Pterodactyl Panel + Wings */}
+        <section
+          id="pterodactyl"
+          className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]"
+        >
+          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] p-6 sm:p-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-3">
+              <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                Free · Zero-IPv4 · QEMU Guest Agent Installer
+              </p>
+              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
                 Pterodactyl Panel + Wings in One Click
               </h2>
-              <p className="text-sm leading-relaxed text-muted sm:text-base">
-                Turn any free or paid Vertex KVM server into a production game-server host without touching SSH or renting a public IPv4. Paste a Cloudflare Zero Trust Tunnel token during deployment and Vertex installs the entire stack automatically in roughly 5 minutes.
+              <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">
+                Turn any free or paid Vertex KVM server into a game-server host
+                without manual SSH setup or a public IPv4. Paste a Cloudflare
+                Zero Trust Tunnel token during deployment and Vertex provisions
+                the full stack in about 5 minutes.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/guides#pterodactyl"
-                className="inline-flex h-10 items-center gap-1.5 rounded-capsule border border-line-strong bg-surface px-4 text-sm font-semibold text-text transition-colors hover:bg-raised"
+                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
               >
-                <span>Step-by-Step Guide</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Step-by-step guide
               </Link>
               <a
                 href={VERTEX_LINKS.panel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-1.5 rounded-capsule bg-accent px-5 text-sm font-semibold text-accent-contrast shadow-[0_0_24px_-6px_var(--v-glow-primary)] transition-all hover:brightness-110"
+                className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-medium transition-all hover:brightness-110"
               >
-                <span>Deploy Now</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Deploy in Panel
               </a>
             </div>
           </div>
 
-          {/* Automated Stack Pills */}
-          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
-              <p className="font-mono text-xs font-semibold tracking-wider text-faint uppercase">
-                Provisioned Automatically Over QEMU Guest Agent
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Nginx",
-                  "MariaDB",
-                  "Redis",
-                  "PHP 8.3",
-                  "Docker",
-                  "Pterodactyl Panel",
-                  "Wings Daemon",
-                  "cloudflared Tunnel",
-                ].map((pkg) => (
-                  <span
-                    key={pkg}
-                    className="rounded-row border border-line bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text"
-                  >
-                    {pkg}
-                  </span>
-                ))}
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            {/* Architecture & Port Mapping */}
+            <div className="space-y-6 p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
+                  Provisioned Packages
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    "Nginx",
+                    "MariaDB",
+                    "Redis",
+                    "PHP 8.3",
+                    "Docker",
+                    "Pterodactyl Panel",
+                    "Wings Daemon",
+                    "cloudflared",
+                  ].map((pkg) => (
+                    <span
+                      key={pkg}
+                      className="rounded-lg border border-white/[0.08] bg-black/60 px-2.5 py-1 font-mono text-xs text-neutral-200"
+                    >
+                      {pkg}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <ul className="space-y-2.5 pt-1 text-sm text-muted">
-                {[
-                  "Zero SSH login or manual Let's Encrypt cert renewals required",
-                  "Live ~5-minute milestone progress stream directly inside Vertex Panel",
-                  "Instant Discord DM + dashboard delivery of admin login credentials",
-                  "Routes panel.yourdomain.com -> localhost:80 & node1.yourdomain.com -> localhost:8080",
-                ].map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-success"
-                      aria-hidden="true"
-                    />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
+
+              <div className="panel-well overflow-hidden">
+                <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5 font-mono text-[11px] text-neutral-400">
+                  <span>Cloudflare Tunnel Ingress Mapping</span>
+                  <span className="text-blue-400">HTTP / TLS at edge</span>
+                </div>
+                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-neutral-300">
+                  <code>{`# Public Hostname Routes in Zero Trust
+panel.yourdomain.com  =>  http://localhost:80    (Pterodactyl Panel)
+node1.yourdomain.com  =>  http://localhost:8080  (Wings Daemon API)`}</code>
+                </pre>
+              </div>
+
+              <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-400 marker:text-blue-400">
+                <li>
+                  No manual SSH login or Let&apos;s Encrypt certificate renewals
+                  required.
+                </li>
+                <li>
+                  Streams live ~5-minute installation milestones directly inside
+                  Vertex Panel.
+                </li>
+                <li>
+                  Delivers generated admin credentials to your dashboard and
+                  linked Discord DM.
+                </li>
               </ul>
             </div>
 
-            {/* Real Screenshot Preview Strip */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7 xl:grid-cols-3">
-              {PTERO_SHOWCASE_IMAGES.map((shot, idx) => (
-                <Link
-                  key={shot.src}
-                  href="/guides#pterodactyl"
-                  className={
-                    idx === 4
-                      ? "group overflow-hidden rounded-card border border-line bg-surface/60 transition-colors hover:border-line-strong sm:col-span-2 xl:col-span-2"
-                      : "group overflow-hidden rounded-card border border-line bg-surface/60 transition-colors hover:border-line-strong"
-                  }
-                >
-                  <div className="relative flex h-40 items-center justify-center bg-ink/85 p-2.5">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.width}
-                      height={shot.height}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="max-h-full max-w-full rounded-inset object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <p className="border-t border-line px-3 py-2 text-[11.5px] font-medium text-muted group-hover:text-text">
-                    {shot.caption}
-                  </p>
-                </Link>
-              ))}
+            {/* Real Panel Screenshots respecting natural aspect ratio */}
+            <div className="p-6 sm:p-8 lg:col-span-7">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {PTERO_SHOWCASE_IMAGES.map((shot) => (
+                  <Link
+                    key={shot.src}
+                    href="/guides#pterodactyl"
+                    className={
+                      shot.wide
+                        ? "group overflow-hidden rounded-xl border border-white/[0.08] bg-black transition-colors hover:border-white/20 sm:col-span-2"
+                        : "group overflow-hidden rounded-xl border border-white/[0.08] bg-black transition-colors hover:border-white/20"
+                    }
+                  >
+                    <div className="flex items-center justify-center bg-black p-3">
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes="(max-width: 768px) 100vw, 40vw"
+                        className={
+                          shot.wide
+                            ? "h-auto w-full max-h-60 rounded-lg object-contain"
+                            : "h-auto w-auto max-h-72 max-w-full rounded-lg object-contain"
+                        }
+                      />
+                    </div>
+                    <p className="border-t border-white/[0.08] px-3.5 py-2.5 text-xs text-neutral-400 transition-colors group-hover:text-white">
+                      {shot.caption}
+                    </p>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FEATURE 2: Incus VPS Discord Bot + VMGuard */}
-      <section
-        id="incus-bot"
-        data-reveal
-        className="container-page mt-10 sm:mt-12"
-      >
-        <div className="plate-card grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
-          <div className="space-y-5 lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-capsule bg-bolts-soft px-3 py-1 font-mono text-[11px] font-semibold text-bolts">
-                <Box className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Nested Container Host</span>
-              </span>
-              <span className="rounded-capsule border border-line bg-surface px-3 py-1 font-mono text-[11px] text-muted">
-                Included on Paid · 3 Ad-Unlock Links on Free
-              </span>
-            </div>
+        {/* SECTION 2: Incus VPS Discord Bot + VMGuard */}
+        <section
+          id="incus-bot"
+          className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]"
+        >
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="space-y-6 p-6 sm:p-8 lg:col-span-6">
+              <div className="space-y-3">
+                <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                  Nested Container Host · Paid Included / 3 Links on Free
+                </p>
+                <h2 className="text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+                  Incus VPS Discord Bot + VMGuard
+                </h2>
+                <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">
+                  Turn a high-RAM Vertex KVM server (32 GB to 96 GB DDR4) into
+                  an automated nested Incus container platform controlled via
+                  Discord slash commands, with isolated host networking and
+                  automatic tmate shell delivery.
+                </p>
+              </div>
 
-            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-text sm:text-3xl">
-              Incus VPS Discord Bot + VMGuard Anti-Miner Engine
-            </h2>
-
-            <p className="text-sm leading-relaxed text-muted sm:text-base">
-              Transform any high-RAM Vertex KVM server (32 GB – 96 GB DDR4) into your own automated nested VPS platform controlled via Discord slash commands — with encrypted container provisioning, integrated tmate terminal sessions, and locked-down host ports.
-            </p>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {[
-                {
-                  icon: Lock,
-                  title: "Encrypted Bot & Locked Host Ports",
-                  desc: "Provisions isolated Incus LXC/VM instances while preventing guest containers from probing host ports.",
-                },
-                {
-                  icon: Terminal,
-                  title: "Built-In tmate Terminal Access",
-                  desc: "Every nested sub-container spawns ready-to-use tmate SSH links directly in Discord.",
-                },
-                {
-                  icon: Zap,
-                  title: "Transparent Access Rules",
-                  desc: "Included out of the box on Paid Dedicated-IPv4 servers, or unlocked via 3 Shrinkme links on Free tiers.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Automated Quotas & Lifecycle",
-                  desc: "Enforce per-container RAM, CPU, and disk limits straight from your Discord server.",
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-card border border-line bg-surface/60 p-4"
-                  >
-                    <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
-                    <h3 className="mt-2.5 text-sm font-semibold text-text">
+              <div className="divide-y divide-white/[0.08] rounded-xl border border-white/[0.08] bg-black/40">
+                {[
+                  {
+                    title: "Encrypted Bot & Locked Host Ports",
+                    desc: "Provisions isolated Incus LXC/VM instances while blocking guest containers from probing host services.",
+                  },
+                  {
+                    title: "Per-Container Resource Limits",
+                    desc: "Enforces strict CPU core, memory, and root disk quotas per nested instance from Discord.",
+                  },
+                  {
+                    title: "Built-In tmate Session Delivery",
+                    desc: "Every spawned sub-container generates ready-to-connect tmate SSH links directly inside Discord.",
+                  },
+                  {
+                    title: "Transparent Unlock Rules",
+                    desc: "Included automatically on Paid Dedicated-IPv4 plans, or unlocked via 3 Shrinkme links on Free tiers.",
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="p-4">
+                    <h3 className="text-sm font-semibold text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-400">
                       {item.desc}
                     </p>
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* VMGuard Security Card */}
-          <div className="flex flex-col justify-between rounded-card border border-line-strong bg-surface p-5 sm:p-6 lg:col-span-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2 border-b border-line pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-row bg-danger/15 text-danger">
-                    <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-text">
-                      VMGuard Anti-Crypto-Miner Protection
+            {/* VMGuard Architecture Specs (no fabricated log) */}
+            <div className="flex flex-col justify-between space-y-6 p-6 sm:p-8 lg:col-span-6">
+              <div className="space-y-5">
+                <div className="space-y-1.5">
+                  <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                    VMGuard Anti-Crypto-Miner Daemon
+                  </p>
+                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-white">
+                    Automated Sub-Container Protection
+                  </h3>
+                  <p className="text-sm leading-relaxed text-neutral-400">
+                    Monitors nested Incus processes and outbound connections for
+                    cryptominer signatures such as XMRig and Stratum mining
+                    pools so downstream tenant abuse does not suspend your host
+                    KVM server.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-white/[0.08] bg-black/50 p-4">
+                    <p className="font-mono text-xs font-semibold text-blue-400">
+                      ALERT_ONLY
                     </p>
-                    <p className="font-mono text-[11px] text-muted">
-                      Real-time container process &amp; Stratum heuristics
+                    <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                      Flags sustained CPU anomalies, XMRig binaries, or Stratum
+                      pool traffic and dispatches an incident webhook to your
+                      Discord admin channel.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-blue-500/35 bg-black/50 p-4">
+                    <p className="font-mono text-xs font-semibold text-white">
+                      TERMINATE_CONFIRMED
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                      Recommended default. Automatically stops and isolates
+                      confirmed cryptominer containers while logging full
+                      incident metadata to your webhook.
                     </p>
                   </div>
                 </div>
-                <span className="rounded-capsule bg-success-soft px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-success">
-                  ACTIVE
+
+                <div className="panel-well overflow-hidden">
+                  <div className="border-b border-white/[0.08] px-4 py-2.5 font-mono text-[11px] text-neutral-400">
+                    Incus + VMGuard Architecture Profile
+                  </div>
+                  <dl className="divide-y divide-white/[0.08] text-xs">
+                    {[
+                      {
+                        label: "Container Engine",
+                        value: "Incus LXC / VM with per-tenant CPU, RAM & disk caps",
+                      },
+                      {
+                        label: "Host Isolation",
+                        value: "NAT bridge with locked host-port firewall rules",
+                      },
+                      {
+                        label: "Enforcement Modes",
+                        value: "ALERT_ONLY | TERMINATE_CONFIRMED",
+                      },
+                      {
+                        label: "Alert Channel",
+                        value: "Discord webhook notifications on policy match",
+                      },
+                    ].map((row) => (
+                      <div
+                        key={row.label}
+                        className="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-[150px_1fr]"
+                      >
+                        <dt className="font-mono text-neutral-400">
+                          {row.label}
+                        </dt>
+                        <dd className="font-mono text-neutral-200">
+                          {row.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
+                <span className="text-xs text-neutral-400">
+                  Available inside the Server Apps tab on Vertex Panel.
                 </span>
+                <a
+                  href={VERTEX_LINKS.panel}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
+                >
+                  Open Server Apps
+                </a>
               </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-control border border-line bg-plate p-3.5">
-                  <p className="font-mono text-xs font-bold text-bolts">
-                    ALERT_ONLY
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">
-                    Flags suspicious CPU spikes, XMRig signatures, or Stratum pool connections and dispatches an instant Discord webhook alert to admins.
-                  </p>
-                </div>
-                <div className="rounded-control border border-accent/40 bg-plate p-3.5">
-                  <p className="font-mono text-xs font-bold text-danger">
-                    TERMINATE_CONFIRMED
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">
-                    Automatically halts and isolates confirmed cryptominer containers to protect your host VPS from abuse suspension + logs webhook details.
-                  </p>
-                </div>
-              </div>
-
-              <div className="overflow-hidden rounded-control border border-line bg-ink">
-                <div className="flex items-center justify-between border-b border-line bg-plate/60 px-3.5 py-2 font-mono text-[11px] text-faint">
-                  <span>vmguard-daemon.log</span>
-                  <span>webhook: enabled</span>
-                </div>
-                <pre className="overflow-x-auto p-3.5 font-mono text-[11.5px] leading-relaxed text-muted">
-                  <code>{`[vmguard] mode=TERMINATE_CONFIRMED scan_interval=10s
-[vmguard] container=incus-u4821 cpu=398% match=stratum+tcp
-[vmguard] action=STOPPED container=incus-u4821 reason="confirmed_miner"
-[webhook] dispatched incident report -> #security-alerts (204 OK)`}</code>
-                </pre>
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-              <span className="text-xs text-muted">
-                Protects your host account against downstream user abuse.
-              </span>
-              <a
-                href={VERTEX_LINKS.panel}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
-              >
-                <span>Install from Server Apps</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FEATURE 3: Zero-IPv4 Terminal Stack */}
-      <section
-        id="zero-ipv4-ssh"
-        data-reveal
-        className="container-page mt-10 sm:mt-12"
-      >
-        <div className="space-y-6">
+        {/* SECTION 3: Zero-IPv4 Terminal Stack */}
+        <section id="zero-ipv4-ssh" className="space-y-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
-              <p className="font-mono text-xs font-medium tracking-wider text-accent uppercase">
+              <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
                 Zero-IPv4 Connectivity Stack
               </p>
-              <h2 className="text-headline font-semibold text-text">
-                Four Ways to Reach Every Server — Zero Port Forwarding
+              <h2 className="text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+                Four Terminal Paths Without Port Forwarding
               </h2>
-              <p className="text-sm text-muted sm:text-base">
-                Free NAT servers never lock you out. Vertex layers four redundant access mechanisms so you always have a fast terminal, even if guest networking breaks.
+              <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">
+                Free NAT KVM servers use four independent access paths so you
+                always keep shell and rescue control, even if guest firewall
+                rules break.
               </p>
             </div>
             <Link
               href="/guides#ssh"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-capsule border border-line-strong bg-plate px-4 text-sm font-semibold text-text transition-colors hover:bg-surface"
+              className="panel-btn-secondary inline-flex h-10 shrink-0 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
             >
-              <span>SSH Commands &amp; Repair Guide</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              SSH &amp; Repair guide
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {TERMINAL_LAYERS.map((layer) => {
-              const Icon = layer.icon;
-              return (
-                <div
-                  key={layer.id}
-                  className="plate-card flex flex-col justify-between p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-row border border-line bg-surface text-accent">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-capsule border border-line bg-surface px-2.5 py-0.5 font-mono text-[10.5px] text-muted">
-                          {layer.endpoint}
-                        </span>
-                        <span className="rounded-capsule bg-accent/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-accent">
-                          {layer.badge}
-                        </span>
-                      </div>
-                    </div>
-                    <h3 className="mt-4 text-lg font-semibold text-text">
-                      {layer.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {layer.summary}
-                    </p>
-                    <ul className="mt-4 space-y-2 text-xs text-muted">
-                      {layer.points.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2">
-                          <span
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                            aria-hidden="true"
-                          />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b] md:grid-cols-2 md:divide-x">
+            {TERMINAL_LAYERS.map((layer, index) => (
+              <div
+                key={layer.id}
+                className={
+                  index >= 2
+                    ? "flex flex-col justify-between space-y-5 p-6 sm:p-7 md:border-t md:border-white/[0.08]"
+                    : "flex flex-col justify-between space-y-5 p-6 sm:p-7"
+                }
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                      {layer.label}
+                    </span>
+                    <span className="font-mono text-xs text-neutral-400">
+                      {layer.endpoint}
+                    </span>
                   </div>
+                  <h3 className="text-lg font-semibold text-white">
+                    {layer.name}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-neutral-400">
+                    {layer.summary}
+                  </p>
+                  <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-neutral-400 marker:text-blue-400">
+                    {layer.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+
+                <div className="panel-well px-3.5 py-2.5 font-mono text-xs text-neutral-200">
+                  <code>{layer.command}</code>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* FEATURE 4: Eon 24/7 AI Support & CLI */}
-      <section
-        id="eon-ai"
-        data-reveal
-        className="container-page mt-10 sm:mt-12"
-      >
-        <div className="plate-card grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
-          <div className="space-y-5 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-capsule bg-accent/15 px-3 py-1 font-mono text-[11px] font-semibold text-accent">
-                <Bot className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Eon AI Ecosystem</span>
-              </span>
-              <span className="rounded-capsule bg-bolts-soft px-3 py-1 font-mono text-[11px] font-semibold text-bolts">
-                +10 BOLTs Email Verification Bonus
-              </span>
+        {/* SECTION 4: Eon 24/7 AI Support & CLI */}
+        <section
+          id="eon-ai"
+          className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#07080b]"
+        >
+          <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div className="space-y-6 p-6 sm:p-8 lg:col-span-7">
+              <div className="space-y-3">
+                <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                  Eon AI Ecosystem
+                </p>
+                <h2 className="text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+                  Eon 24/7 Discord Support &amp; Eon CLI
+                </h2>
+                <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">
+                  Get immediate technical help in{" "}
+                  <span className="font-mono text-white">
+                    discord.gg/freevps
+                  </span>{" "}
+                  from Eon, grounded in Vertex&apos;s knowledge base, and
+                  authorize Eon CLI via{" "}
+                  <span className="font-mono text-white">
+                    dash.vertexnodes.top/device
+                  </span>{" "}
+                  to access LLM models from your terminal.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 divide-y divide-white/[0.08] overflow-hidden rounded-xl border border-white/[0.08] bg-black/50 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                <div className="p-4 sm:p-5">
+                  <p className="font-mono text-2xl font-semibold text-white">
+                    10
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-white">
+                    Free LLM Models
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-400">
+                    Included for verified Vertex accounts authenticated through
+                    the OAuth device flow.
+                  </p>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <p className="font-mono text-2xl font-semibold text-blue-400">
+                    +2 Pro
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-white">
+                    Paid VPS Bonus Models
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-400">
+                    Unlocked automatically while your account holds an active
+                    Paid Dedicated-IPv4 server.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-text sm:text-3xl">
-              Eon 24/7 Discord AI Support &amp; Eon CLI
-            </h2>
+            <div className="flex flex-col justify-between space-y-6 p-6 sm:p-8 lg:col-span-5">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                  <span className="font-mono text-xs font-semibold text-white">
+                    OAuth 2.0 Device Flow (/device)
+                  </span>
+                  <span className="font-mono text-[11px] text-blue-400">
+                    Scoped Token
+                  </span>
+                </div>
 
-            <p className="text-sm leading-relaxed text-muted sm:text-base">
-              Get immediate troubleshooting inside{" "}
-              <span className="font-mono text-text">discord.gg/freevps</span> from Eon — trained directly on Vertex&apos;s live knowledge base — and authenticate Eon CLI via{" "}
-              <span className="font-mono text-text">dash.vertexnodes.top/device</span> to access developer LLM models straight from your terminal.
-            </p>
+                <ol className="list-decimal space-y-2.5 pl-5 text-xs leading-relaxed text-neutral-300 marker:font-mono marker:text-blue-400">
+                  <li>
+                    Start device authorization from your terminal session to
+                    request a one-time user code.
+                  </li>
+                  <li>
+                    Open{" "}
+                    <code className="font-mono text-white">
+                      {VERTEX_LINKS.panelDevice}
+                    </code>{" "}
+                    while signed in to Vertex Panel and approve the request.
+                  </li>
+                  <li>
+                    Vertex issues a scoped device token matching your account
+                    tier (10 free models, plus 2 Pro models with an active Paid
+                    VPS) without exposing your password.
+                  </li>
+                </ol>
+              </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-card border border-line bg-surface/60 p-4">
-                <p className="font-mono text-2xl font-bold text-text">10</p>
-                <p className="mt-1 text-xs font-semibold text-text">
-                  Free LLM Models
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  Included for verified Vertex accounts via Eon CLI device auth.
-                </p>
-              </div>
-              <div className="rounded-card border border-accent/40 bg-surface/60 p-4">
-                <p className="font-mono text-2xl font-bold text-accent">+2 Pro</p>
-                <p className="mt-1 text-xs font-semibold text-text">
-                  Paid VPS Bonus Models
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  Unlocked automatically while you hold an active Paid VPS.
-                </p>
-              </div>
-              <div className="rounded-card border border-line bg-surface/60 p-4">
-                <p className="font-mono text-2xl font-bold text-bolts">+10</p>
-                <p className="mt-1 text-xs font-semibold text-text">
-                  BOLTs Email Bonus
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  Verify your email on Vertex Panel to claim +10 BOLTs &amp; unlock CLI auth.
-                </p>
+              <div className="flex flex-wrap gap-3 border-t border-white/[0.08] pt-5">
+                <a
+                  href={VERTEX_LINKS.panelDevice}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="panel-cta inline-flex h-10 flex-1 items-center justify-center rounded-xl px-4 text-xs font-medium transition-all hover:brightness-110"
+                >
+                  Open /device Auth
+                </a>
+                <a
+                  href={VERTEX_LINKS.discord}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="panel-btn-secondary inline-flex h-10 flex-1 items-center justify-center rounded-xl px-4 text-xs font-medium transition-colors hover:border-white/25 hover:text-white"
+                >
+                  Ask Eon on Discord
+                </a>
               </div>
             </div>
           </div>
-
-          <div className="flex flex-col justify-between rounded-card border border-line-strong bg-ink p-5 sm:p-6 lg:col-span-5">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <span className="flex items-center gap-2 font-mono text-xs font-semibold text-text">
-                  <KeyRound className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  <span>Eon CLI Device Auth (/device)</span>
-                </span>
-                <span className="font-mono text-[10.5px] text-success">
-                  OAuth 2.0 Device Flow
-                </span>
-              </div>
-
-              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted">
-                <code>{`$ eon login
-> Open https://dash.vertexnodes.top/device
-> Enter device code: VTX-94K2
-
-✓ Verified account (email verified: +10 BOLTs)
-✓ Unlocked 10 free models + 2 Pro models (Paid VPS)
-✓ Ready — run "eon chat" or "eon fix-nginx"`}</code>
-              </pre>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-2.5 border-t border-line pt-4">
-              <a
-                href={`${VERTEX_LINKS.panel}/device`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-control bg-accent px-4 text-xs font-semibold text-accent-contrast transition-all hover:brightness-110"
-              >
-                <span>Open /device Auth</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={VERTEX_LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-control border border-line bg-surface px-4 text-xs font-semibold text-text transition-colors hover:bg-raised"
-              >
-                <span>Ask Eon on Discord</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

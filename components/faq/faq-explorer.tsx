@@ -1,7 +1,11 @@
 "use client";
 
-import { ChevronDown, Search, Sparkles, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import {
+  MagnifyingGlassIcon,
+  PlusIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { FAQ_CATEGORIES, type FaqItem } from "@/lib/vertex-data";
 
@@ -12,6 +16,10 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
   const [category, setCategory] = useState<FaqCategoryFilter>("all");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>(() =>
     items[0] ? { [items[0].id]: true } : {},
+  );
+
+  const tabRefs = useRef<Partial<Record<FaqCategoryFilter, HTMLButtonElement | null>>>(
+    {},
   );
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -36,12 +44,9 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
     });
   }, [items, category, normalizedQuery]);
 
-  const toggleItem = (id: string) => {
-    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   const allVisibleOpen =
-    filteredItems.length > 0 && filteredItems.every((item) => Boolean(openIds[item.id]));
+    filteredItems.length > 0 &&
+    filteredItems.every((item) => Boolean(openIds[item.id]));
 
   const toggleAllVisible = () => {
     const nextState = !allVisibleOpen;
@@ -52,6 +57,31 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
       }
       return updated;
     });
+  };
+
+  const handleTabKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number,
+  ) => {
+    const lastIdx = FAQ_CATEGORIES.length - 1;
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = currentIndex === lastIdx ? 0 : currentIndex + 1;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = currentIndex === 0 ? lastIdx : currentIndex - 1;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = lastIdx;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const nextCat = FAQ_CATEGORIES[nextIndex];
+      setCategory(nextCat.id);
+      tabRefs.current[nextCat.id]?.focus();
+    }
   };
 
   const categoryLabelMap = useMemo(() => {
@@ -65,10 +95,10 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
   return (
     <div className="space-y-6">
       {/* Search + Category Filter Bar */}
-      <div className="plate-card space-y-4 p-4 sm:p-6">
+      <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#07080b] p-4 sm:p-6">
         <div className="relative">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-faint"
+          <MagnifyingGlassIcon
+            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-neutral-400"
             aria-hidden="true"
           />
           <input
@@ -77,48 +107,54 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search BOLTs, 72h renewal, Pterodactyl, sish, resellers, crypto payouts..."
             aria-label="Search frequently asked questions"
-            className="h-12 w-full rounded-control border border-line bg-surface pr-11 pl-11 text-sm text-text placeholder:text-faint transition-colors focus:border-accent focus:outline-none"
+            className="h-11 w-full rounded-xl border border-white/[0.08] bg-black pr-11 pl-11 text-sm text-white placeholder:text-neutral-500 transition-colors focus:border-blue-500 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search query"
-              className="absolute top-1/2 right-3 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-capsule text-muted transition-colors hover:bg-raised hover:text-text"
+              className="absolute top-1/2 right-2.5 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/[0.08] hover:text-white"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <XMarkIcon className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
 
-        {/* Category Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
             role="tablist"
             aria-label="FAQ categories"
             className="flex flex-wrap gap-2"
           >
-            {FAQ_CATEGORIES.map((cat) => {
+            {FAQ_CATEGORIES.map((cat, index) => {
               const active = category === cat.id;
               return (
                 <button
                   key={cat.id}
+                  ref={(el) => {
+                    tabRefs.current[cat.id] = el;
+                  }}
+                  id={`faq-tab-${cat.id}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="faq-results-panel"
+                  tabIndex={active ? 0 : -1}
                   onClick={() => setCategory(cat.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
                   className={cn(
-                    "inline-flex cursor-pointer items-center gap-1.5 rounded-capsule border px-3.5 py-1.5 text-xs font-semibold transition-all",
+                    "inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors",
                     active
-                      ? "border-accent bg-accent text-accent-contrast shadow-[0_0_20px_-6px_var(--v-glow-primary)]"
-                      : "border-line bg-surface text-muted hover:border-line-strong hover:text-text",
+                      ? "border-blue-500 bg-blue-600 text-white"
+                      : "border-white/[0.08] bg-black text-neutral-400 hover:border-white/20 hover:text-white",
                   )}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={cn(
-                      "font-mono text-[10.5px]",
-                      active ? "opacity-85" : "text-faint",
+                      "font-mono text-[11px]",
+                      active ? "text-blue-100" : "text-neutral-500",
                     )}
                   >
                     {categoryCounts[cat.id] ?? 0}
@@ -132,7 +168,7 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
             <button
               type="button"
               onClick={toggleAllVisible}
-              className="cursor-pointer font-mono text-xs font-medium text-muted transition-colors hover:text-accent"
+              className="cursor-pointer font-mono text-xs font-medium text-neutral-400 transition-colors hover:text-blue-400"
             >
               {allVisibleOpen ? "Collapse all" : "Expand all"}
             </button>
@@ -143,7 +179,7 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
       {/* Results Count */}
       <div
         aria-live="polite"
-        className="flex items-center justify-between px-1 font-mono text-xs text-faint"
+        className="flex items-center justify-between px-1 font-mono text-xs text-neutral-400"
       >
         <span>
           Showing {filteredItems.length} of {items.length} questions
@@ -152,85 +188,70 @@ export function FaqExplorer({ items }: { items: readonly FaqItem[] }) {
       </div>
 
       {/* Accordion List */}
-      {filteredItems.length === 0 ? (
-        <div className="plate-card flex flex-col items-center justify-center gap-3 p-10 text-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-row border border-line bg-surface text-accent">
-            <Sparkles className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <h2 className="text-base font-semibold text-text">
-            No exact matches found
-          </h2>
-          <p className="max-w-md text-sm text-muted">
-            Try clearing your filter or ask Eon 24/7 AI support directly inside our Discord server for an instant answer.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setCategory("all");
-            }}
-            className="mt-1 cursor-pointer rounded-capsule border border-line-strong bg-surface px-4 py-2 text-xs font-semibold text-text transition-colors hover:bg-raised"
-          >
-            Reset search &amp; filters
-          </button>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {filteredItems.map((item) => {
-            const isOpen = Boolean(openIds[item.id]);
-            const panelId = `faq-panel-${item.id}`;
-            const buttonId = `faq-trigger-${item.id}`;
-
-            return (
-              <div
-                key={item.id}
-                className={cn(
-                  "overflow-hidden rounded-card border bg-plate transition-colors",
-                  isOpen ? "border-line-strong" : "border-line hover:border-line-strong",
-                )}
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleItem(item.id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
-                  >
-                    <div className="space-y-1.5">
-                      <span className="inline-block rounded-capsule border border-line bg-surface px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-muted">
+      <div
+        id="faq-results-panel"
+        role="tabpanel"
+        aria-labelledby={`faq-tab-${category}`}
+      >
+        {filteredItems.length === 0 ? (
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/[0.08] bg-[#07080b] p-10 text-center">
+            <h2 className="text-base font-semibold text-white">
+              No exact matches found
+            </h2>
+            <p className="max-w-md text-sm text-neutral-400">
+              Try clearing your filter or ask Eon 24/7 AI support directly
+              inside our Discord server.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+              }}
+              className="panel-btn-secondary mt-1 cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-colors hover:border-white/25 hover:text-white"
+            >
+              Reset search &amp; filters
+            </button>
+          </div>
+        ) : (
+          <div className="border-t border-white/[0.08]">
+            {filteredItems.map((item) => {
+              const isOpen = Boolean(openIds[item.id]);
+              return (
+                <details
+                  key={item.id}
+                  open={isOpen}
+                  onToggle={(e) => {
+                    const nextOpen = e.currentTarget.open;
+                    setOpenIds((prev) =>
+                      prev[item.id] === nextOpen
+                        ? prev
+                        : { ...prev, [item.id]: nextOpen },
+                    );
+                  }}
+                  className="eon-faq group border-b border-white/[0.08]"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium tracking-[-0.015em] text-white [&::-webkit-details-marker]:hidden">
+                    <div className="space-y-1">
+                      <span className="block font-mono text-[11px] uppercase tracking-wider text-blue-400">
                         {categoryLabelMap[item.category] ?? item.category}
                       </span>
-                      <span className="block text-base font-semibold tracking-[-0.015em] text-text">
-                        {item.question}
-                      </span>
+                      <span className="block text-white">{item.question}</span>
                     </div>
-                    <span
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-capsule border border-line bg-surface text-muted transition-transform duration-200",
-                        isOpen && "rotate-180 border-accent/40 text-accent",
-                      )}
-                    >
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                </h3>
-
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  hidden={!isOpen}
-                  className="border-t border-line bg-surface/40 px-5 py-4 text-sm leading-relaxed text-muted sm:px-6 sm:py-5"
-                >
-                  {item.answer}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                    <PlusIcon
+                      className="h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-300 group-open:rotate-45 group-open:text-blue-400"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="max-w-3xl pb-6 text-sm leading-relaxed text-neutral-400">
+                    {item.answer}
+                  </p>
+                </details>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

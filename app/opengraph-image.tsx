@@ -16,14 +16,13 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background:
-            "radial-gradient(ellipse 80% 60% at 75% 15%, rgba(0, 112, 243, 0.38), transparent 65%), radial-gradient(ellipse 55% 45% at 15% 90%, rgba(245, 158, 11, 0.18), transparent 60%), #050506",
+          background: "#000000",
           color: "#f4f5f8",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          position: "relative",
+          border: "1px solid rgba(255, 255, 255, 0.08)",
         }}
       >
-        {/* Top Row: Brand Lockup + Hardware Pill */}
+        {/* Top Row: Bare Brand Mark + Hardware Label */}
         <div
           style={{
             display: "flex",
@@ -31,28 +30,15 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            <div
-              style={{
-                width: "56px",
-                height: "56px",
-                borderRadius: "16px",
-                background: "#0070f3",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                boxShadow: "0 0 40px rgba(0, 112, 243, 0.55)",
-              }}
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <svg
+              width="38"
+              height="34"
+              viewBox="0 0 245.25 214.5"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              <svg
-                width="30"
-                height="26"
-                viewBox="0 0 245.25 214.5"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path fill="#ffffff" d={VERTEX_LOGO_PATH} />
-              </svg>
-            </div>
+              <path fill="#2563eb" d={VERTEX_LOGO_PATH} />
+            </svg>
             <div
               style={{
                 display: "flex",
@@ -72,23 +58,14 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "10px",
               padding: "10px 20px",
-              borderRadius: "999px",
-              border: "1px solid rgba(255,255,255,0.14)",
-              background: "rgba(12, 13, 16, 0.85)",
+              borderRadius: "12px",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "#0a0a0a",
               fontSize: "18px",
               color: "#d4d8e2",
             }}
           >
-            <span
-              style={{
-                width: "10px",
-                height: "10px",
-                borderRadius: "999px",
-                background: "#22c55e",
-              }}
-            />
             <span>AMD Ryzen 9 5950X · Proxmox KVM</span>
           </div>
         </div>
@@ -97,9 +74,9 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "66px",
+              fontSize: "64px",
               fontWeight: 700,
-              lineHeight: 1.04,
+              lineHeight: 1.05,
               letterSpacing: "-0.04em",
               maxWidth: "960px",
             }}
@@ -109,12 +86,12 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "26px",
-              color: "rgba(244, 245, 248, 0.72)",
-              maxWidth: "880px",
+              color: "rgba(244, 245, 248, 0.68)",
+              maxWidth: "900px",
               lineHeight: 1.4,
             }}
           >
-            13 GB – 96 GB DDR4 · 1-Click Pterodactyl over Cloudflare Tunnels · Zero-IPv4 SSH · Crypto-Native Reseller Platform
+            13 GB to 96 GB DDR4 · 1-Click Pterodactyl over Cloudflare Tunnels · Zero-IPv4 SSH · Crypto-Native Reseller Platform
           </div>
         </div>
 
@@ -125,9 +102,9 @@ export default function OpenGraphImage() {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(255,255,255,0.1)",
+            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
             fontSize: "20px",
-            color: "rgba(244, 245, 248, 0.7)",
+            color: "rgba(244, 245, 248, 0.68)",
           }}
         >
           <div style={{ display: "flex", gap: "28px" }}>

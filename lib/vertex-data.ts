@@ -18,6 +18,7 @@ export const VERTEX_LINKS = {
   panelCredits: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/credits`,
   panelReseller: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/reseller`,
   panelGuidePterodactyl: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/guides/pterodactyl`,
+  panelDevice: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/device`,
   catalogApi:
     process.env.NEXT_PUBLIC_CATALOG_API_URL ||
     "https://dash.vertexnodes.top/api/public/catalog",
@@ -25,55 +26,6 @@ export const VERTEX_LINKS = {
   sshHost: "ssh.vertexnodes.top",
   supportEmail: "support@vertexnodes.top",
 } as const;
-
-export type ThemeId = "cobalt" | "editorial" | "cyber" | "obsidian";
-
-export interface ThemeMeta {
-  id: ThemeId;
-  label: string;
-  shortLabel: string;
-  description: string;
-  colorScheme: "dark" | "light";
-  swatches: readonly [string, string, string];
-}
-
-export const DEFAULT_THEME: ThemeId = "cobalt";
-export const THEME_STORAGE_KEY = "vertex-theme";
-
-export const THEMES: readonly ThemeMeta[] = [
-  {
-    id: "cobalt",
-    label: "Cobalt",
-    shortLabel: "Cobalt",
-    description: "Signature Vertex obsidian with royal cobalt & BOLTs amber",
-    colorScheme: "dark",
-    swatches: ["#050506", "#0070f3", "#f59e0b"],
-  },
-  {
-    id: "editorial",
-    label: "Editorial",
-    shortLabel: "Light",
-    description: "Crisp Swiss light canvas with deep ink & cobalt precision",
-    colorScheme: "light",
-    swatches: ["#fafafa", "#0052cc", "#d97706"],
-  },
-  {
-    id: "cyber",
-    label: "Cyber",
-    shortLabel: "Cyber",
-    description: "Carbon terminal surfaces with electric cyan & neon emerald",
-    colorScheme: "dark",
-    swatches: ["#030712", "#06b6d4", "#10b981"],
-  },
-  {
-    id: "obsidian",
-    label: "Obsidian",
-    shortLabel: "Obsidian",
-    description: "Reseller obsidian with deep violet & warm coral highlights",
-    colorScheme: "dark",
-    swatches: ["#06070a", "#7b39fc", "#f87b52"],
-  },
-] as const;
 
 export const SITE_NAV_LINKS = [
   { href: "/plans", label: "Plans" },
@@ -419,7 +371,7 @@ export const ONE_CLICK_APPS: readonly OneClickApp[] = [
       "Paste your Cloudflare Tunnel token and domain in the Vertex Deploy Modal. Vertex injects Nginx, PHP, MariaDB, Redis, Panel, Wings, and cloudflared automatically, then delivers admin credentials to your dashboard and Discord DM.",
     bullets: [
       "No SSH setup or manual SSL certificates required",
-      "Routes panel.yourdomain.com -> localhost:80 & node1.yourdomain.com -> localhost:8080",
+      "Routes panel.yourdomain.com to localhost:80 and node1.yourdomain.com to localhost:8080",
       "Real-time installation log stream with step-by-step status tracker",
       "Ready for Minecraft, Rust, FiveM, Discord bots, and custom Eggs",
     ],
@@ -585,6 +537,7 @@ export const FALLBACK_TEMPLATES: readonly CatalogTemplate[] = [
   { uuid: "debian-12", name: "Debian 12 (Bookworm)" },
   { uuid: "almalinux-9", name: "AlmaLinux 9" },
   { uuid: "alpine-3-19", name: "Alpine Linux 3.19" },
+  { uuid: "arch-linux", name: "Arch Linux" },
 ] as const;
 
 export const FALLBACK_CATALOG: VertexCatalogResponse = {
@@ -651,14 +604,14 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
     summary:
       "Expose Pterodactyl Panel & Wings over HTTPS without needing a public IPv4 address.",
     details: [
-      "Open Cloudflare Zero Trust -> Networks -> Tunnels and click Create a tunnel.",
+      "Open Cloudflare Zero Trust, navigate to Networks and then Tunnels, and click Create a tunnel.",
       "Choose Cloudflared as the connector type, name your tunnel (e.g. vertex-ptero), and copy the tunnel token (the long eyJ... string after --token).",
     ],
     images: [
       {
         src: "/images/guides/pterodactyl/cf-sidebar-tunnels.png",
-        alt: "Cloudflare Zero Trust sidebar showing Networks -> Tunnels",
-        caption: "Navigate to Networks -> Tunnels in your Cloudflare Zero Trust dashboard.",
+        alt: "Cloudflare Zero Trust sidebar showing Networks and Tunnels",
+        caption: "Navigate to Networks and then Tunnels in your Cloudflare Zero Trust dashboard.",
       },
       {
         src: "/images/guides/pterodactyl/cf-create-tunnel.png",
@@ -734,7 +687,7 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
     summary:
       "Point your Cloudflare Tunnel public hostnames to localhost:80 (Panel) and localhost:8080 (Wings).",
     details: [
-      "Return to your Cloudflare Tunnel -> Public Hostname tab and add two HTTP routes.",
+      "Return to your Cloudflare Tunnel Public Hostname tab and add two HTTP routes.",
       "Map panel.yourdomain.com to http://localhost:80 and node1.yourdomain.com to http://localhost:8080. Cloudflare terminates TLS automatically.",
     ],
     copyChips: [
@@ -822,7 +775,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "apps-network",
     question: "Can I run Pterodactyl Panel and Wings without a public IPv4?",
     answer:
-      "Yes. Our 1-click Pterodactyl installer uses QEMU Guest Agent to configure Nginx, MariaDB, Redis, Panel, Wings, and cloudflared inside your VM. Simply paste a free Cloudflare Zero Trust Tunnel token and map panel.yourdomain.com -> http://localhost:80 and node1.yourdomain.com -> http://localhost:8080.",
+      "Yes. Our 1-click Pterodactyl installer uses QEMU Guest Agent to configure Nginx, MariaDB, Redis, Panel, Wings, and cloudflared inside your VM. Simply paste a free Cloudflare Zero Trust Tunnel token and map panel.yourdomain.com to http://localhost:80 and node1.yourdomain.com to http://localhost:8080.",
   },
   {
     id: "reseller-models",
@@ -839,3 +792,148 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       "Checkout runs through NOWPayments (primary) and Maxelpay (fallback) accepting USDT, SOL, BTC, LTC, and ETH. Reseller withdrawals start at roughly $10 USD: 10 USDT, 0.05 SOL, 0.0002 BTC, 0.15 LTC, or 0.003 ETH.",
   },
 ] as const;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function isNullableString(value: unknown): value is string | null {
+  return value === null || typeof value === "string";
+}
+
+function isPlatformPlan(value: unknown): value is PlatformPlan {
+  if (!isRecord(value)) return false;
+  return (
+    isFiniteNumber(value.id) &&
+    isNonEmptyString(value.name) &&
+    isFiniteNumber(value.cpu) &&
+    value.cpu > 0 &&
+    isFiniteNumber(value.ram_mb) &&
+    value.ram_mb > 0 &&
+    isFiniteNumber(value.disk_gb) &&
+    value.disk_gb > 0 &&
+    isFiniteNumber(value.bolts) &&
+    value.bolts >= 0 &&
+    isFiniteNumber(value.invites) &&
+    value.invites >= 0 &&
+    isNullableString(value.description) &&
+    (value.popular === undefined || typeof value.popular === "boolean")
+  );
+}
+
+function isPaidPlan(value: unknown): value is PaidPlan {
+  if (!isRecord(value)) return false;
+  return (
+    isFiniteNumber(value.id) &&
+    isNonEmptyString(value.name) &&
+    isFiniteNumber(value.cpu) &&
+    value.cpu > 0 &&
+    isFiniteNumber(value.ram_mb) &&
+    value.ram_mb > 0 &&
+    isFiniteNumber(value.disk_gb) &&
+    value.disk_gb > 0 &&
+    isFiniteNumber(value.price_usd) &&
+    value.price_usd >= 0 &&
+    isNullableString(value.description)
+  );
+}
+
+function isCatalogNode(value: unknown): value is CatalogNode {
+  if (!isRecord(value)) return false;
+  return (
+    isFiniteNumber(value.id) &&
+    isNonEmptyString(value.name) &&
+    isNullableString(value.location_code) &&
+    isNullableString(value.location_name) &&
+    isFiniteNumber(value.memory_utilization_pct) &&
+    value.memory_utilization_pct >= 0 &&
+    isFiniteNumber(value.disk_utilization_pct) &&
+    value.disk_utilization_pct >= 0 &&
+    typeof value.in_stock === "boolean" &&
+    (value.status === "operational" ||
+      value.status === "full" ||
+      value.status === "maintenance")
+  );
+}
+
+function isCatalogTemplate(value: unknown): value is CatalogTemplate {
+  if (!isRecord(value)) return false;
+  return isNonEmptyString(value.uuid) && isNonEmptyString(value.name);
+}
+
+function isCatalogMeta(value: unknown): value is CatalogMeta {
+  if (!isRecord(value)) return false;
+  return (
+    (value.status === "operational" || value.status === "maintenance") &&
+    typeof value.maintenance === "boolean" &&
+    typeof value.app_installation_enabled === "boolean" &&
+    isRecord(value.earn_awards_settings) &&
+    typeof value.generated_at === "string"
+  );
+}
+
+export interface SanitizedCatalogResult {
+  data: VertexCatalogResponse;
+  /** True only when every catalog array was non-empty and passed item validation without fallback substitution. */
+  isCompleteLive: boolean;
+}
+
+/**
+ * Validates and sanitizes an external /api/public/catalog or proxy JSON payload,
+ * substituting fallback arrays only when needed and reporting whether any fallback was used.
+ */
+export function sanitizeCatalogPayload(
+  payload: unknown,
+): SanitizedCatalogResult | null {
+  if (!isRecord(payload)) return null;
+  if (
+    !Array.isArray(payload.platform_plans) ||
+    !Array.isArray(payload.paid_plans) ||
+    !Array.isArray(payload.nodes) ||
+    !Array.isArray(payload.templates) ||
+    !isCatalogMeta(payload.meta)
+  ) {
+    return null;
+  }
+
+  const platformPlans = payload.platform_plans.filter(isPlatformPlan);
+  const paidPlans = payload.paid_plans.filter(isPaidPlan);
+  const nodes = payload.nodes.filter(isCatalogNode);
+  const templates = payload.templates.filter(isCatalogTemplate);
+
+  const hasValidNonEmptyArrays =
+    platformPlans.length > 0 &&
+    paidPlans.length > 0 &&
+    nodes.length > 0 &&
+    templates.length > 0;
+
+  const hadDroppedInvalidItems =
+    platformPlans.length !== payload.platform_plans.length ||
+    paidPlans.length !== payload.paid_plans.length ||
+    nodes.length !== payload.nodes.length ||
+    templates.length !== payload.templates.length;
+
+  return {
+    data: {
+      platform_plans:
+        platformPlans.length > 0
+          ? platformPlans
+          : [...FALLBACK_CATALOG.platform_plans],
+      paid_plans:
+        paidPlans.length > 0 ? paidPlans : [...FALLBACK_CATALOG.paid_plans],
+      nodes: nodes.length > 0 ? nodes : [...FALLBACK_CATALOG.nodes],
+      templates:
+        templates.length > 0 ? templates : [...FALLBACK_CATALOG.templates],
+      meta: payload.meta,
+    },
+    isCompleteLive: hasValidNonEmptyArrays && !hadDroppedInvalidItems,
+  };
+}

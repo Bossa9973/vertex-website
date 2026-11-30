@@ -1,4 +1,3 @@
-import { ArrowUpRight, Bot, HelpCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqExplorer } from "@/components/faq/faq-explorer";
@@ -8,10 +7,12 @@ export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
     "Answers to common questions about Vertex Nodes: Free BOLTs VPS tiers (13 GB – 96 GB RAM), 72-hour activity renewals, 15-day deletion policy, Paid Dedicated-IPv4 plans, 1-Click Pterodactyl & Incus Bot, and crypto reselling.",
+  alternates: { canonical: "/faq" },
   openGraph: {
     title: "FAQ · Vertex Nodes",
     description:
       "Searchable answers on BOLTs earning, 72h Shrinkme + Turnstile checks, Zero-IPv4 SSH, 1-Click Pterodactyl, VMGuard, Eon CLI, and crypto VPS reselling.",
+    url: "/faq",
   },
 };
 
@@ -22,7 +23,7 @@ const EXTENDED_FAQ_ITEMS: readonly FaqItem[] = [
     category: "free-bolts",
     question: "Can I install Windows on a free or invite-earned VPS?",
     answer:
-      "No. Free and BOLTs-earned KVM tiers are strictly Linux-only (Ubuntu 22.04/24.04, Debian 11/12, Alpine, Arch, Kali, AlmaLinux). Installing Windows on free or invite tiers is prohibited under our Terms of Service and may result in immediate suspension.",
+      "No. Free and BOLTs-earned KVM tiers are strictly Linux-only (Ubuntu 22.04/24.04, Debian 11/12, Alpine, Arch, AlmaLinux). Installing Windows on free or invite tiers is prohibited under our Terms of Service and may result in immediate suspension.",
   },
   {
     id: "incus-bot-vmguard",
@@ -36,12 +37,13 @@ const EXTENDED_FAQ_ITEMS: readonly FaqItem[] = [
     category: "apps-network",
     question: "What does Eon AI & Eon CLI include for Vertex users?",
     answer:
-      "Eon provides 24/7 Discord technical support grounded in Vertex's live knowledge base, plus OAuth device authentication at dash.vertexnodes.top/device for Eon CLI. Verified users unlock 10 free LLM models (plus a 10 BOLTs email verification bonus), and active Paid VPS holders automatically unlock 2 additional Pro models.",
+      "Eon provides 24/7 Discord technical support grounded in Vertex's live knowledge base, plus OAuth device authentication at dash.vertexnodes.top/device for Eon CLI. Verified users unlock 10 free LLM models, and active Paid VPS holders automatically unlock 2 additional Pro models.",
   },
   {
     id: "suspended-deletion-15d",
     category: "lifecycle",
-    question: "How long does Vertex keep a suspended free VM before permanent deletion?",
+    question:
+      "How long does Vertex keep a suspended free VM before permanent deletion?",
     answer:
       "Once a free server suspends after missing its 72-hour activity check (and 30-minute grace window), its disk stays intact while you complete 3 verification links to reactivate it. Servers that remain suspended for 15 days are permanently deleted so hardware capacity returns to active users.",
   },
@@ -62,76 +64,60 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="relative pb-24 pt-[calc(var(--nav-height)+40px)]">
+    <div className="bg-black pb-20 pt-[calc(var(--nav-height)+40px)] sm:pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[380px] opacity-55"
-        style={{
-          background:
-            "radial-gradient(60% 55% at 50% 0%, var(--v-glow-primary) 0%, transparent 72%)",
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
 
-      <section className="container-page relative max-w-4xl">
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-capsule border border-line bg-plate/90 px-3.5 py-1.5 font-mono text-xs font-medium text-accent">
-            <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Knowledge Base · Instant Search</span>
-          </div>
-          <h1 className="text-display font-semibold text-text">
+      <div className="container-page space-y-10">
+        <header className="max-w-3xl space-y-3 border-b border-white/[0.08] pb-8">
+          <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+            Knowledge Base · Instant Search
+          </p>
+          <h1 className="text-3xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
             Frequently Asked Questions
           </h1>
-          <p className="text-lede text-muted">
-            Everything you need to know about BOLTs, 72-hour activity renewals, Paid Dedicated-IPv4 quotes, 1-Click Pterodactyl, Zero-IPv4 SSH, and our crypto reseller platform.
+          <p className="text-base leading-relaxed text-neutral-400 sm:text-lg">
+            Everything you need to know about BOLTs, 72-hour activity renewals,
+            Paid Dedicated-IPv4 plans, 1-Click Pterodactyl, Zero-IPv4 SSH, and
+            our crypto reseller platform.
           </p>
-        </div>
+        </header>
 
-        <div className="mt-10">
-          <FaqExplorer items={EXTENDED_FAQ_ITEMS} />
-        </div>
+        <FaqExplorer items={EXTENDED_FAQ_ITEMS} />
 
         {/* Bottom Support Banner */}
-        <div
-          data-reveal
-          className="plate-card mt-12 flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-7"
-        >
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-row border border-line bg-surface text-accent">
-              <Bot className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-text">
-                Still Have a Specific Question?
-              </h2>
-              <p className="max-w-lg text-sm text-muted">
-                Ask Eon 24/7 AI support or open a ticket in Discord — or check our step-by-step operational guides.
-              </p>
-            </div>
+        <section className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-white/[0.08] bg-[#07080b] p-6 sm:flex-row sm:items-center sm:p-7">
+          <div className="space-y-1">
+            <h2 className="text-lg font-semibold text-white">
+              Still have a specific question?
+            </h2>
+            <p className="max-w-lg text-sm text-neutral-400">
+              Ask Eon 24/7 AI support or open a ticket in Discord, or browse our
+              step-by-step operational guides.
+            </p>
           </div>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/guides"
-              className="inline-flex h-10 items-center rounded-capsule border border-line-strong bg-surface px-4 text-sm font-semibold text-text transition-colors hover:bg-raised"
+              className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
             >
-              Browse Guides
+              Browse guides
             </Link>
             <a
               href={VERTEX_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-1.5 rounded-capsule bg-accent px-5 text-sm font-semibold text-accent-contrast transition-all hover:brightness-110"
+              className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-medium transition-all hover:brightness-110"
             >
-              <span>Join Discord</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Join Discord
             </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
