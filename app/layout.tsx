@@ -55,17 +55,32 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#06070a",
   colorScheme: "dark",
 };
 
-const orgJsonLd = {
+const structuredDataJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: VERTEX_LINKS.brandName,
-  url: VERTEX_LINKS.site,
-  description: SEO_DESCRIPTION,
-  sameAs: [VERTEX_LINKS.discord, VERTEX_LINKS.panel],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${VERTEX_LINKS.site}/#organization`,
+      name: VERTEX_LINKS.brandName,
+      url: VERTEX_LINKS.site,
+      description: SEO_DESCRIPTION,
+      sameAs: [VERTEX_LINKS.discord, VERTEX_LINKS.panel],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${VERTEX_LINKS.site}/#website`,
+      name: VERTEX_LINKS.brandName,
+      url: VERTEX_LINKS.site,
+      description: SEO_DESCRIPTION,
+      publisher: {
+        "@id": `${VERTEX_LINKS.site}/#organization`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -78,10 +93,10 @@ export default function RootLayout({
       lang="en"
       className={`dark ${GeistSans.variable} ${GeistMono.variable}`}
     >
-      <body className="font-sans antialiased">
+      <body className="min-h-[100dvh] bg-[#06070a] font-sans text-[#f8fafc] antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-xl focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-contrast"
+          className="button-sm sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-black focus:outline-2 focus:outline-offset-2 focus:outline-white/70"
         >
           Skip to content
         </a>
@@ -89,7 +104,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(structuredDataJsonLd).replace(
+              /</g,
+              "\\u003c",
+            ),
           }}
         />
       </body>

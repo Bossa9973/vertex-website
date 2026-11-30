@@ -1,36 +1,76 @@
 import type { Metadata } from "next";
-import { BeastComparisonHero } from "@/components/landing/beast-comparison-hero";
-import { HonestModelBand } from "@/components/landing/honest-model-band";
-import { HostingClosingCta } from "@/components/landing/hosting-closing-cta";
-import { HostingFaq } from "@/components/landing/hosting-faq";
-import { HowItWorksBand } from "@/components/landing/how-it-works-band";
-import { OutcomeBenefitsBand } from "@/components/landing/outcome-benefits-band";
-import { PlanMatrixTable } from "@/components/landing/plan-matrix-table";
-import { ProblemSolutionBand } from "@/components/landing/problem-solution-band";
-import { SocialProofBand } from "@/components/landing/social-proof-band";
-import { TaglineRevealBand } from "@/components/landing/tagline-reveal-band";
+import { FaqAndCtaSection } from "@/components/landing/faq-and-cta-section";
+import { FreeVsPaidSection } from "@/components/landing/free-vs-paid-section";
+import { HeroSection } from "@/components/landing/hero-section";
+import { PanelConsoleSection } from "@/components/landing/panel-console-section";
+import { TierSelectorSection } from "@/components/landing/tier-selector-section";
+import {
+  FALLBACK_PAID_PLANS,
+  HARDWARE_SPECS,
+  VERTEX_LINKS,
+} from "@/lib/vertex-data";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Vertex Nodes | Free & Crypto Bare Metal Ryzen 9 KVM VPS Hosting",
+    absolute: "Vertex Nodes | Bare-Metal Ryzen 9 5950X KVM VPS Hosting",
   },
   description:
-    "Deploy 13 GB to 96 GB DDR4 ECC Proxmox KVM servers on AMD Ryzen 9 5950X nodes. Earn free compute with Discord BOLTs or launch dedicated IPv4 VPS tiers from $14 a month.",
+    "Deploy 13 GB to 96 GB DDR4 ECC Proxmox KVM servers on AMD Ryzen 9 5950X nodes in Frankfurt, New York, and Singapore. Free via Discord BOLTs or paid dedicated IPv4 from $14/mo.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
+const SERVICE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `${VERTEX_LINKS.brandName} Bare Metal Ryzen 9 KVM VPS Hosting`,
+  serviceType: "Virtual Private Server Hosting",
+  description:
+    "Proxmox VE KVM virtual servers running on bare metal AMD Ryzen 9 5950X nodes with 13 GB to 96 GB DDR4 ECC memory, earned free with Discord BOLTs or deployed with dedicated public IPv4 in crypto.",
+  url: VERTEX_LINKS.site,
+  provider: {
+    "@type": "Organization",
+    name: VERTEX_LINKS.brandName,
+    url: VERTEX_LINKS.site,
+  },
+  areaServed: ["Frankfurt", "New York", "Singapore"],
+  category: HARDWARE_SPECS.hypervisor,
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Free BOLTs KVM VPS",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: VERTEX_LINKS.panelRegister,
+    },
+    {
+      "@type": "Offer",
+      name: "Paid Dedicated IPv4 KVM VPS",
+      price: String(FALLBACK_PAID_PLANS[0]?.price_usd ?? 14),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `${VERTEX_LINKS.site}/plans`,
+    },
+  ],
 };
 
 export default function HomePage() {
   return (
-    <div className="bg-black text-[#f4f5f8]">
-      <BeastComparisonHero />
-      <ProblemSolutionBand />
-      <OutcomeBenefitsBand />
-      <TaglineRevealBand />
-      <HowItWorksBand />
-      <HonestModelBand />
-      <PlanMatrixTable />
-      <SocialProofBand />
-      <HostingFaq />
-      <HostingClosingCta />
+    <div className="bg-[#06070a] text-[#f8fafc]">
+      <HeroSection />
+      <PanelConsoleSection />
+      <TierSelectorSection />
+      <FreeVsPaidSection />
+      <FaqAndCtaSection />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(SERVICE_JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
     </div>
   );
 }

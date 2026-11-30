@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowPathIcon } from "@heroicons/react/24/outline";
+import { ArrowsClockwise } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { BoltMark } from "@/components/vertex-logo";
@@ -27,12 +27,12 @@ const PAID_BENEFITS = [
       "Routable public IPv4 with full port control and direct root SSH.",
   },
   {
-    title: "Zero 72-Hour Checks",
+    title: "Zero 72 hour checks",
     description:
       "Exempt from Shrinkme.io and Turnstile activity renewal timers.",
   },
   {
-    title: "No Ad-Unlock Gates",
+    title: "No ad unlock gates",
     description:
       "Pterodactyl + Wings and Incus Bot + VMGuard unlocked immediately.",
   },
@@ -42,16 +42,19 @@ const PAID_BENEFITS = [
       "Deploy Linux templates, custom ISOs, or Windows Server.",
   },
   {
-    title: "Eon CLI Pro Models",
+    title: "Eon CLI Pro models",
     description:
       "Includes 2 Pro LLM models alongside the 10 free CLI models.",
   },
   {
-    title: "Priority 5950X Nodes",
+    title: "Priority 5950X nodes",
     description:
-      "Bare-metal Zen 3 Proxmox KVM placement with DDR4 ECC and NVMe Gen4.",
+      "Bare metal Zen 3 Proxmox KVM placement with DDR4 ECC and NVMe Gen4.",
   },
 ] as const;
+
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 export function PlansExplorer() {
   const { data, source, loading, refresh } = useVertexCatalog();
@@ -60,6 +63,8 @@ export function PlansExplorer() {
 
   const freeTabRef = useRef<HTMLButtonElement>(null);
   const paidTabRef = useRef<HTMLButtonElement>(null);
+
+  const showSkeleton = loading && source === "fallback";
 
   const platformPlans =
     data.platform_plans.length > 0 ? data.platform_plans : FREE_BOLTS_PLANS;
@@ -94,13 +99,17 @@ export function PlansExplorer() {
   return (
     <div className="space-y-16 sm:space-y-20">
       {/* Plans Explorer */}
-      <section id="tiers" aria-label="VPS Plans Explorer" className="space-y-6">
+      <section
+        id="tiers"
+        aria-label="VPS Plans Explorer"
+        className="scroll-mt-28 space-y-6"
+      >
         {/* Controls Row */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="VPS hosting tier mode"
-            className="inline-flex w-full rounded-xl border border-white/[0.08] bg-[#0b0c10] p-1 sm:w-auto"
+            className="inline-flex w-full rounded-xl border border-[#272727] bg-[#181818] p-1 sm:w-auto"
           >
             <button
               ref={freeTabRef}
@@ -113,14 +122,22 @@ export function PlansExplorer() {
               onClick={() => setMode("free")}
               onKeyDown={handleTabKeyDown}
               className={cn(
-                "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors sm:flex-initial",
+                "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 button-md transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] sm:flex-initial",
                 mode === "free"
-                  ? "bg-white/[0.08] text-white"
-                  : "text-neutral-400 hover:text-white",
+                  ? "bg-white font-semibold text-black"
+                  : "text-white/65 hover:text-white",
+                FOCUS_RING,
               )}
             >
-              <BoltMark className="h-3.5 w-3.5" />
-              <span>Free / BOLTs ({platformPlans.length})</span>
+              <BoltMark
+                className={cn(
+                  "h-3.5 w-3.5",
+                  mode === "free" ? "text-black" : "text-white",
+                )}
+              />
+              <span className="tabular-nums">
+                Free / BOLTs ({platformPlans.length})
+              </span>
             </button>
 
             <button
@@ -134,23 +151,26 @@ export function PlansExplorer() {
               onClick={() => setMode("paid")}
               onKeyDown={handleTabKeyDown}
               className={cn(
-                "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors sm:flex-initial",
+                "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 button-md transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] sm:flex-initial",
                 mode === "paid"
-                  ? "bg-blue-600 text-white"
-                  : "text-neutral-400 hover:text-white",
+                  ? "bg-white font-semibold text-black"
+                  : "text-white/65 hover:text-white",
+                FOCUS_RING,
               )}
             >
-              <span>Paid Dedicated-IPv4 ({paidPlans.length})</span>
+              <span className="tabular-nums">
+                Paid Dedicated IPv4 ({paidPlans.length})
+              </span>
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400">
+          <div className="flex flex-wrap items-center gap-3 font-mono caption-4 text-white/65">
             <span className="inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className={cn(
                   "h-1.5 w-1.5 rounded-full",
-                  source === "live" ? "bg-emerald-400" : "bg-neutral-500",
+                  source === "live" ? "bg-[#10B981]" : "bg-[#A3A3A3]",
                 )}
               />
               <span>
@@ -158,13 +178,16 @@ export function PlansExplorer() {
               </span>
             </span>
 
-            <span aria-hidden="true" className="text-white/20">
+            <span aria-hidden="true" className="text-[#313131]">
               /
             </span>
 
             <Link
               href="/status"
-              className="tabular-nums transition-colors hover:text-white"
+              className={cn(
+                "rounded tabular-nums transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white",
+                FOCUS_RING,
+              )}
             >
               {inStockCount}/{data.nodes.length} nodes in stock
             </Link>
@@ -174,10 +197,14 @@ export function PlansExplorer() {
               onClick={() => void refresh()}
               disabled={loading}
               aria-label="Refresh live catalog from Vertex Panel"
-              className="panel-btn-secondary inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-neutral-300 transition-colors hover:border-white/25 hover:text-white disabled:cursor-wait disabled:opacity-60"
+              className={cn(
+                "panel-btn-secondary button-sm inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-white/80 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white active:scale-[0.98] disabled:cursor-wait disabled:opacity-60",
+                FOCUS_RING,
+              )}
             >
-              <ArrowPathIcon
+              <ArrowsClockwise
                 className={cn("h-3.5 w-3.5", loading && "animate-spin")}
+                weight="regular"
                 aria-hidden="true"
               />
               <span>{loading ? "Syncing" : "Refresh"}</span>
@@ -194,14 +221,16 @@ export function PlansExplorer() {
           className="space-y-4"
         >
           {/* Spec Strip & View Switch */}
-          <div className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#0b0c10] px-4 py-3 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-neutral-400">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#272727] bg-[#181818] px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 caption-4 text-white/65">
               <span className="font-medium text-white">
                 {HARDWARE_SPECS.cpuModel}
               </span>
-              <span>13 GB – 96 GB {HARDWARE_SPECS.memoryType}</span>
+              <span className="tabular-nums">
+                13 GB to 96 GB {HARDWARE_SPECS.memoryType}
+              </span>
               <span>{HARDWARE_SPECS.storageType}</span>
-              <span className="font-mono text-amber-400 tabular-nums">
+              <span className="font-mono text-white tabular-nums">
                 {formatBolts(BOLTS_RULES.accountCap)} BOLTs cap · Max{" "}
                 {BOLTS_RULES.maxActiveFreeInstances} VMs
               </span>
@@ -210,25 +239,29 @@ export function PlansExplorer() {
             <div className="flex items-center gap-3">
               <a
                 href="#calculator"
-                className="font-mono text-xs font-medium text-amber-400 transition-colors hover:text-amber-300"
+                className={cn(
+                  "rounded font-mono caption-4 font-medium text-white transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white/75",
+                  FOCUS_RING,
+                )}
               >
-                Open Calculator
+                Open calculator
               </a>
 
               <div
                 role="group"
                 aria-label="Plan layout view"
-                className="inline-flex rounded-lg border border-white/[0.08] bg-black p-0.5 text-xs font-medium"
+                className="inline-flex rounded-lg border border-[#272727] bg-black p-0.5 button-sm"
               >
                 <button
                   type="button"
                   onClick={() => setFreeView("grid")}
                   aria-pressed={freeView === "grid"}
                   className={cn(
-                    "cursor-pointer rounded-md px-2.5 py-1 transition-colors",
+                    "cursor-pointer rounded-md px-2.5 py-1 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                     freeView === "grid"
-                      ? "bg-white/[0.1] text-white"
-                      : "text-neutral-400 hover:text-white",
+                      ? "bg-white font-semibold text-black"
+                      : "text-white/65 hover:text-white",
+                    FOCUS_RING,
                   )}
                 >
                   Grid
@@ -238,10 +271,11 @@ export function PlansExplorer() {
                   onClick={() => setFreeView("table")}
                   aria-pressed={freeView === "table"}
                   className={cn(
-                    "cursor-pointer rounded-md px-2.5 py-1 transition-colors",
+                    "cursor-pointer rounded-md px-2.5 py-1 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                     freeView === "table"
-                      ? "bg-white/[0.1] text-white"
-                      : "text-neutral-400 hover:text-white",
+                      ? "bg-white font-semibold text-black"
+                      : "text-white/65 hover:text-white",
+                    FOCUS_RING,
                   )}
                 >
                   Table
@@ -250,8 +284,56 @@ export function PlansExplorer() {
             </div>
           </div>
 
-          {freeView === "grid" ? (
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2">
+          {showSkeleton ? (
+            freeView === "grid" ? (
+              <div
+                aria-label="Loading VPS plans"
+                className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#272727] bg-[#272727] md:grid-cols-2"
+              >
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col justify-between bg-[#181818] p-5 sm:p-6"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="space-y-2">
+                          <div className="h-5 w-32 animate-pulse rounded bg-[#272727]" />
+                          <div className="h-3.5 w-44 animate-pulse rounded bg-[#272727]" />
+                        </div>
+                        <div className="space-y-1.5 text-right">
+                          <div className="h-4 w-24 animate-pulse rounded bg-[#272727]" />
+                          <div className="ml-auto h-3 w-16 animate-pulse rounded bg-[#272727]" />
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-3 border-y border-[#272727] py-3">
+                        <div className="h-9 animate-pulse rounded bg-[#272727]" />
+                        <div className="h-9 animate-pulse rounded bg-[#272727]" />
+                        <div className="h-9 animate-pulse rounded bg-[#272727]" />
+                      </div>
+                      <div className="h-1.5 w-full animate-pulse rounded-full bg-[#272727]" />
+                    </div>
+                    <div className="mt-5 flex justify-end">
+                      <div className="h-9 w-28 animate-pulse rounded-lg bg-[#272727]" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div
+                aria-label="Loading VPS plans table"
+                className="panel-surface overflow-hidden p-5 space-y-3"
+              >
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="h-10 w-full animate-pulse rounded bg-[#272727]"
+                  />
+                ))}
+              </div>
+            )
+          ) : freeView === "grid" ? (
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#272727] bg-[#272727] md:grid-cols-2">
               {platformPlans.map((plan) => {
                 const isPopular =
                   Boolean(plan.popular) || plan.name === "VPS Medium";
@@ -261,65 +343,65 @@ export function PlansExplorer() {
                 return (
                   <article
                     key={plan.id}
-                    className="flex flex-col justify-between bg-[#0b0c10] p-5 transition-colors hover:bg-[#0f1117] sm:p-6"
+                    className="flex min-w-0 flex-col justify-between bg-[#181818] p-5 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1F1F1F] sm:p-6"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <div className="flex items-center gap-2.5">
-                            <h3 className="text-lg font-semibold tracking-tight text-white">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <h3 className="title-2 text-white">
                               {plan.name}
                             </h3>
                             {isPopular && (
-                              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">
+                              <span className="rounded border border-[#313131] bg-[#1F1F1F] px-2 py-0.5 font-mono caption-4 font-semibold text-white">
                                 Popular
                               </span>
                             )}
                             {isEnterprise && (
-                              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                                Max Cap
+                              <span className="rounded bg-white px-2 py-0.5 font-mono caption-4 font-semibold text-black">
+                                Max cap
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 font-mono text-xs text-neutral-500">
-                            Proxmox KVM · Linux · Zero-IPv4 NAT
+                          <p className="mt-0.5 font-mono caption-4 text-white/45">
+                            Proxmox KVM · Linux · Zero IPv4 NAT
                           </p>
                         </div>
 
                         <div className="text-right font-mono tabular-nums">
-                          <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400">
-                            <BoltMark className="h-3.5 w-3.5" />
+                          <div className="inline-flex items-center gap-1.5 title-4 text-white">
+                            <BoltMark className="h-3.5 w-3.5 text-white" />
                             <span>{formatBolts(plan.bolts)} BOLTs</span>
                           </div>
-                          <p className="mt-0.5 text-xs text-neutral-400">
+                          <p className="mt-0.5 caption-4 text-white/65">
                             {plan.invites} invites / 30d
                           </p>
                         </div>
                       </div>
 
                       {/* Flat Hairline Specs Row */}
-                      <dl className="mt-5 grid grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08] py-3">
+                      <dl className="mt-5 grid grid-cols-3 divide-x divide-[#272727] border-y border-[#272727] py-3">
                         <div className="pr-3">
-                          <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                          <dt className="font-mono caption-4 text-white/45">
                             CPU
                           </dt>
-                          <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
+                          <dd className="mt-0.5 font-mono title-4 text-white tabular-nums">
                             {plan.cpu} Cores
                           </dd>
                         </div>
                         <div className="px-3">
-                          <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                          <dt className="font-mono caption-4 text-white/45">
                             DDR4 RAM
                           </dt>
-                          <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
+                          <dd className="mt-0.5 font-mono title-4 text-white tabular-nums">
                             {formatRamGb(plan.ram_mb)}
                           </dd>
                         </div>
                         <div className="pl-3">
-                          <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                          <dt className="font-mono caption-4 text-white/45">
                             NVMe Disk
                           </dt>
-                          <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
+                          <dd className="mt-0.5 font-mono title-4 text-white tabular-nums">
                             {plan.disk_gb} GB
                           </dd>
                         </div>
@@ -327,15 +409,15 @@ export function PlansExplorer() {
 
                       {/* RAM Scale Bar */}
                       <div className="mt-3.5 space-y-1.5">
-                        <div className="flex items-center justify-between font-mono text-[11px] text-neutral-500 tabular-nums">
+                        <div className="flex items-center justify-between font-mono caption-4 text-white/45 tabular-nums">
                           <span>72h activity check · 30d cycle</span>
                           <span>{ramSharePct}% of max RAM</span>
                         </div>
-                        <div className="h-1 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                        <div className="h-1 w-full overflow-hidden rounded-full bg-[#272727]">
                           <div
                             className={cn(
                               "h-full rounded-full",
-                              isEnterprise ? "bg-amber-400" : "bg-blue-500",
+                              isEnterprise ? "bg-white" : "bg-[#A3A3A3]",
                             )}
                             style={{ width: `${ramSharePct}%` }}
                           />
@@ -349,10 +431,11 @@ export function PlansExplorer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "inline-flex h-9 items-center justify-center rounded-xl px-4 text-xs font-semibold transition-all",
+                          "inline-flex h-9 items-center justify-center px-4 button-sm transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                           isPopular
-                            ? "panel-cta hover:opacity-95"
-                            : "panel-btn-secondary hover:border-white/25 hover:text-white",
+                            ? "panel-cta hover:opacity-90"
+                            : "panel-btn-secondary hover:border-[#313131] hover:bg-[#1F1F1F]",
+                          FOCUS_RING,
                         )}
                       >
                         Deploy on Panel
@@ -363,11 +446,11 @@ export function PlansExplorer() {
               })}
             </div>
           ) : (
-            <div className="panel-surface overflow-hidden rounded-2xl">
+            <div className="panel-surface overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[680px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                    <tr className="border-b border-[#272727] font-mono caption-4 font-semibold text-white/65">
                       <th scope="col" className="px-5 py-3.5">
                         Plan
                       </th>
@@ -391,39 +474,39 @@ export function PlansExplorer() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.06] text-sm">
+                  <tbody className="divide-y divide-[#272727] body-4">
                     {platformPlans.map((plan) => {
                       const isPopular =
                         Boolean(plan.popular) || plan.name === "VPS Medium";
                       return (
                         <tr
                           key={plan.id}
-                          className="transition-colors hover:bg-white/[0.03]"
+                          className="transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1F1F1F]/60"
                         >
                           <th scope="row" className="px-5 py-3.5 font-medium text-white">
                             <span>{plan.name}</span>
                             {isPopular && (
-                              <span className="ml-2 font-mono text-[11px] uppercase text-blue-400">
+                              <span className="ml-2 rounded border border-[#313131] bg-[#1F1F1F] px-2 py-0.5 font-mono caption-4 text-white">
                                 Popular
                               </span>
                             )}
                           </th>
-                          <td className="px-4 py-3.5 font-mono text-xs text-neutral-300 tabular-nums">
+                          <td className="px-4 py-3.5 font-mono caption-4 text-white/80 tabular-nums">
                             {plan.cpu} Cores
                           </td>
-                          <td className="px-4 py-3.5 font-mono text-xs font-semibold text-white tabular-nums">
+                          <td className="px-4 py-3.5 font-mono caption-4 font-semibold text-white tabular-nums">
                             {formatRamGb(plan.ram_mb)}
                           </td>
-                          <td className="px-4 py-3.5 font-mono text-xs text-neutral-300 tabular-nums">
+                          <td className="px-4 py-3.5 font-mono caption-4 text-white/80 tabular-nums">
                             {plan.disk_gb} GB
                           </td>
-                          <td className="px-4 py-3.5 font-mono text-xs font-semibold text-amber-400 tabular-nums">
+                          <td className="px-4 py-3.5 font-mono caption-4 font-semibold text-white tabular-nums">
                             <span className="inline-flex items-center gap-1">
-                              <BoltMark className="h-3.5 w-3.5" />
+                              <BoltMark className="h-3.5 w-3.5 text-white" />
                               <span>{formatBolts(plan.bolts)}</span>
                             </span>
                           </td>
-                          <td className="px-4 py-3.5 font-mono text-xs text-neutral-400 tabular-nums">
+                          <td className="px-4 py-3.5 font-mono caption-4 text-white/65 tabular-nums">
                             {plan.invites} invites
                           </td>
                           <td className="px-5 py-3.5 text-right">
@@ -431,7 +514,10 @@ export function PlansExplorer() {
                               href={VERTEX_LINKS.panel}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="panel-btn-secondary inline-flex h-8 items-center rounded-xl px-3.5 text-xs font-medium transition-colors hover:border-white/25 hover:text-white"
+                              className={cn(
+                                "panel-btn-secondary button-sm inline-flex h-8 items-center px-3.5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98]",
+                                FOCUS_RING,
+                              )}
                             >
                               Deploy
                             </a>
@@ -446,7 +532,7 @@ export function PlansExplorer() {
           )}
         </div>
 
-        {/* TAB 2: PAID DEDICATED-IPv4 */}
+        {/* TAB 2: PAID DEDICATED IPv4 */}
         <div
           id="panel-paid-dedicated"
           role="tabpanel"
@@ -455,22 +541,22 @@ export function PlansExplorer() {
           className="space-y-6"
         >
           {/* Overview + 6 Benefits Connected Hairline Block */}
-          <div className="panel-surface overflow-hidden rounded-2xl">
-            <div className="flex flex-col gap-6 border-b border-white/[0.08] p-6 sm:p-8 lg:flex-row lg:items-start lg:justify-between">
+          <div className="panel-surface overflow-hidden">
+            <div className="flex flex-col gap-6 border-b border-[#272727] p-6 sm:p-8 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-2xl space-y-2">
-                <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
+                <p className="font-mono caption-4 text-white/65">
                   Dedicated Public IPv4 · Unmetered KVM
                 </p>
-                <h3 className="text-2xl font-semibold tracking-tight text-white">
+                <h3 className="heading-3 text-white">
                   {PAID_VPS_CONFIG.headline}
                 </h3>
-                <p className="text-sm leading-relaxed text-neutral-400">
+                <p className="body-4 text-white/65">
                   {PAID_VPS_CONFIG.subheadline} {PAID_VPS_CONFIG.quoteNotice}
                 </p>
               </div>
 
               <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">
-                <p className="font-mono text-xs text-neutral-400">
+                <p className="font-mono caption-4 text-white/65">
                   Crypto accepted: {paymentCoinsLabel}
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -478,15 +564,21 @@ export function PlansExplorer() {
                     href={VERTEX_LINKS.discord}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="panel-cta inline-flex h-10 items-center rounded-xl px-5 text-sm font-semibold transition-opacity hover:opacity-95"
+                    className={cn(
+                      "panel-cta button-md inline-flex h-10 items-center px-5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98]",
+                      FOCUS_RING,
+                    )}
                   >
-                    Order via Discord Ticket
+                    Order via Discord ticket
                   </a>
                   <a
                     href={VERTEX_LINKS.panel}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="panel-btn-secondary inline-flex h-10 items-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
+                    className={cn(
+                      "panel-btn-secondary button-md inline-flex h-10 items-center px-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98]",
+                      FOCUS_RING,
+                    )}
                   >
                     Open Panel
                   </a>
@@ -494,13 +586,13 @@ export function PlansExplorer() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-px bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-px bg-[#272727] sm:grid-cols-2 lg:grid-cols-3">
               {PAID_BENEFITS.map((benefit) => (
-                <div key={benefit.title} className="bg-[#0b0c10] p-5">
-                  <h4 className="text-sm font-semibold text-white">
+                <div key={benefit.title} className="bg-[#181818] p-5">
+                  <h4 className="title-4 text-white">
                     {benefit.title}
                   </h4>
-                  <p className="mt-1 text-xs leading-relaxed text-neutral-400">
+                  <p className="mt-1 caption-4 leading-relaxed text-white/65">
                     {benefit.description}
                   </p>
                 </div>
@@ -512,102 +604,135 @@ export function PlansExplorer() {
           <div className="space-y-4">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h4 className="text-lg font-semibold tracking-tight text-white">
+                <h4 className="title-2 text-white">
                   {source === "live"
-                    ? "Live Dedicated-IPv4 Plans"
-                    : "Reference Dedicated-IPv4 Configurations"}
+                    ? "Live Dedicated IPv4 plans"
+                    : "Reference Dedicated IPv4 configurations"}
                 </h4>
-                <p className="text-xs text-neutral-400">
+                <p className="caption-4 text-white/65">
                   {source === "live"
                     ? "Synced from the Vertex Panel catalog API. Settled via Discord sales tickets."
                     : "Standard reference tiers. Open a Discord ticket for custom RAM, disk, or cluster quotes."}
                 </p>
               </div>
-              <p className="font-mono text-xs text-neutral-400">
+              <p className="font-mono caption-4 text-white/65">
                 {paymentCoinsLabel}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2">
-              {paidPlans.map((plan) => (
-                <article
-                  key={plan.id}
-                  className="flex flex-col justify-between bg-[#0b0c10] p-5 transition-colors hover:bg-[#0f1117] sm:p-6"
-                >
-                  <div>
+            {showSkeleton ? (
+              <div
+                aria-label="Loading Paid VPS plans"
+                className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#272727] bg-[#272727] md:grid-cols-2"
+              >
+                {Array.from({ length: 4 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col justify-between bg-[#181818] p-5 sm:p-6 space-y-4"
+                  >
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-blue-400">
-                          Dedicated IPv4
-                        </p>
-                        <h5 className="mt-0.5 text-xl font-semibold tracking-tight text-white">
-                          {plan.name}
-                        </h5>
+                      <div className="space-y-2">
+                        <div className="h-3.5 w-24 animate-pulse rounded bg-[#272727]" />
+                        <div className="h-6 w-36 animate-pulse rounded bg-[#272727]" />
+                      </div>
+                      <div className="h-8 w-20 animate-pulse rounded bg-[#272727]" />
+                    </div>
+                    <div className="grid grid-cols-3 gap-3 border-y border-[#272727] py-3">
+                      <div className="h-9 animate-pulse rounded bg-[#272727]" />
+                      <div className="h-9 animate-pulse rounded bg-[#272727]" />
+                      <div className="h-9 animate-pulse rounded bg-[#272727]" />
+                    </div>
+                    <div className="flex justify-end">
+                      <div className="h-9 w-32 animate-pulse rounded-lg bg-[#272727]" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#272727] bg-[#272727] md:grid-cols-2">
+                {paidPlans.map((plan) => (
+                  <article
+                    key={plan.id}
+                    className="flex min-w-0 flex-col justify-between bg-[#181818] p-5 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1F1F1F] sm:p-6"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <p className="font-mono caption-4 text-white/65">
+                            Dedicated IPv4
+                          </p>
+                          <h5 className="mt-0.5 title-1 text-white">
+                            {plan.name}
+                          </h5>
+                        </div>
+
+                        <div className="text-right font-mono tabular-nums">
+                          <p className="text-2xl font-bold tracking-tight text-white">
+                            ${Number(plan.price_usd).toFixed(plan.price_usd % 1 === 0 ? 0 : 2)}
+                            <span className="caption-4 font-normal text-white/65">
+                              /mo
+                            </span>
+                          </p>
+                          <p className="caption-4 text-white/45">
+                            30 day cycle
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="text-right font-mono tabular-nums">
-                        <p className="text-2xl font-bold tracking-tight text-white">
-                          ${Number(plan.price_usd).toFixed(plan.price_usd % 1 === 0 ? 0 : 2)}
-                          <span className="text-xs font-normal text-neutral-400">
-                            /mo
-                          </span>
+                      <dl className="mt-5 grid grid-cols-3 divide-x divide-[#272727] border-y border-[#272727] py-3">
+                        <div className="pr-3">
+                          <dt className="font-mono caption-4 text-white/45">
+                            vCPU
+                          </dt>
+                          <dd className="mt-0.5 font-mono title-4 text-white tabular-nums">
+                            {plan.cpu} Cores
+                          </dd>
+                        </div>
+                        <div className="px-3">
+                          <dt className="font-mono caption-4 text-white/45">
+                            DDR4 RAM
+                          </dt>
+                          <dd className="mt-0.5 font-mono title-4 text-white tabular-nums">
+                            {formatRamGb(plan.ram_mb)}
+                          </dd>
+                        </div>
+                        <div className="pl-3">
+                          <dt className="font-mono caption-4 text-white/45">
+                            NVMe Disk
+                          </dt>
+                          <dd className="mt-0.5 font-mono title-4 text-white tabular-nums">
+                            {plan.disk_gb} GB
+                          </dd>
+                        </div>
+                      </dl>
+
+                      {plan.description && (
+                        <p className="mt-3.5 caption-4 leading-relaxed text-white/65">
+                          {plan.description}
                         </p>
-                        <p className="text-[11px] text-neutral-500">
-                          30-day cycle
-                        </p>
-                      </div>
+                      )}
                     </div>
 
-                    <dl className="mt-5 grid grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08] py-3">
-                      <div className="pr-3">
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                          vCPU
-                        </dt>
-                        <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
-                          {plan.cpu} Cores
-                        </dd>
-                      </div>
-                      <div className="px-3">
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                          DDR4 RAM
-                        </dt>
-                        <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
-                          {formatRamGb(plan.ram_mb)}
-                        </dd>
-                      </div>
-                      <div className="pl-3">
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                          NVMe Disk
-                        </dt>
-                        <dd className="mt-0.5 font-mono text-sm font-semibold text-white tabular-nums">
-                          {plan.disk_gb} GB
-                        </dd>
-                      </div>
-                    </dl>
-
-                    {plan.description && (
-                      <p className="mt-3.5 text-xs leading-relaxed text-neutral-400">
-                        {plan.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] text-neutral-500">
-                      {paymentCoinsLabel}
-                    </span>
-                    <a
-                      href={VERTEX_LINKS.discord}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="panel-cta inline-flex h-9 items-center rounded-xl px-4 text-xs font-semibold transition-opacity hover:opacity-95"
-                    >
-                      Order on Discord
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-mono caption-4 text-white/45">
+                        {paymentCoinsLabel}
+                      </span>
+                      <a
+                        href={VERTEX_LINKS.discord}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          "panel-cta button-sm inline-flex h-9 items-center px-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98]",
+                          FOCUS_RING,
+                        )}
+                      >
+                        Order on Discord
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -619,57 +744,64 @@ export function PlansExplorer() {
       <section
         id="templates"
         aria-labelledby="os-templates-heading"
-        className="panel-surface overflow-hidden rounded-2xl"
+        className="panel-surface scroll-mt-28 overflow-hidden"
       >
-        <div className="flex flex-col gap-3 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#272727] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
           <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
-              Cloud-Init OS Templates
+            <p className="font-mono caption-4 text-white/65">
+              ./templates · Cloud Init OS templates
             </p>
             <h2
               id="os-templates-heading"
-              className="text-2xl font-semibold tracking-tight text-white"
+              className="heading-3 text-white"
             >
-              Verified Linux Images &amp; Instant Reinstalls
+              Verified Linux images &amp; instant reinstalls
             </h2>
-            <p className="max-w-2xl text-sm text-neutral-400">
-              Clean Cloud-Init templates with QEMU Guest Agent pre-installed,
+            <p className="body-4 max-w-2xl text-white/65">
+              Clean Cloud Init templates with QEMU Guest Agent preinstalled,
               ready for instant deployment or reinstall from Vertex Panel.
             </p>
           </div>
-          <span className="font-mono text-xs text-neutral-400 tabular-nums">
+          <span className="font-mono caption-4 text-white/65 tabular-nums">
             {templates.length} active templates ({source === "live" ? "live" : "catalog"})
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-b border-white/[0.08] px-6 py-5 sm:px-8">
-          {templates.map((tpl) => (
-            <span
-              key={tpl.uuid}
-              className="rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-200"
-            >
-              {tpl.name}
-            </span>
-          ))}
+        <div className="flex flex-wrap gap-2 border-b border-[#272727] px-6 py-5 sm:px-8">
+          {showSkeleton
+            ? Array.from({ length: 6 }).map((_, idx) => (
+                <span
+                  key={idx}
+                  className="h-8 w-28 animate-pulse rounded-lg bg-[#272727]"
+                />
+              ))
+            : templates.map((tpl) => (
+                <span
+                  key={tpl.uuid}
+                  className="rounded-lg border border-[#272727] bg-black px-3 py-1.5 font-mono caption-4 text-white/90"
+                >
+                  {tpl.name}
+                </span>
+              ))}
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-2 md:divide-x md:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-[#272727] md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="p-6 sm:px-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-              Free / BOLTs Tiers — Linux Only
+            <p className="font-mono caption-3 font-semibold text-white">
+              Free / BOLTs tiers: Linux only
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+            <p className="mt-1.5 caption-4 leading-relaxed text-white/65">
               Free KVM tiers support Ubuntu 24.04/22.04, Debian 12, AlmaLinux 9,
               Alpine 3.19, and Arch. Windows OS is prohibited on free plans.
             </p>
           </div>
           <div className="p-6 sm:px-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
-              Paid Dedicated-IPv4 — Linux &amp; Windows
+            <p className="font-mono caption-3 font-semibold text-white">
+              Paid Dedicated IPv4: Linux &amp; Windows
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+            <p className="mt-1.5 caption-4 leading-relaxed text-white/65">
               Paid servers unlock both Linux distributions and Windows Server
-              alongside custom ISO mounting and full boot-order control.
+              alongside custom ISO mounting and full boot order control.
             </p>
           </div>
         </div>

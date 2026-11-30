@@ -6,39 +6,42 @@ import { HARDWARE_SPECS, VERTEX_LINKS } from "@/lib/vertex-data";
 export const metadata: Metadata = {
   title: "KVM VPS Plans & BOLTs Calculator",
   description:
-    "Compare all 10 Free / BOLTs AMD Ryzen 9 5950X KVM VPS tiers (13 GB to 96 GB DDR4 RAM), calculate your unlock tier with the interactive BOLTs calculator, or explore Paid Dedicated-IPv4 KVM servers.",
+    "Compare all 10 Free / BOLTs AMD Ryzen 9 5950X KVM VPS tiers (13 GB to 96 GB DDR4 RAM), calculate your unlock tier with the interactive BOLTs calculator, or explore Paid Dedicated IPv4 KVM servers.",
   alternates: { canonical: "/plans" },
   openGraph: {
     title: "KVM VPS Plans & BOLTs Calculator · Vertex Nodes",
     description:
-      "Deploy 13 GB to 96 GB DDR4 KVM VPS servers on AMD Ryzen 9 5950X hardware using community BOLTs or Paid Dedicated-IPv4.",
+      "Deploy 13 GB to 96 GB DDR4 KVM VPS servers on AMD Ryzen 9 5950X hardware using community BOLTs or Paid Dedicated IPv4.",
     url: "/plans",
   },
   twitter: {
     title: "KVM VPS Plans & BOLTs Calculator · Vertex Nodes",
     description:
-      "10 Free / BOLTs AMD Ryzen 9 5950X KVM VPS tiers + interactive BOLTs calculator + Paid Dedicated-IPv4.",
+      "10 Free / BOLTs AMD Ryzen 9 5950X KVM VPS tiers + interactive BOLTs calculator + Paid Dedicated IPv4.",
   },
 };
+
+const ACTION_LINK_FOCUS =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 export default function PlansPage() {
   return (
     <div className="bg-black">
       {/* Page Header */}
-      <section className="border-b border-white/[0.08] pt-[calc(var(--nav-height)+40px)] pb-10 sm:pt-[calc(var(--nav-height)+56px)] sm:pb-12">
+      <section className="border-b border-[#272727] pt-28 pb-16 sm:pt-32 sm:pb-20">
         <div className="container-page space-y-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-3">
-              <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
-                {HARDWARE_SPECS.cpuModel} · {HARDWARE_SPECS.hypervisor} · 13 GB to 96 GB DDR4
+              <p className="font-mono caption-4 text-white/65">
+                ./plans · {HARDWARE_SPECS.cpuModel} · {HARDWARE_SPECS.hypervisor} · 13 GB to 96 GB DDR4
               </p>
-              <h1 className="text-display font-semibold tracking-tight text-white">
-                Ryzen 9 5950X KVM Plans
+              <h1 className="heading-1 text-white">
+                Ryzen 9 5950X KVM plans
               </h1>
-              <p className="text-lede max-w-2xl text-neutral-400">
-                Deploy high-RAM Linux KVM instances with community BOLTs, or run
+              <p className="body-2 max-w-2xl text-white/65">
+                Deploy high RAM Linux KVM instances with community BOLTs, or run
                 unmetered Dedicated Public IPv4 servers with Windows &amp; Linux
-                support and no 72-hour checks.
+                support and no 72 hour checks.
               </p>
             </div>
 
@@ -47,7 +50,7 @@ export default function PlansPage() {
                 href={VERTEX_LINKS.panel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-semibold transition-opacity hover:opacity-95"
+                className={`panel-cta button-md inline-flex h-10 items-center justify-center px-5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98] ${ACTION_LINK_FOCUS}`}
               >
                 Open Vertex Panel
               </a>
@@ -55,7 +58,7 @@ export default function PlansPage() {
                 href={VERTEX_LINKS.discord}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-5 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
+                className={`panel-btn-secondary button-md inline-flex h-10 items-center justify-center px-5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98] ${ACTION_LINK_FOCUS}`}
               >
                 Join Discord
               </a>
@@ -64,22 +67,31 @@ export default function PlansPage() {
 
           <nav
             aria-label="On this page"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/[0.08] pt-4 text-xs font-medium text-neutral-400"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#272727] pt-4 caption-3 text-white/65"
           >
-            <a href="#tiers" className="transition-colors hover:text-white">
-              VPS Tiers
+            <a
+              href="#tiers"
+              className={`rounded transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white ${ACTION_LINK_FOCUS}`}
+            >
+              VPS tiers
             </a>
             <a
               href="#calculator"
-              className="text-amber-400 transition-colors hover:text-amber-300"
+              className={`rounded transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white ${ACTION_LINK_FOCUS}`}
             >
-              BOLTs Calculator
+              BOLTs calculator
             </a>
-            <a href="#templates" className="transition-colors hover:text-white">
-              OS Templates
+            <a
+              href="#templates"
+              className={`rounded transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white ${ACTION_LINK_FOCUS}`}
+            >
+              OS templates
             </a>
-            <a href="#compare" className="transition-colors hover:text-white">
-              Free vs. Paid
+            <a
+              href="#compare"
+              className={`rounded transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white ${ACTION_LINK_FOCUS}`}
+            >
+              Free vs. paid
             </a>
           </nav>
         </div>

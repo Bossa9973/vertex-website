@@ -1,8 +1,7 @@
 import {
-  ArrowRight,
-  DiscordLogo,
   Lightning,
-  RocketLaunch,
+  PlugsConnected,
+  TerminalWindow,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import type { ComponentType } from "react";
@@ -16,7 +15,11 @@ interface WorkflowStep {
   actionLabel: string;
   href: string;
   external?: boolean;
-  Icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  icon: ComponentType<{
+    className?: string;
+    weight?: "regular";
+    "aria-hidden"?: boolean;
+  }>;
 }
 
 const WORKFLOW_STEPS: readonly WorkflowStep[] = [
@@ -24,106 +27,98 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
     number: "01",
     title: "Sign in with Discord",
     description:
-      "Authenticate through Discord inside Vertex Panel in seconds with zero credit cards, phone checks, or KYC gates.",
+      "Authenticate inside Vertex Panel in seconds with zero credit cards, phone checks, or KYC gates.",
     actionLabel: "Open Vertex Panel",
-    href: VERTEX_LINKS.panel,
+    href: VERTEX_LINKS.panelRegister,
     external: true,
-    Icon: DiscordLogo,
+    icon: PlugsConnected,
   },
   {
     number: "02",
     title: "Collect 1,000 BOLTs",
     description:
-      "Earn 200 BOLTs per valid Discord invite, 3,000 BOLTs monthly per server boost, or join active Discord quests.",
-    actionLabel: "Open BOLTs calculator",
-    href: "/plans#calculator",
-    Icon: Lightning,
+      "Earn 200 BOLTs per valid invite, 3,000 to 5,000 BOLTs monthly per Discord boost, or complete community quests.",
+    actionLabel: "Calculate BOLTs",
+    href: "#economics",
+    icon: Lightning,
   },
   {
     number: "03",
     title: "Deploy in under a minute",
     description:
-      "Pick Frankfurt, New York, or Singapore, select your OS or one click Pterodactyl stack, and open root SSH or noVNC.",
-    actionLabel: "View all 10 sizes",
-    href: "#plans",
-    Icon: RocketLaunch,
+      "Pick Frankfurt, New York, or Singapore, select your Linux OS or one click Pterodactyl stack, and open root SSH or noVNC.",
+    actionLabel: "Compare free and paid",
+    href: "#compare",
+    icon: TerminalWindow,
   },
 ];
 
 export function HowItWorksBand() {
   return (
     <section
+      id="start"
       aria-labelledby="how-it-works-heading"
-      className="relative overflow-x-hidden bg-black py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-x-hidden bg-black py-20 sm:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="blueprint-grid absolute inset-0 opacity-60" />
-        <div className="grain absolute inset-0 opacity-[0.04]" />
-      </div>
+        className="grain pointer-events-none absolute inset-0"
+      />
 
       <div className="container-page relative z-10">
         <ScrollReveal>
           <div className="max-w-2xl">
-            <h2 id="how-it-works-heading" className="heading-2 text-white">
-              Three steps to bare metal compute
+            <p className="caption-4 font-mono text-neutral-400">./start</p>
+            <h2 id="how-it-works-heading" className="heading-2 mt-3 text-white">
+              How a server starts.
             </h2>
-            <p className="body-3 mt-4 max-w-[680px] text-neutral-400">
-              Start free with community BOLTs or jump straight into dedicated
-              IPv4 clusters whenever your workload grows.
+            <p className="body-3 mt-4 max-w-[65ch] text-[#A3A3A3]">
+              Three direct steps from Discord sign in to a running bare metal
+              KVM instance.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-12">
+          <div className="mt-12 grid grid-cols-1 divide-y divide-[#272727] border-y border-[#272727] md:grid-cols-3 md:divide-x md:divide-y-0">
             {WORKFLOW_STEPS.map((step) => {
-              const StepIcon = step.Icon;
+              const Icon = step.icon;
               return (
                 <article
                   key={step.number}
-                  className="panel-surface flex flex-col justify-between rounded-2xl p-2"
+                  className="flex min-w-0 flex-col justify-between py-8 md:px-8 md:first:pl-0 md:last:pr-0"
                 >
-                  <div className="rounded-lg p-4 sm:p-6">
+                  <div>
                     <div className="flex items-center justify-between gap-4">
-                      <span className="panel-well inline-flex h-10 w-10 items-center justify-center rounded-lg text-blue-400">
-                        <StepIcon className="h-6 w-6" aria-hidden />
+                      <span className="caption-2 font-mono tabular-nums text-neutral-400">
+                        {step.number}
                       </span>
-                      <span className="caption-3 font-mono tabular-nums text-neutral-400">
-                        Step {step.number}
-                      </span>
+                      <Icon
+                        className="h-4 w-4 text-[#A3A3A3]"
+                        weight="regular"
+                        aria-hidden={true}
+                      />
                     </div>
-
-                    <h3 className="title-2 mt-6 text-white">{step.title}</h3>
-                    <p className="body-4 mt-2 text-neutral-400">
+                    <h3 className="title-2 mt-4 text-white">{step.title}</h3>
+                    <p className="body-6 mt-2 max-w-[65ch] text-[#A3A3A3]">
                       {step.description}
                     </p>
                   </div>
 
-                  <div className="px-4 pb-4 sm:px-6 sm:pb-6">
+                  <div className="mt-6">
                     {step.external ? (
                       <a
                         href={step.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="button-md inline-flex items-center gap-2 text-blue-400 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                        className="button-sm inline-flex items-center rounded text-white underline decoration-[#313131] underline-offset-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:decoration-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                       >
-                        <span>{step.actionLabel}</span>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden
-                        />
+                        {step.actionLabel}
                       </a>
                     ) : (
                       <Link
                         href={step.href}
-                        className="button-md inline-flex items-center gap-2 text-blue-400 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+                        className="button-sm inline-flex items-center rounded text-white underline decoration-[#313131] underline-offset-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:decoration-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                       >
-                        <span>{step.actionLabel}</span>
-                        <ArrowRight
-                          className="h-4 w-4 shrink-0"
-                          aria-hidden
-                        />
+                        {step.actionLabel}
                       </Link>
                     )}
                   </div>

@@ -9,18 +9,18 @@ export function TaglineRevealBand() {
   return (
     <section
       aria-label="Core hardware commitment"
-      className="relative overflow-x-hidden bg-black py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-x-hidden border-y border-[#272727] bg-[#131209] py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="blueprint-grid absolute inset-0 opacity-60" />
-        <div className="grain absolute inset-0 opacity-[0.04]" />
-      </div>
+        className="grain pointer-events-none absolute inset-0"
+      />
 
-      <div className="container-page relative z-10">
-        <TaglineReveal lines={STATEMENT_LINES} />
+      <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6">
+        <TaglineReveal
+          lines={STATEMENT_LINES}
+          className="heading-2 max-w-[680px]"
+        />
       </div>
     </section>
   );

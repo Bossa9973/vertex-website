@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowPathIcon } from "@heroicons/react/24/outline";
+import { ArrowsClockwise } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useVertexCatalog } from "@/lib/catalog-client";
 import { cn } from "@/lib/utils";
@@ -12,15 +12,17 @@ import {
   type CatalogNode,
 } from "@/lib/vertex-data";
 
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+
 function clampPct(value: number): number {
   if (!Number.isFinite(value)) return 0;
   return Math.min(100, Math.max(0, Math.round(value)));
 }
 
 function utilizationBarClass(pct: number): string {
-  if (pct >= 90) return "bg-rose-500";
-  if (pct >= 75) return "bg-amber-400";
-  return "bg-blue-500";
+  if (pct >= 85) return "bg-white";
+  return "bg-[#A3A3A3]";
 }
 
 function formatUpdatedTimestamp(iso: string | null): string {
@@ -41,23 +43,23 @@ function formatUpdatedTimestamp(iso: string | null): string {
 function NodeStatusLabel({ status }: { status: CatalogNode["status"] }) {
   if (status === "maintenance") {
     return (
-      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 font-mono caption-4 font-medium text-white/65">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#A3A3A3]" aria-hidden="true" />
         <span>Maintenance</span>
       </span>
     );
   }
   if (status === "full") {
     return (
-      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-        <span>At Capacity</span>
+      <span className="inline-flex items-center gap-1.5 font-mono caption-4 font-medium text-white/65">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#A3A3A3]" aria-hidden="true" />
+        <span>At capacity</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-400">
-      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 font-mono caption-4 font-medium text-white">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
       <span>Operational</span>
     </span>
   );
@@ -66,6 +68,8 @@ function NodeStatusLabel({ status }: { status: CatalogNode["status"] }) {
 export function StatusDashboard() {
   const { data, source, loading, error, lastUpdatedAt, refresh } =
     useVertexCatalog({ pollIntervalMs: 60000 });
+
+  const showSkeleton = loading && source === "fallback";
 
   const nodes = data.nodes.length > 0 ? data.nodes : FALLBACK_NODES;
   const templates =
@@ -91,10 +95,10 @@ export function StatusDashboard() {
     },
     {
       id: "ssh-relay",
-      name: "Reverse SSH Relay",
+      name: "Reverse SSH relay",
       endpoint: VERTEX_LINKS.sshHost,
       description:
-        "Zero-IPv4 sish SSH relay with tmate, sshx, and browser noVNC console access.",
+        "Zero IPv4 sish SSH relay with tmate, sshx, and browser noVNC console access.",
       state: isMaintenance ? ("maintenance" as const) : ("operational" as const),
       stateLabel: undefined,
       href: "/apps#zero-ipv4-ssh",
@@ -102,7 +106,7 @@ export function StatusDashboard() {
     },
     {
       id: "app-provisioner",
-      name: "1-Click App Provisioner",
+      name: "1 click app provisioner",
       endpoint: "QEMU Guest Agent · Cloudflared",
       description:
         "Automated bootstrapper for Pterodactyl Panel + Wings and Incus VPS Discord Bot + VMGuard.",
@@ -116,7 +120,7 @@ export function StatusDashboard() {
     },
     {
       id: "eon-ai",
-      name: "Eon AI Support & CLI Gateway",
+      name: "Eon AI support & CLI gateway",
       endpoint: "discord.gg/freevps · Eon CLI",
       description:
         "Discord troubleshooting assistant, ticket auditing, and OAuth device authorization.",
@@ -130,14 +134,14 @@ export function StatusDashboard() {
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Telemetry Source & Refresh Bar */}
-      <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-neutral-400">
+      <div className="flex flex-col gap-3 border-b border-[#272727] pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono caption-4 text-white/65">
           <span className="inline-flex items-center gap-2 font-medium text-white">
             <span
               aria-hidden="true"
               className={cn(
                 "h-2 w-2 rounded-full",
-                source === "live" ? "bg-emerald-400" : "bg-neutral-500",
+                source === "live" ? "bg-[#10B981]" : "bg-[#A3A3A3]",
               )}
             />
             <span>
@@ -149,7 +153,7 @@ export function StatusDashboard() {
 
           {source === "live" && (
             <>
-              <span aria-hidden="true" className="text-white/20">
+              <span aria-hidden="true" className="text-[#313131]">
                 /
               </span>
               <span className="tabular-nums">
@@ -158,11 +162,11 @@ export function StatusDashboard() {
             </>
           )}
 
-          <span aria-hidden="true" className="hidden text-white/20 md:inline">
+          <span aria-hidden="true" className="hidden text-[#313131] md:inline">
             /
           </span>
-          <span className="hidden text-neutral-500 md:inline">
-            Auto-poll 60s
+          <span className="hidden text-white/45 md:inline">
+            Auto poll 60s
           </span>
         </div>
 
@@ -170,10 +174,14 @@ export function StatusDashboard() {
           type="button"
           onClick={() => void refresh()}
           disabled={loading}
-          className="panel-btn-secondary inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 self-start rounded-xl px-4 font-mono text-xs font-medium text-neutral-200 transition-colors hover:border-white/25 hover:text-white disabled:cursor-wait disabled:opacity-60 sm:self-auto"
+          className={cn(
+            "panel-btn-secondary button-sm inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 self-start px-4 font-mono text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:self-auto",
+            FOCUS_RING,
+          )}
         >
-          <ArrowPathIcon
-            className={cn("h-3.5 w-3.5 text-blue-400", loading && "animate-spin")}
+          <ArrowsClockwise
+            className={cn("h-3.5 w-3.5 text-white", loading && "animate-spin")}
+            weight="regular"
             aria-hidden="true"
           />
           <span>{loading ? "Refreshing..." : "Refresh"}</span>
@@ -183,39 +191,34 @@ export function StatusDashboard() {
       {/* Overall Status + Summary Metrics Connected Hairline Container */}
       <section
         aria-label="Overall Platform Status"
-        className="panel-surface overflow-hidden rounded-2xl border-t-blue-500/35"
+        className="panel-surface scroll-mt-28 overflow-hidden"
       >
-        <div className="flex flex-col gap-5 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-5 border-b border-[#272727] p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <span
                 aria-hidden="true"
                 className={cn(
                   "h-2.5 w-2.5 rounded-full",
-                  isMaintenance ? "bg-amber-400" : "bg-emerald-400",
+                  isMaintenance ? "bg-[#A3A3A3]" : "bg-[#10B981]",
                 )}
               />
-              <h2 className="text-2xl font-semibold tracking-tight text-white">
+              <h2 className="heading-3 text-white">
                 {isMaintenance
-                  ? "Maintenance Mode Active"
-                  : "All Systems Operational"}
+                  ? "Maintenance mode active"
+                  : "All systems operational"}
               </h2>
-              <span
-                className={cn(
-                  "font-mono text-xs uppercase tracking-wider",
-                  isMaintenance ? "text-amber-400" : "text-emerald-400",
-                )}
-              >
+              <span className="rounded border border-[#272727] bg-black px-2 py-0.5 font-mono caption-4 text-white/75">
                 {data.meta.status}
               </span>
             </div>
-            <p className="max-w-2xl text-sm text-neutral-400">
+            <p className="body-4 max-w-2xl text-white/65 tabular-nums">
               {isMaintenance
                 ? "Scheduled maintenance is in progress on Vertex Panel. Running workloads remain isolated; check Discord for live updates."
                 : `${operationalCount} of ${nodes.length} Proxmox KVM nodes are operational, with ${inStockCount} ${inStockCount === 1 ? "node" : "nodes"} accepting new deployments.`}
             </p>
             {source === "fallback" && error && (
-              <p className="font-mono text-xs text-neutral-500">
+              <p className="font-mono caption-4 text-white/45">
                 Upstream note: {error}
               </p>
             )}
@@ -226,79 +229,101 @@ export function StatusDashboard() {
               href={VERTEX_LINKS.panel}
               target="_blank"
               rel="noopener noreferrer"
-              className="panel-cta inline-flex h-10 items-center rounded-xl px-5 text-sm font-semibold transition-opacity hover:opacity-95"
+              className={cn(
+                "panel-cta button-md inline-flex h-10 items-center px-5 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98]",
+                FOCUS_RING,
+              )}
             >
               Open Panel
             </a>
             <Link
               href="/plans"
-              className="panel-btn-secondary inline-flex h-10 items-center rounded-xl px-4 text-sm font-medium transition-colors hover:border-white/25 hover:text-white"
+              className={cn(
+                "panel-btn-secondary button-md inline-flex h-10 items-center px-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98]",
+                FOCUS_RING,
+              )}
             >
-              View Plans
+              View plans
             </Link>
           </div>
         </div>
 
         {/* 4 Summary Metrics */}
-        <div className="grid grid-cols-2 gap-px bg-white/[0.08] lg:grid-cols-4">
-          <div className="bg-[#0b0c10] p-5 sm:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-              Visible Nodes
+        <div className="grid grid-cols-2 gap-px bg-[#272727] lg:grid-cols-4">
+          <div className="bg-[#181818] p-5 sm:p-6">
+            <p className="font-mono caption-4 text-white/65">
+              Visible nodes
             </p>
-            <p className="mt-2 font-mono text-3xl font-bold tracking-tight text-white tabular-nums">
-              {nodes.length}
-            </p>
-            <p className="mt-1 text-xs text-neutral-500">
+            {showSkeleton ? (
+              <div className="mt-2 h-9 w-16 animate-pulse rounded bg-[#272727]" />
+            ) : (
+              <p className="mt-2 font-mono text-3xl font-bold tracking-tight text-white tabular-nums">
+                {nodes.length}
+              </p>
+            )}
+            <p className="mt-1 caption-4 text-white/45 tabular-nums">
               {operationalCount} operational · KVM
             </p>
           </div>
 
-          <div className="bg-[#0b0c10] p-5 sm:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-              In-Stock Nodes
+          <div className="bg-[#181818] p-5 sm:p-6">
+            <p className="font-mono caption-4 text-white/65">
+              In stock nodes
             </p>
-            <p className="mt-2 font-mono text-3xl font-bold tracking-tight text-white tabular-nums">
-              {inStockCount}
-              <span className="text-base font-normal text-neutral-500">
-                /{nodes.length}
-              </span>
-            </p>
-            <p className="mt-1 text-xs text-neutral-500">
+            {showSkeleton ? (
+              <div className="mt-2 h-9 w-20 animate-pulse rounded bg-[#272727]" />
+            ) : (
+              <p className="mt-2 font-mono text-3xl font-bold tracking-tight text-white tabular-nums">
+                {inStockCount}
+                <span className="body-3 font-normal text-white/45">
+                  /{nodes.length}
+                </span>
+              </p>
+            )}
+            <p className="mt-1 caption-4 text-white/45">
               {inStockCount > 0 ? "Accepting deploys" : "Awaiting restock"}
             </p>
           </div>
 
-          <div className="bg-[#0b0c10] p-5 sm:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-              OS Templates
+          <div className="bg-[#181818] p-5 sm:p-6">
+            <p className="font-mono caption-4 text-white/65">
+              OS templates
             </p>
-            <p className="mt-2 font-mono text-3xl font-bold tracking-tight text-white tabular-nums">
-              {templates.length}
-            </p>
-            <p className="mt-1 text-xs text-neutral-500">
-              Cloud-Init ready
+            {showSkeleton ? (
+              <div className="mt-2 h-9 w-16 animate-pulse rounded bg-[#272727]" />
+            ) : (
+              <p className="mt-2 font-mono text-3xl font-bold tracking-tight text-white tabular-nums">
+                {templates.length}
+              </p>
+            )}
+            <p className="mt-1 caption-4 text-white/45">
+              Cloud Init ready
             </p>
           </div>
 
-          <div className="bg-[#0b0c10] p-5 sm:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-              1-Click Apps
+          <div className="bg-[#181818] p-5 sm:p-6">
+            <p className="font-mono caption-4 text-white/65">
+              1 click apps
             </p>
-            <p
-              className={cn(
-                "mt-2 font-mono text-2xl font-bold tracking-tight sm:text-3xl",
-                appsEnabled && !isMaintenance
-                  ? "text-emerald-400"
-                  : "text-amber-400",
-              )}
-            >
-              {isMaintenance
-                ? "Maint."
-                : appsEnabled
-                  ? "Enabled"
-                  : "Paused"}
-            </p>
-            <p className="mt-1 text-xs text-neutral-500">
+            {showSkeleton ? (
+              <div className="mt-2 h-9 w-24 animate-pulse rounded bg-[#272727]" />
+            ) : (
+              <p
+                className={cn(
+                  "mt-2 font-mono text-2xl font-bold tracking-tight sm:text-3xl",
+                  appsEnabled && !isMaintenance
+                    ? "text-white"
+                    : "text-white/65",
+                )}
+              >
+                {isMaintenance
+                  ? "Maint."
+                  : appsEnabled
+                    ? "Enabled"
+                    : "Paused"}
+              </p>
+            )}
+            <p className="mt-1 caption-4 text-white/45">
               Pterodactyl &amp; Incus
             </p>
           </div>
@@ -306,156 +331,197 @@ export function StatusDashboard() {
       </section>
 
       {/* Proxmox KVM Node Fleet */}
-      <section aria-labelledby="nodes-grid-heading" className="space-y-5">
+      <section
+        id="nodes"
+        aria-labelledby="nodes-grid-heading"
+        className="scroll-mt-28 space-y-5"
+      >
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
-              Compute Fleet
+            <p className="font-mono caption-4 text-white/65">
+              ./nodes · Compute fleet
             </p>
             <h2
               id="nodes-grid-heading"
-              className="mt-1 text-2xl font-semibold tracking-tight text-white"
+              className="mt-1 heading-3 text-white"
             >
-              Proxmox KVM Nodes
+              Proxmox KVM nodes
             </h2>
           </div>
-          <p className="font-mono text-xs text-neutral-500">
+          <p className="font-mono caption-4 text-white/45">
             Aggregate utilization only · zero private host metadata
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-3">
-          {nodes.map((node) => {
-            const memPct = clampPct(node.memory_utilization_pct);
-            const diskPct = clampPct(node.disk_utilization_pct);
-            const regionCode = (node.location_code || "GLB").toUpperCase();
-
-            return (
-              <article
-                key={node.id}
-                className="flex flex-col justify-between bg-[#0b0c10] p-6"
+        {showSkeleton ? (
+          <div
+            aria-label="Loading Proxmox KVM nodes"
+            className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#272727] bg-[#272727] md:grid-cols-2 lg:grid-cols-3"
+          >
+            {Array.from({ length: 3 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col justify-between bg-[#181818] p-6 space-y-4"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-400">
-                        {regionCode} · {node.location_name || "Global Region"}
-                      </p>
-                      <h3 className="mt-1 text-base font-semibold tracking-tight text-white">
-                        {node.name}
-                      </h3>
-                    </div>
-
-                    <span
-                      className={cn(
-                        "font-mono text-[11px] font-semibold uppercase",
-                        node.in_stock ? "text-emerald-400" : "text-amber-400",
-                      )}
-                    >
-                      {node.in_stock ? "In Stock" : "Full"}
-                    </span>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-2">
+                    <div className="h-3.5 w-28 animate-pulse rounded bg-[#272727]" />
+                    <div className="h-5 w-36 animate-pulse rounded bg-[#272727]" />
                   </div>
-
-                  <div className="mt-4 flex items-center justify-between border-y border-white/[0.08] py-2.5">
-                    <span className="font-mono text-[11px] text-neutral-500">
-                      State
-                    </span>
-                    <NodeStatusLabel status={node.status} />
-                  </div>
-
-                  <div className="mt-4 space-y-3.5">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-neutral-400">Aggregate RAM</span>
-                        <span className="font-mono font-semibold text-white tabular-nums">
-                          {memPct}%
-                        </span>
-                      </div>
-                      <div
-                        role="progressbar"
-                        aria-valuenow={memPct}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`${node.name} RAM utilization`}
-                        className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
-                      >
-                        <div
-                          className={cn(
-                            "h-full rounded-full transition-all duration-300",
-                            utilizationBarClass(memPct),
-                          )}
-                          style={{ width: `${memPct}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-neutral-400">
-                          Aggregate NVMe Disk
-                        </span>
-                        <span className="font-mono font-semibold text-white tabular-nums">
-                          {diskPct}%
-                        </span>
-                      </div>
-                      <div
-                        role="progressbar"
-                        aria-valuenow={diskPct}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`${node.name} Disk utilization`}
-                        className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
-                      >
-                        <div
-                          className={cn(
-                            "h-full rounded-full transition-all duration-300",
-                            utilizationBarClass(diskPct),
-                          )}
-                          style={{ width: `${diskPct}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
+                  <div className="h-5 w-16 animate-pulse rounded bg-[#272727]" />
                 </div>
-
-                <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-3.5 font-mono text-[11px]">
-                  <span className="text-neutral-500">
-                    {HARDWARE_SPECS.cpuModel}
-                  </span>
-                  {node.in_stock && node.status === "operational" ? (
-                    <a
-                      href={VERTEX_LINKS.panel}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-blue-400 transition-colors hover:text-blue-300"
-                    >
-                      Deploy
-                    </a>
-                  ) : (
-                    <span className="text-neutral-500">Queue paused</span>
-                  )}
+                <div className="h-10 w-full animate-pulse rounded bg-[#272727]" />
+                <div className="space-y-3">
+                  <div className="h-5 w-full animate-pulse rounded bg-[#272727]" />
+                  <div className="h-5 w-full animate-pulse rounded bg-[#272727]" />
                 </div>
-              </article>
-            );
-          })}
-        </div>
+                <div className="h-4 w-full animate-pulse rounded bg-[#272727]" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#272727] bg-[#272727] md:grid-cols-2 lg:grid-cols-3">
+            {nodes.map((node) => {
+              const memPct = clampPct(node.memory_utilization_pct);
+              const diskPct = clampPct(node.disk_utilization_pct);
+              const regionCode = (node.location_code || "GLB").toUpperCase();
+
+              return (
+                <article
+                  key={node.id}
+                  className="flex min-w-0 flex-col justify-between bg-[#181818] p-6"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-mono caption-4 font-semibold text-white/65">
+                          {regionCode} · {node.location_name || "Global region"}
+                        </p>
+                        <h3 className="mt-1 title-3 text-white">
+                          {node.name}
+                        </h3>
+                      </div>
+
+                      <span
+                        className={cn(
+                          "shrink-0 rounded px-2 py-0.5 font-mono caption-4 font-semibold",
+                          node.in_stock
+                            ? "bg-white text-black"
+                            : "border border-[#272727] bg-black text-white/65",
+                        )}
+                      >
+                        {node.in_stock ? "In stock" : "Full"}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between border-y border-[#272727] py-2.5">
+                      <span className="font-mono caption-4 text-white/45">
+                        State
+                      </span>
+                      <NodeStatusLabel status={node.status} />
+                    </div>
+
+                    <div className="mt-4 space-y-3.5">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between caption-4">
+                          <span className="text-white/65">Aggregate RAM</span>
+                          <span className="font-mono font-semibold text-white tabular-nums">
+                            {memPct}%
+                          </span>
+                        </div>
+                        <div
+                          role="progressbar"
+                          aria-valuenow={memPct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label={`${node.name} RAM utilization`}
+                          className="h-1.5 w-full overflow-hidden rounded-full bg-[#272727]"
+                        >
+                          <div
+                            className={cn(
+                              "h-full rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                              utilizationBarClass(memPct),
+                            )}
+                            style={{ width: `${memPct}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between caption-4">
+                          <span className="text-white/65">
+                            Aggregate NVMe disk
+                          </span>
+                          <span className="font-mono font-semibold text-white tabular-nums">
+                            {diskPct}%
+                          </span>
+                        </div>
+                        <div
+                          role="progressbar"
+                          aria-valuenow={diskPct}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label={`${node.name} Disk utilization`}
+                          className="h-1.5 w-full overflow-hidden rounded-full bg-[#272727]"
+                        >
+                          <div
+                            className={cn(
+                              "h-full rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                              utilizationBarClass(diskPct),
+                            )}
+                            style={{ width: `${diskPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-[#272727] pt-3.5 font-mono caption-4">
+                    <span className="text-white/45">
+                      {HARDWARE_SPECS.cpuModel}
+                    </span>
+                    {node.in_stock && node.status === "operational" ? (
+                      <a
+                        href={VERTEX_LINKS.panel}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          "rounded font-semibold text-white underline-offset-4 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline",
+                          FOCUS_RING,
+                        )}
+                      >
+                        Deploy
+                      </a>
+                    ) : (
+                      <span className="text-white/45">Queue paused</span>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* Core Platform Services */}
-      <section aria-labelledby="core-services-heading" className="space-y-5">
+      <section
+        id="services"
+        aria-labelledby="core-services-heading"
+        className="scroll-mt-28 space-y-5"
+      >
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-blue-400">
-            Control Plane &amp; Edge Relays
+          <p className="font-mono caption-4 text-white/65">
+            ./services · Control plane &amp; edge relays
           </p>
           <h2
             id="core-services-heading"
-            className="mt-1 text-2xl font-semibold tracking-tight text-white"
+            className="mt-1 heading-3 text-white"
           >
-            Core Platform Services
+            Core platform services
           </h2>
         </div>
 
-        <div className="panel-surface divide-y divide-white/[0.08] overflow-hidden rounded-2xl">
+        <div className="panel-surface divide-y divide-[#272727] overflow-hidden">
           {platformServices.map((service) => {
             const isHealthy = service.state === "operational";
             const statusText =
@@ -464,18 +530,18 @@ export function StatusDashboard() {
             return (
               <div
                 key={service.id}
-                className="flex flex-col gap-3 p-5 transition-colors hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                className="flex flex-col gap-3 p-5 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1F1F1F]/60 sm:flex-row sm:items-center sm:justify-between sm:px-6"
               >
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-sm font-semibold text-white sm:text-base">
+                    <h3 className="title-3 text-white">
                       {service.name}
                     </h3>
-                    <span className="font-mono text-xs text-neutral-500">
+                    <span className="font-mono caption-4 text-white/45">
                       {service.endpoint}
                     </span>
                   </div>
-                  <p className="max-w-2xl text-xs leading-relaxed text-neutral-400">
+                  <p className="max-w-2xl caption-4 leading-relaxed text-white/65">
                     {service.description}
                   </p>
                 </div>
@@ -483,15 +549,15 @@ export function StatusDashboard() {
                 <div className="flex shrink-0 items-center gap-4">
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1.5 font-mono text-xs font-medium",
-                      isHealthy ? "text-emerald-400" : "text-amber-400",
+                      "inline-flex items-center gap-1.5 font-mono caption-4 font-medium",
+                      isHealthy ? "text-white" : "text-white/65",
                     )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
                         "h-1.5 w-1.5 rounded-full",
-                        isHealthy ? "bg-emerald-400" : "bg-amber-400",
+                        isHealthy ? "bg-[#10B981]" : "bg-[#A3A3A3]",
                       )}
                     />
                     <span>{statusText}</span>
@@ -502,14 +568,20 @@ export function StatusDashboard() {
                       href={service.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="panel-btn-secondary inline-flex h-8 items-center rounded-xl px-3 text-xs font-medium text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+                      className={cn(
+                        "panel-btn-secondary button-sm inline-flex h-8 items-center px-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98]",
+                        FOCUS_RING,
+                      )}
                     >
                       Open
                     </a>
                   ) : (
                     <Link
                       href={service.href}
-                      className="panel-btn-secondary inline-flex h-8 items-center rounded-xl px-3 text-xs font-medium text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+                      className={cn(
+                        "panel-btn-secondary button-sm inline-flex h-8 items-center px-3 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98]",
+                        FOCUS_RING,
+                      )}
                     >
                       Details
                     </Link>
@@ -523,38 +595,49 @@ export function StatusDashboard() {
 
       {/* OS Templates Strip */}
       <section
+        id="templates"
         aria-labelledby="status-templates-heading"
-        className="plate-card rounded-2xl p-6"
+        className="plate-card scroll-mt-28 p-6"
       >
-        <div className="flex flex-col gap-2 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-b border-[#272727] pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2
               id="status-templates-heading"
-              className="text-base font-semibold text-white"
+              className="title-3 text-white tabular-nums"
             >
-              Provisionable OS Templates ({templates.length})
+              Provisionable OS templates ({templates.length})
             </h2>
-            <p className="text-xs text-neutral-400">
-              Verified Cloud-Init images available across active nodes.
+            <p className="caption-4 text-white/65">
+              Verified Cloud Init images available across active nodes.
             </p>
           </div>
           <Link
             href="/plans#templates"
-            className="font-mono text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
+            className={cn(
+              "rounded font-mono caption-4 font-medium text-white underline-offset-4 transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline",
+              FOCUS_RING,
+            )}
           >
             OS policy &amp; plans
           </Link>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {templates.map((tpl) => (
-            <span
-              key={tpl.uuid}
-              className="rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-200"
-            >
-              {tpl.name}
-            </span>
-          ))}
+          {showSkeleton
+            ? Array.from({ length: 6 }).map((_, idx) => (
+                <span
+                  key={idx}
+                  className="h-8 w-28 animate-pulse rounded-lg bg-[#272727]"
+                />
+              ))
+            : templates.map((tpl) => (
+                <span
+                  key={tpl.uuid}
+                  className="rounded-lg border border-[#272727] bg-black px-3 py-1.5 font-mono caption-4 text-white/90"
+                >
+                  {tpl.name}
+                </span>
+              ))}
         </div>
       </section>
     </div>

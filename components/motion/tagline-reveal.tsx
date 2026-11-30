@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
 export interface TaglineRevealProps {
@@ -12,10 +18,37 @@ export interface TaglineRevealProps {
   as?: "h2" | "p" | "div";
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  if (typeof mql.addEventListener === "function") {
+    mql.addEventListener("change", callback);
+    return () => mql.removeEventListener("change", callback);
+  }
+  mql.addListener(callback);
+  return () => mql.removeListener(callback);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
 /**
- * Word-by-word scroll reveal for statement lines (heading-2, max-w-[680px]).
- * IntersectionObserver activates a rAF-throttled scroll progress pass so words
- * transition in reading order from opacity-30 to #FFFFFF on cubic-bezier(0.22, 1, 0.36, 1).
+ * Word by word scroll illumination for statement lines (heading-2, max-w-[680px]).
+ * Uses IntersectionObserver to attach a rAF throttled scroll listener only while intersecting.
+ * Words start at 30% opacity and illuminate individually in reading order to #FFFFFF
+ * on cubic-bezier(0.22, 1, 0.36, 1). Under prefers-reduced-motion, renders immediately at #FFFFFF.
  */
 export function TaglineReveal({
   lines,
@@ -25,7 +58,11 @@ export function TaglineReveal({
   as: Tag = "h2",
 }: TaglineRevealProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
   const [revealedCount, setRevealedCount] = useState(0);
 
   const tokenizedLines = useMemo(() => {
@@ -62,15 +99,21 @@ export function TaglineReveal({
     if (!node || prefersReducedMotion || totalWords === 0) return;
 
     let rafId: number | null = null;
-    let isNearViewport = false;
     let listening = false;
 
     const measure = () => {
       rafId = null;
       const rect = node.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      const startY = vh * 0.88;
-      const span = Math.max(1, vh * 0.54);
+      const triggerY = vh * 0.78;
+
+      if (rect.bottom <= triggerY) {
+        setRevealedCount((prev) => (prev === totalWords ? prev : totalWords));
+        return;
+      }
+
+      const startY = vh * 0.84;
+      const span = Math.max(rect.height + vh * 0.08, vh * 0.34);
       const raw = (startY - rect.top) / span;
       const progress = Math.max(0, Math.min(1, raw));
       const nextCount = Math.round(progress * totalWords);
@@ -95,29 +138,30 @@ export function TaglineReveal({
       listening = false;
       window.removeEventListener("scroll", scheduleMeasure);
       window.removeEventListener("resize", scheduleMeasure);
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
     };
+
+    scheduleMeasure();
 
     if (typeof IntersectionObserver === "undefined") {
       attachScroll();
-      return detachScroll;
+      return () => {
+        detachScroll();
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+      };
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          isNearViewport = entry.isIntersecting;
-          if (isNearViewport) {
+          if (entry.isIntersecting) {
             attachScroll();
           } else {
             detachScroll();
+            scheduleMeasure();
           }
         }
       },
-      { rootMargin: "120px 0px 120px 0px", threshold: 0 },
+      { rootMargin: "160px 0px 160px 0px", threshold: 0 },
     );
 
     observer.observe(node);
@@ -125,10 +169,24 @@ export function TaglineReveal({
     return () => {
       observer.disconnect();
       detachScroll();
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
     };
   }, [prefersReducedMotion, totalWords]);
 
-  const showAll = Boolean(prefersReducedMotion);
+  const showAll = prefersReducedMotion;
+
+  if (totalWords === 0 && children) {
+    return (
+      <div ref={containerRef}>
+        <Tag className={cn("heading-2 max-w-[680px] text-white", className)}>
+          {children}
+        </Tag>
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef}>
@@ -140,13 +198,11 @@ export function TaglineReveal({
               return (
                 <span key={index}>
                   <span
+                    data-lit={isLit ? "true" : "false"}
                     className={cn(
-                      "transition-opacity duration-500 ease-base text-white",
+                      "transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] text-white motion-reduce:opacity-100",
                       isLit ? "opacity-100" : "opacity-30",
                     )}
-                    style={{
-                      transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-                    }}
                   >
                     {word}
                   </span>

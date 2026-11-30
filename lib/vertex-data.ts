@@ -4,21 +4,26 @@
  * reseller program, guides (with verified copied screenshots), and FAQs.
  * ──────────────────────────────────────────────────────────────────────────── */
 
+const PANEL_BASE =
+  process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top";
+
 export const VERTEX_LINKS = {
   brandName: "Vertex Nodes",
   shortName: "Vertex",
-  tagline: "High-RAM Ryzen 9 5950X KVM VPS Hosting — Community-Earned or Dedicated IPv4",
+  tagline: "High RAM Ryzen 9 5950X KVM VPS Hosting, Community Earned or Dedicated IPv4",
   description:
-    "Deploy 13 GB to 96 GB DDR4 KVM virtual servers on AMD Ryzen 9 5950X hardware. Earn free VPS compute with BOLTs, launch 1-click Pterodactyl over Cloudflare Tunnels, or scale a crypto-native VPS reseller business.",
+    "Deploy 13 GB to 96 GB DDR4 KVM virtual servers on AMD Ryzen 9 5950X hardware. Earn free VPS compute with BOLTs, launch 1 click Pterodactyl over Cloudflare Tunnels, or scale a crypto native VPS reseller business.",
   site: process.env.NEXT_PUBLIC_SITE_URL || "https://vertexnodes.top",
-  panel: process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top",
-  panelLogin: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/auth/login`,
-  panelRegister: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/auth/register`,
-  panelEarn: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/earn`,
-  panelCredits: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/credits`,
-  panelReseller: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/reseller`,
-  panelGuidePterodactyl: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/guides/pterodactyl`,
-  panelDevice: `${process.env.NEXT_PUBLIC_PANEL_URL || "https://dash.vertexnodes.top"}/device`,
+  panel: PANEL_BASE,
+  panelLogin: `${PANEL_BASE}/auth/login`,
+  panelRegister: `${PANEL_BASE}/auth/register`,
+  login: `${PANEL_BASE}/auth/login`,
+  register: `${PANEL_BASE}/auth/register`,
+  panelEarn: `${PANEL_BASE}/earn`,
+  panelCredits: `${PANEL_BASE}/credits`,
+  panelReseller: `${PANEL_BASE}/reseller`,
+  panelGuidePterodactyl: `${PANEL_BASE}/guides/pterodactyl`,
+  panelDevice: `${PANEL_BASE}/device`,
   catalogApi:
     process.env.NEXT_PUBLIC_CATALOG_API_URL ||
     "https://dash.vertexnodes.top/api/public/catalog",
@@ -29,7 +34,7 @@ export const VERTEX_LINKS = {
 
 export const SITE_NAV_LINKS = [
   { href: "/plans", label: "Plans" },
-  { href: "/apps", label: "1-Click Apps" },
+  { href: "/apps", label: "Apps" },
   { href: "/resellers", label: "Resellers" },
   { href: "/status", label: "Status" },
   { href: "/guides", label: "Guides" },
@@ -50,12 +55,12 @@ export const SITE_ROUTES = [
 
 export const HARDWARE_SPECS = {
   cpuModel: "AMD Ryzen 9 5950X",
-  cpuDetail: "16-core / 32-thread Zen 3 bare-metal nodes up to 4.9 GHz boost",
+  cpuDetail: "16 core / 32 thread Zen 3 bare metal nodes up to 4.9 GHz boost",
   memoryType: "DDR4 ECC RAM",
   storageType: "NVMe Gen4 SSD",
   hypervisor: "Proxmox VE KVM",
-  automation: "QEMU Guest Agent (Zero-SSH 1-Click Installers)",
-  networking: "Zero-IPv4 NAT + Cloudflare Tunnels / sish / tmate / sshx / noVNC, or Dedicated Public IPv4 on Paid plans",
+  automation: "QEMU Guest Agent (Zero SSH 1 Click Installers)",
+  networking: "Zero IPv4 NAT + Cloudflare Tunnels / sish / tmate / sshx / noVNC, or Dedicated Public IPv4 on Paid plans",
 } as const;
 
 export interface PlatformPlan {
@@ -247,7 +252,7 @@ export const BOLTS_EARN_METHODS: readonly BoltsEarnMethod[] = [
     id: "invites",
     title: "Valid Discord Invites",
     category: "invites",
-    reward: "200 BOLTs / invite (1,000 – 8,000 BOLTs)",
+    reward: "200 BOLTs / invite (1,000 to 8,000 BOLTs)",
     requirement: "5 to 40 valid Discord members (account age > 3 months)",
     notes: "Unlocks every tier from VPS Nano (5 invites) to VPS Enterprise (40 invites). Invite counter resets upon claim.",
   },
@@ -273,7 +278,7 @@ export const BOLTS_EARN_METHODS: readonly BoltsEarnMethod[] = [
     category: "messages",
     reward: "3,000 BOLTs per milestone",
     requirement: "200 messages or 300 messages (when chat quests are active)",
-    notes: "Admin-toggleable community quests verified automatically through your linked Discord ID.",
+    notes: "Admin toggleable community quests verified automatically through your linked Discord ID.",
   },
   {
     id: "events",
@@ -281,33 +286,33 @@ export const BOLTS_EARN_METHODS: readonly BoltsEarnMethod[] = [
     category: "events",
     reward: "2× BOLTs multiplier & instant drops",
     requirement: "Participate in scheduled Discord drops and promo codes",
-    notes: "Watch announcements for double-BOLTs claim windows, Happy Hour VPS releases, and /redeem codes.",
+    notes: "Watch announcements for double BOLTs claim windows, Happy Hour VPS releases, and /redeem codes.",
   },
   {
     id: "staff",
     title: "Community Support Resolution Rewards",
     category: "staff",
-    reward: "22 – 30 BOLTs / ticket (up to 300/day)",
-    requirement: "Vetted community helpers resolving AI-audited Discord support tickets",
-    notes: "Quality-audited by Eon so accurate technical help directly funds your compute.",
+    reward: "22 to 30 BOLTs / ticket (up to 300/day)",
+    requirement: "Vetted community helpers resolving AI audited Discord support tickets",
+    notes: "Quality audited by Eon so accurate technical help directly funds your compute.",
   },
 ] as const;
 
 export const PAID_VPS_CONFIG = {
   headline: "Dedicated Public IPv4 KVM Servers",
   subheadline:
-    "Unmetered Ryzen 9 5950X compute with a dedicated public IPv4 address, zero 72-hour activity checks, and zero ad-unlock gates.",
+    "Unmetered Ryzen 9 5950X compute with a dedicated public IPv4 address, zero 72 hour activity checks, and zero ad unlock gates.",
   quoteChannel: VERTEX_LINKS.discord,
   quoteNotice:
-    "Paid dedicated-IPv4 plans are provisioned per-inquiry via Discord sales tickets with crypto-first settlement (BTC, ETH, SOL, USDT, LTC).",
+    "Paid dedicated IPv4 plans are provisioned per inquiry via Discord sales tickets with crypto first settlement (BTC, ETH, SOL, USDT, LTC).",
   paymentCoins: ["USDT", "SOL", "BTC", "LTC", "ETH"] as const,
   highlights: [
     "Dedicated public IPv4 address with full port control (no NAT restrictions)",
-    "Completely exempt from 72-hour Shrinkme.io + Turnstile activity renewals",
+    "Completely exempt from 72 hour Shrinkme.io + Turnstile activity renewals",
     "AMD Ryzen 9 5950X vCPUs, DDR4 RAM, and NVMe Gen4 RAID storage",
-    "Priority Proxmox KVM host placement with 30-day billing cycles",
+    "Priority Proxmox KVM host placement with 30 day billing cycles",
     "Direct root SSH, custom ISOs, automated snapshots, and instant reinstalls",
-    "Crypto-native settlement via BTC, ETH, SOL, USDT, and LTC",
+    "Crypto native settlement via BTC, ETH, SOL, USDT, and LTC",
   ],
 } as const;
 
@@ -366,15 +371,15 @@ export const ONE_CLICK_APPS: readonly OneClickApp[] = [
   {
     id: "pterodactyl",
     name: "Pterodactyl Panel + Wings",
-    badge: "Zero-IPv4 · 1-Click",
+    badge: "Zero IPv4 · 1 Click",
     summary:
-      "Full game-server control panel and Wings daemon provisioned via QEMU Guest Agent — exposed securely through your Cloudflare Tunnel without needing a public IPv4.",
+      "Full game server control panel and Wings daemon provisioned via QEMU Guest Agent, exposed securely through your Cloudflare Tunnel without needing a public IPv4.",
     howItWorks:
       "Paste your Cloudflare Tunnel token and domain in the Vertex Deploy Modal. Vertex injects Nginx, PHP, MariaDB, Redis, Panel, Wings, and cloudflared automatically, then delivers admin credentials to your dashboard and Discord DM.",
     bullets: [
       "No SSH setup or manual SSL certificates required",
       "Routes panel.yourdomain.com to localhost:80 and node1.yourdomain.com to localhost:8080",
-      "Real-time installation log stream with step-by-step status tracker",
+      "Real time installation log stream with step by step status tracker",
       "Ready for Minecraft, Rust, FiveM, Discord bots, and custom Eggs",
     ],
     guideHref: "/guides#pterodactyl",
@@ -386,31 +391,31 @@ export const ONE_CLICK_APPS: readonly OneClickApp[] = [
     name: "Incus VPS Discord Bot + VMGuard",
     badge: "Nested Hosting",
     summary:
-      "Turn any high-RAM Vertex KVM server into your own automated Incus container host managed directly from Discord, hardened with VMGuard.",
+      "Turn any high RAM Vertex KVM server into your own automated Incus container host managed directly from Discord, hardened with VMGuard.",
     howItWorks:
       "Deploys Incus LXD/LXC networking, the Vertex Incus Discord Bot bundle, and VMGuard background enforcement inside your VM with a single click.",
     bullets: [
       "Provision isolated Linux containers for your community via Discord slash commands",
-      "VMGuard real-time anti-abuse & cryptominer process protection",
+      "VMGuard real time anti abuse & cryptominer process protection",
       "Automated NAT forwarding, resource quotas, and lifecycle controls",
-      "Ideal for 32 GB – 96 GB RAM tiers running dozens of micro-containers",
+      "Ideal for 32 GB to 96 GB RAM tiers running dozens of micro containers",
     ],
     ctaLabel: "Deploy in Panel",
     ctaHref: VERTEX_LINKS.panel,
   },
   {
     id: "zero-ipv4-ssh",
-    name: "Zero-IPv4 SSH & Browser Access",
+    name: "Zero IPv4 SSH & Browser Access",
     badge: "Always Included",
     summary:
-      "Reach every free or NAT KVM server instantly over sish (ssh.vertexnodes.top), tmate, sshx, or built-in Proxmox noVNC — zero port forwarding needed.",
+      "Reach every free or NAT KVM server instantly over sish (ssh.vertexnodes.top), tmate, sshx, or built in Proxmox noVNC with zero port forwarding needed.",
     howItWorks:
       "Every provisioned VM boots with QEMU Guest Agent integration and outbound tunnel readiness so you can open a root shell in seconds from any terminal or browser.",
     bullets: [
       "Direct SSH tunnel endpoint via ssh.vertexnodes.top",
       "Instant collaborative sessions with tmate and sshx",
       "Native Proxmox noVNC graphical console inside Vertex Panel",
-      "Works seamlessly behind CGNAT, school/office firewalls, and zero-IPv4 nodes",
+      "Works seamlessly behind CGNAT, school/office firewalls, and zero IPv4 nodes",
     ],
     ctaLabel: "Launch Console",
     ctaHref: VERTEX_LINKS.panel,
@@ -426,7 +431,7 @@ export const ONE_CLICK_APPS: readonly OneClickApp[] = [
     bullets: [
       "Instant answers on plans, 72h renewals, Pterodactyl routes, and SSH access",
       "Automated staff ticket auditing for community support quality",
-      "First-class OAuth device-code authorization flow for Eon CLI",
+      "First class OAuth device code authorization flow for Eon CLI",
       "Seamless handoff to human support staff whenever needed",
     ],
     ctaLabel: "Join Discord Support",
@@ -435,13 +440,13 @@ export const ONE_CLICK_APPS: readonly OneClickApp[] = [
 ] as const;
 
 export const RESELLER_PROGRAM = {
-  headline: "Launch a Crypto-Native VPS Brand in Minutes",
+  headline: "Launch a Crypto Native VPS Brand in Minutes",
   subheadline:
-    "Sell Vertex KVM infrastructure under your own brand with automated Proxmox provisioning, NOWPayments & Maxelpay crypto checkout, and a zero-login client mini-panel.",
+    "Sell Vertex KVM infrastructure under your own brand with automated Proxmox provisioning, NOWPayments & Maxelpay crypto checkout, and a zero login client mini panel.",
   models: [
     {
       id: "zero-cost",
-      name: "Zero-Cost Partner",
+      name: "Zero Cost Partner",
       upfront: "$0 upfront",
       margin: "Up to 30% markup",
       payoutSplit: "Keep 100% of your markup",
@@ -456,16 +461,16 @@ export const RESELLER_PROGRAM = {
     },
     {
       id: "own-inventory",
-      name: "Own-Inventory Partner",
+      name: "Own Inventory Partner",
       upfront: "Prepaid wholesale capacity",
       margin: "Unlimited pricing freedom",
       payoutSplit: "Keep 100% of every sale",
       summary:
-        "For high-volume hosts and agencies bringing prepaid or dedicated wholesale node capacity. Set any retail price with zero markup ceiling and retain 100% of revenue.",
+        "For high volume hosts and agencies bringing prepaid or dedicated wholesale node capacity. Set any retail price with zero markup ceiling and retain 100% of revenue.",
       features: [
-        "No 30% markup cap — total control over retail margins",
-        "Keep 100% of end-customer checkout revenue",
-        "Deploy the standalone Next.js storefront + white-label vertex-mini-panel",
+        "No 30% markup cap, total control over retail margins",
+        "Keep 100% of end customer checkout revenue",
+        "Deploy the standalone Next.js storefront and white label Vertex Mini Panel",
         "Dedicated capacity guarantees and priority infrastructure support",
       ],
     },
@@ -483,19 +488,19 @@ export const RESELLER_PROGRAM = {
   surfaces: [
     {
       name: "Instant Payment Links (/pay/{uuid})",
-      description: "Generate single-use or reusable crypto checkout links for Discord tickets and DMs.",
+      description: "Generate single use or reusable crypto checkout links for Discord tickets and DMs.",
     },
     {
       name: "Hosted Storefront (/store/{slug})",
-      description: "Zero-setup hosted storefront powered by your brand colors, tagline, and plan catalog.",
+      description: "Zero setup hosted storefront powered by your brand colors, tagline, and plan catalog.",
     },
     {
       name: "Embeddable Widget (embed.js)",
-      description: "Drop a Shadow-DOM isolated storefront into any existing website with one script tag.",
+      description: "Drop a Shadow DOM isolated storefront into any existing website with one script tag.",
     },
     {
-      name: "Zero-Login Client Mini-Panel",
-      description: "Token-authenticated power controls, live telemetry, and browser noVNC console for buyers.",
+      name: "Zero Login Client Mini Panel",
+      description: "Token authenticated power controls, live telemetry, and browser noVNC console for buyers.",
     },
   ] as const,
 } as const;
@@ -503,7 +508,7 @@ export const RESELLER_PROGRAM = {
 export const FALLBACK_NODES: readonly CatalogNode[] = [
   {
     id: 1,
-    name: "Node DE-1 · Frankfurt",
+    name: "Node DE 1 · Frankfurt",
     location_code: "DE",
     location_name: "Frankfurt, Germany",
     memory_utilization_pct: 64,
@@ -513,7 +518,7 @@ export const FALLBACK_NODES: readonly CatalogNode[] = [
   },
   {
     id: 2,
-    name: "Node US-1 · New York",
+    name: "Node US 1 · New York",
     location_code: "US",
     location_name: "New York, USA",
     memory_utilization_pct: 58,
@@ -523,7 +528,7 @@ export const FALLBACK_NODES: readonly CatalogNode[] = [
   },
   {
     id: 3,
-    name: "Node SG-1 · Singapore",
+    name: "Node SG 1 · Singapore",
     location_code: "SG",
     location_name: "Singapore",
     memory_utilization_pct: 71,
@@ -609,7 +614,7 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
       "Expose Pterodactyl Panel & Wings over HTTPS without needing a public IPv4 address.",
     details: [
       "Open Cloudflare Zero Trust, navigate to Networks and then Tunnels, and click Create a tunnel.",
-      "Choose Cloudflared as the connector type, name your tunnel (e.g. vertex-ptero), and copy the tunnel token (the long eyJ... string after --token).",
+      "Choose Cloudflared as the connector type, name your tunnel (for example vertex_ptero), and copy the long eyJ... connector token.",
     ],
     images: [
       {
@@ -620,23 +625,23 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
       {
         src: "/images/guides/pterodactyl/cf-create-tunnel.png",
         alt: "Cloudflare Create a tunnel screen selecting Cloudflared",
-        caption: "Create a Cloudflared tunnel to connect your zero-IPv4 Vertex VM.",
+        caption: "Create a Cloudflared tunnel to connect your zero IPv4 Vertex VM.",
       },
       {
         src: "/images/guides/pterodactyl/cf-tunnel-token.png",
         alt: "Cloudflare tunnel token highlighted in connector setup",
-        caption: "Copy the eyJ... tunnel token — you will paste it directly into Vertex.",
+        caption: "Copy the eyJ... tunnel token, then paste it directly into Vertex.",
       },
     ],
   },
   {
     id: "configure-deploy",
     stepNumber: 2,
-    title: "Configure the 1-Click Deploy Modal",
+    title: "Configure the 1 Click Deploy Modal",
     summary:
       "Select Pterodactyl Panel + Wings inside Vertex Panel and enter your tunnel token, domains, and admin email.",
     details: [
-      "From dash.vertexnodes.top, click Deploy VPS, pick your plan and node, and toggle the Pterodactyl 1-Click Installer.",
+      "From dash.vertexnodes.top, click Deploy VPS, pick your plan and node, and toggle the Pterodactyl 1 Click Installer.",
       "Enter your panel hostname (panel.yourdomain.com), node hostname (node1.yourdomain.com), Cloudflare Tunnel token, and initial admin credentials.",
     ],
     copyChips: [
@@ -646,7 +651,7 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
     images: [
       {
         src: "/images/guides/pterodactyl/deploy-modal-ptero.jpg",
-        alt: "Vertex Panel deploy modal with Pterodactyl 1-click option enabled",
+        alt: "Vertex Panel deploy modal with Pterodactyl 1 click option enabled",
         caption: "Enable Pterodactyl Panel + Wings and paste your Cloudflare Tunnel token.",
       },
       {
@@ -661,10 +666,10 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
     stepNumber: 3,
     title: "Watch Live Installation & Collect Credentials",
     summary:
-      "QEMU Guest Agent installs Nginx, MariaDB, Redis, Panel, Wings, and cloudflared automatically — no SSH needed.",
+      "QEMU Guest Agent installs Nginx, MariaDB, Redis, Panel, Wings, and cloudflared automatically with no SSH needed.",
     details: [
-      "Track real-time progress on the Vertex deployment status page while the automated bootstrap finishes.",
-      "Once complete, your admin login and node configuration details appear on-screen and are also sent via Discord DM if your account is linked.",
+      "Track real time progress on the Vertex deployment status page while the automated bootstrap finishes.",
+      "Once complete, your admin login and node configuration details appear on screen and are also sent via Discord DM if your account is linked.",
     ],
     images: [
       {
@@ -675,7 +680,7 @@ export const PTERODACTYL_GUIDE_STEPS: readonly GuideStep[] = [
       {
         src: "/images/guides/pterodactyl/deploy-status-ready.jpg",
         alt: "Pterodactyl deployment ready state with credentials summary",
-        caption: "Deployment complete — panel and Wings services are online.",
+        caption: "Deployment complete: panel and Wings services are online.",
       },
       {
         src: "/images/guides/pterodactyl/discord-dm-ready.png",
@@ -720,7 +725,7 @@ export const FAQ_CATEGORIES = [
   { id: "free-bolts", label: "Free VPS & BOLTs" },
   { id: "lifecycle", label: "72h Activity & Renewals" },
   { id: "paid", label: "Paid Dedicated IPv4" },
-  { id: "apps-network", label: "1-Click Apps & Zero-IPv4" },
+  { id: "apps-network", label: "1 Click Apps & Zero IPv4" },
   { id: "resellers", label: "Resellers & Crypto" },
 ] as const;
 
@@ -730,14 +735,14 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "free-bolts",
     question: "How does Vertex offer 13 GB to 96 GB RAM VPS servers for free?",
     answer:
-      "Vertex runs on bare-metal AMD Ryzen 9 5950X Proxmox KVM nodes funded by community growth, sponsored 72-hour activity renewals, paid dedicated-IPv4 infrastructure, and our B2B reseller network. You earn BOLTs via Discord invites (200 BOLTs each), server boosts (3,000–5,000 BOLTs), chat milestones, and events to deploy and renew free VPS plans.",
+      "Vertex runs on bare metal AMD Ryzen 9 5950X Proxmox KVM nodes funded by community growth, sponsored 72 hour activity renewals, paid dedicated IPv4 infrastructure, and our B2B reseller network. You earn BOLTs via Discord invites (200 BOLTs each), server boosts (3,000 to 5,000 BOLTs), chat milestones, and events to deploy and renew free VPS plans.",
   },
   {
     id: "bolts-cap",
     category: "free-bolts",
     question: "Is there a BOLTs balance cap or instance limit on free accounts?",
     answer:
-      "Yes. Free accounts have a non-transferable balance cap of 8,000 BOLTs (enough for VPS Enterprise at 16 vCPU / 96 GB DDR4 / 800 GB NVMe) and may run up to 2 active VPS instances at a time.",
+      "Yes. Free accounts have a non transferable balance cap of 8,000 BOLTs (enough for VPS Enterprise at 16 vCPU / 96 GB DDR4 / 800 GB NVMe) and may run up to 2 active VPS instances at a time.",
   },
   {
     id: "invite-requirements",
@@ -749,44 +754,44 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: "activity-72h",
     category: "lifecycle",
-    question: "How does the 72-hour activity check work on free servers?",
+    question: "How does the 72 hour activity check work on free servers?",
     answer:
-      "Free servers require a quick activity renewal every 72 hours using 1 Shrinkme.io + Cloudflare Turnstile verification link from your dashboard. If the timer expires, a 30-minute grace window starts before the VM suspends. Suspended VMs can be recovered by completing 3 verification links within the recovery window before permanent deletion (up to 15 days).",
+      "Free servers require a quick activity renewal every 72 hours using 1 Shrinkme.io + Cloudflare Turnstile verification link from your dashboard. If the timer expires, a 30 minute grace window starts before the VM suspends. Suspended VMs can be recovered by completing 3 verification links within the recovery window before permanent deletion (up to 15 days).",
   },
   {
     id: "monthly-renewal",
     category: "lifecycle",
     question: "Do free VPS instances also require monthly BOLTs renewal?",
     answer:
-      "Yes. Free servers operate on a 30-day cycle renewed with BOLTs (the same BOLTs amount as the plan tier) alongside the 72-hour activity check so inactive VMs automatically free up hardware for active builders.",
+      "Yes. Free servers operate on a 30 day cycle renewed with BOLTs (the same BOLTs amount as the plan tier) alongside the 72 hour activity check so inactive VMs automatically free up hardware for active builders.",
   },
   {
     id: "paid-differences",
     category: "paid",
-    question: "What is different about Paid Dedicated-IPv4 plans?",
+    question: "What is different about Paid Dedicated IPv4 plans?",
     answer:
-      "Paid plans include a dedicated public IPv4 address with unrestricted ports, priority node placement, and complete exemption from 72-hour activity checks and ad-unlock links. Paid quotes are tailored via Discord sales tickets and settled via crypto (BTC, ETH, SOL, USDT, LTC).",
+      "Paid plans include a dedicated public IPv4 address with unrestricted ports, priority node placement, and complete exemption from 72 hour activity checks and ad unlock links. Paid quotes are tailored via Discord sales tickets and settled via crypto (BTC, ETH, SOL, USDT, LTC).",
   },
   {
     id: "zero-ipv4-ssh",
     category: "apps-network",
-    question: "How do I SSH into a Zero-IPv4 free server?",
+    question: "How do I SSH into a Zero IPv4 free server?",
     answer:
-      "Every Vertex VM supports outbound zero-IPv4 access right out of the box: connect via sish at ssh.vertexnodes.top, start an instant session with tmate or sshx, or open the built-in Proxmox noVNC console directly inside dash.vertexnodes.top.",
+      "Every Vertex VM supports outbound zero IPv4 access right out of the box: connect via sish at ssh.vertexnodes.top, start an instant session with tmate or sshx, or open the built in Proxmox noVNC console directly inside dash.vertexnodes.top.",
   },
   {
     id: "ptero-tunnel",
     category: "apps-network",
     question: "Can I run Pterodactyl Panel and Wings without a public IPv4?",
     answer:
-      "Yes. Our 1-click Pterodactyl installer uses QEMU Guest Agent to configure Nginx, MariaDB, Redis, Panel, Wings, and cloudflared inside your VM. Simply paste a free Cloudflare Zero Trust Tunnel token and map panel.yourdomain.com to http://localhost:80 and node1.yourdomain.com to http://localhost:8080.",
+      "Yes. Our 1 click Pterodactyl installer uses QEMU Guest Agent to configure Nginx, MariaDB, Redis, Panel, Wings, and cloudflared inside your VM. Simply paste a free Cloudflare Zero Trust Tunnel token and map panel.yourdomain.com to http://localhost:80 and node1.yourdomain.com to http://localhost:8080.",
   },
   {
     id: "reseller-models",
     category: "resellers",
-    question: "How do the Zero-Cost and Own-Inventory reseller models compare?",
+    question: "How do the Zero Cost and Own Inventory reseller models compare?",
     answer:
-      "Zero-Cost resellers pay $0 upfront, sell Vertex wholesale inventory with up to a 30% markup, and keep 100% of their markup. Own-Inventory resellers bring prepaid/wholesale capacity with unlimited pricing freedom and keep 100% of sales revenue. Both earn a 10% referral commission on profits from other resellers they onboard.",
+      "Zero Cost resellers pay $0 upfront, sell Vertex wholesale inventory with up to a 30% markup, and keep 100% of their markup. Own Inventory resellers bring prepaid or wholesale capacity with unlimited pricing freedom and keep 100% of sales revenue. Both earn a 10% referral commission on profits from other resellers they onboard.",
   },
   {
     id: "reseller-payouts",

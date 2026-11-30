@@ -30,7 +30,7 @@ export function BoltMark({
 }: ComponentProps<"svg">) {
   return (
     <VertexMark
-      className={cn("h-4 w-4 text-amber-400", className)}
+      className={cn("h-4 w-4 text-white", className)}
       {...props}
     />
   );

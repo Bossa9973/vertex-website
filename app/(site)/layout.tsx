@@ -7,12 +7,12 @@ export default function SiteLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="flex min-h-[100dvh] flex-col bg-[#06070a] text-[#f8fafc]">
       <SiteNav />
-      <main id="main" className="min-h-screen">
+      <main id="main" className="min-h-[100dvh] flex-1">
         {children}
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

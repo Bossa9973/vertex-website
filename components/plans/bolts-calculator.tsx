@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  ArrowPathIcon,
-  MinusIcon,
-  PlusIcon,
-} from "@heroicons/react/24/outline";
+import { ArrowsClockwise, Minus, Plus } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { BoltMark } from "@/components/vertex-logo";
 import { cn, formatBolts, formatRamGb } from "@/lib/utils";
@@ -35,14 +31,17 @@ const CHAT_OPTIONS: readonly {
   bolts: number;
   note: string;
 }[] = [
-  { id: "none", label: "No Chat Quest", bolts: 0, note: "0 BOLTs" },
+  { id: "none", label: "No chat quest", bolts: 0, note: "0 BOLTs" },
   {
     id: "milestone",
-    label: "Chat Milestone",
+    label: "Chat milestone",
     bolts: 3000,
-    note: "+3,000 (200–300 msgs)",
+    note: "+3,000 (200 to 300 msgs)",
   },
 ];
+
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
 
 export function BoltsCalculator({
   plans = FREE_BOLTS_PLANS,
@@ -134,24 +133,24 @@ export function BoltsCalculator({
     <section
       id="calculator"
       aria-labelledby="bolts-calculator-heading"
-      className="panel-surface overflow-hidden rounded-2xl border-t-blue-500/35"
+      className="panel-surface scroll-mt-28 overflow-hidden"
     >
       {/* Header */}
-      <div className="flex flex-col gap-4 border-b border-white/[0.08] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#272727] p-6 sm:p-8 md:flex-row md:items-end md:justify-between">
         <div className="space-y-1.5">
-          <p className="font-mono text-xs uppercase tracking-wider text-amber-400">
-            BOLTs Unlock Calculator
+          <p className="font-mono caption-4 text-white/65">
+            ./calculator · BOLTs unlock calculator
           </p>
           <h2
             id="bolts-calculator-heading"
-            className="text-headline font-semibold tracking-tight text-white"
+            className="heading-2 text-white"
           >
-            Estimate Your Free Ryzen 9 Tier
+            Estimate your free Ryzen 9 tier
           </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-neutral-400">
+          <p className="body-4 max-w-2xl text-white/65">
             Combine valid Discord invites (200 BOLTs each), server boosts, active
             chat quests, and 2× events up to the{" "}
-            <span className="font-mono font-medium text-amber-400">
+            <span className="font-mono font-medium text-white tabular-nums">
               {formatBolts(BOLTS_RULES.accountCap)} BOLTs
             </span>{" "}
             account cap.
@@ -163,21 +162,30 @@ export function BoltsCalculator({
           <button
             type="button"
             onClick={() => applyPreset(5, 0, "none", false)}
-            className="cursor-pointer rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+            className={cn(
+              "cursor-pointer rounded-lg border border-[#272727] bg-black px-3 py-1.5 font-mono caption-4 text-white/75 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white active:scale-[0.98]",
+              FOCUS_RING,
+            )}
           >
             5 Invites (Nano)
           </button>
           <button
             type="button"
             onClick={() => applyPreset(0, 1, "none", false)}
-            className="cursor-pointer rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+            className={cn(
+              "cursor-pointer rounded-lg border border-[#272727] bg-black px-3 py-1.5 font-mono caption-4 text-white/75 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white active:scale-[0.98]",
+              FOCUS_RING,
+            )}
           >
             1 Boost (Medium)
           </button>
           <button
             type="button"
             onClick={() => applyPreset(0, 2, "milestone", false)}
-            className="cursor-pointer rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/25 hover:text-white"
+            className={cn(
+              "cursor-pointer rounded-lg border border-[#272727] bg-black px-3 py-1.5 font-mono caption-4 text-white/75 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white active:scale-[0.98]",
+              FOCUS_RING,
+            )}
           >
             2 Boosts + Chat (Max)
           </button>
@@ -185,32 +193,35 @@ export function BoltsCalculator({
             type="button"
             onClick={resetCalculator}
             aria-label="Reset BOLTs calculator"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.08] bg-black px-3 py-1.5 font-mono text-xs text-neutral-400 transition-colors hover:border-white/25 hover:text-white"
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#272727] bg-black px-3 py-1.5 font-mono caption-4 text-white/65 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white active:scale-[0.98]",
+              FOCUS_RING,
+            )}
           >
-            <ArrowPathIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowsClockwise className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
             <span>Reset</span>
           </button>
         </div>
       </div>
 
       {/* Split Layout */}
-      <div className="grid grid-cols-1 divide-y divide-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+      <div className="grid grid-cols-1 divide-y divide-[#272727] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Left: Inputs */}
-        <div className="divide-y divide-white/[0.08] lg:col-span-7">
+        <div className="min-w-0 divide-y divide-[#272727] lg:col-span-7">
           {/* 1. Invites */}
           <div className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="bolts-invites-range"
-                className="text-sm font-semibold text-white"
+                className="title-4 text-white"
               >
-                Valid Discord Invites
+                Valid Discord invites
               </label>
-              <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
-                <span className="text-neutral-300">
+              <div className="flex items-center gap-3 font-mono caption-4 tabular-nums">
+                <span className="text-white/75">
                   {invites} {invites === 1 ? "invite" : "invites"}
                 </span>
-                <span className="font-semibold text-amber-400">
+                <span className="font-semibold text-white">
                   +{formatBolts(inviteBolts)} BOLTs
                 </span>
               </div>
@@ -222,9 +233,12 @@ export function BoltsCalculator({
                 onClick={() => setInvites((v) => Math.max(0, v - 1))}
                 disabled={invites <= 0}
                 aria-label="Decrease Discord invites"
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/[0.12] bg-black text-white transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
+                className={cn(
+                  "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#272727] bg-black text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40",
+                  FOCUS_RING,
+                )}
               >
-                <MinusIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <Minus className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
               </button>
               <input
                 id="bolts-invites-range"
@@ -234,39 +248,45 @@ export function BoltsCalculator({
                 step={1}
                 value={invites}
                 onChange={(e) => setInvites(Number(e.target.value))}
-                className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/[0.12] accent-amber-400"
+                className={cn(
+                  "h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#272727] accent-white",
+                  FOCUS_RING,
+                )}
               />
               <button
                 type="button"
                 onClick={() => setInvites((v) => Math.min(40, v + 1))}
                 disabled={invites >= 40}
                 aria-label="Increase Discord invites"
-                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/[0.12] bg-black text-white transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-40"
+                className={cn(
+                  "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#272727] bg-black text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40",
+                  FOCUS_RING,
+                )}
               >
-                <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                <Plus className="h-3.5 w-3.5" weight="regular" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-neutral-500 tabular-nums">
+            <div className="mt-2.5 flex items-center justify-between font-mono caption-4 text-white/45 tabular-nums">
               <span>0</span>
               <span>10 (2k)</span>
               <span>20 (4k)</span>
               <span>30 (6k)</span>
               <span>40 (8k)</span>
             </div>
-            <p className="mt-3 text-xs text-neutral-400">
-              Invited accounts must be &gt;3 months old and remain in{" "}
-              <span className="font-mono text-neutral-200">discord.gg/freevps</span>.
+            <p className="mt-3 caption-4 text-white/65">
+              Invited accounts must be older than 3 months and remain in{" "}
+              <span className="font-mono text-white">discord.gg/freevps</span>.
             </p>
           </div>
 
           {/* 2. Server Boosts */}
           <div className="p-6 sm:p-8">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-white">
-                Discord Server Boosts
+              <span className="title-4 text-white">
+                Discord server boosts
               </span>
-              <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
+              <span className="font-mono caption-4 font-semibold text-white tabular-nums">
                 +{formatBolts(boostBolts)} BOLTs
               </span>
             </div>
@@ -274,7 +294,7 @@ export function BoltsCalculator({
             <div
               role="radiogroup"
               aria-label="Discord server boosts"
-              className="mt-3.5 grid grid-cols-3 gap-2.5"
+              className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
             >
               {BOOST_OPTIONS.map((option) => {
                 const active = boosts === option.level;
@@ -286,19 +306,20 @@ export function BoltsCalculator({
                     aria-checked={active}
                     onClick={() => setBoosts(option.level)}
                     className={cn(
-                      "flex cursor-pointer flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-colors",
+                      "flex cursor-pointer flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                       active
-                        ? "border-amber-400/60 bg-amber-400/10 text-white"
-                        : "border-white/[0.08] bg-black text-neutral-400 hover:border-white/20 hover:text-white",
+                        ? "border-white bg-white text-black"
+                        : "border-[#272727] bg-black text-white/65 hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white",
+                      FOCUS_RING,
                     )}
                   >
-                    <span className="text-xs font-semibold sm:text-sm">
+                    <span className="title-4">
                       {option.label}
                     </span>
                     <span
                       className={cn(
-                        "mt-0.5 font-mono text-[11px] tabular-nums",
-                        active ? "text-amber-400" : "text-neutral-500",
+                        "mt-0.5 font-mono caption-4 tabular-nums",
+                        active ? "text-black/70" : "text-white/45",
                       )}
                     >
                       {option.note}
@@ -310,13 +331,13 @@ export function BoltsCalculator({
           </div>
 
           {/* 3. Chat Quest & 2x Event */}
-          <div className="grid grid-cols-1 divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            <div className="p-6 sm:p-8">
+          <div className="grid grid-cols-1 divide-y divide-[#272727] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="min-w-0 p-6 sm:p-8">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-white">
-                  Chat Quest
+                <span className="title-4 text-white">
+                  Chat quest
                 </span>
-                <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
+                <span className="font-mono caption-4 font-semibold text-white tabular-nums">
                   +{formatBolts(chatBolts)}
                 </span>
               </div>
@@ -336,36 +357,42 @@ export function BoltsCalculator({
                       aria-checked={active}
                       onClick={() => setChatQuest(option.id)}
                       className={cn(
-                        "flex cursor-pointer flex-col items-start rounded-xl border px-3 py-2 text-left transition-colors",
+                        "flex cursor-pointer flex-col items-start rounded-xl border px-3 py-2 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                         active
-                          ? "border-blue-500/60 bg-blue-500/10 text-white"
-                          : "border-white/[0.08] bg-black text-neutral-400 hover:border-white/20 hover:text-white",
+                          ? "border-white bg-white text-black"
+                          : "border-[#272727] bg-black text-white/65 hover:border-[#313131] hover:bg-[#1F1F1F] hover:text-white",
+                        FOCUS_RING,
                       )}
                     >
-                      <span className="text-xs font-semibold">
+                      <span className="caption-3 font-semibold">
                         {option.label}
                       </span>
-                      <span className="mt-0.5 font-mono text-[11px] text-neutral-400 tabular-nums">
+                      <span
+                        className={cn(
+                          "mt-0.5 font-mono caption-4 tabular-nums",
+                          active ? "text-black/70" : "text-white/45",
+                        )}
+                      >
                         {option.bolts > 0 ? "+3,000" : "0"}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-2.5 text-xs text-neutral-400">
+              <p className="mt-2.5 caption-4 text-white/65">
                 Awards 3,000 BOLTs at 200 or 300 messages when chat quests are
                 enabled.
               </p>
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8">
+            <div className="flex min-w-0 flex-col justify-between p-6 sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-sm font-semibold text-white">
-                    2× Multiplier Event
+                  <span className="title-4 text-white">
+                    2× multiplier event
                   </span>
-                  <p className="text-xs leading-relaxed text-neutral-400">
-                    Simulates scheduled double-BOLTs claim windows announced in
+                  <p className="caption-4 leading-relaxed text-white/65">
+                    Simulates scheduled double BOLTs claim windows announced in
                     Discord.
                   </p>
                 </div>
@@ -377,27 +404,30 @@ export function BoltsCalculator({
                   aria-label="Toggle 2x BOLTs multiplier event"
                   onClick={() => setDoubleEvent((v) => !v)}
                   className={cn(
-                    "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors",
+                    "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                     doubleEvent
-                      ? "border-amber-400 bg-amber-400"
-                      : "border-white/20 bg-black",
+                      ? "border-white bg-white"
+                      : "border-[#313131] bg-black",
+                    FOCUS_RING,
                   )}
                 >
                   <span
                     className={cn(
-                      "inline-block h-4 w-4 rounded-full bg-white transition-transform",
-                      doubleEvent ? "translate-x-6" : "translate-x-1",
+                      "inline-block h-4 w-4 rounded-full transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      doubleEvent
+                        ? "translate-x-6 bg-black"
+                        : "translate-x-1 bg-white",
                     )}
                   />
                 </button>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3 font-mono text-xs">
-                <span className="text-neutral-400">Multiplier</span>
+              <div className="mt-4 flex items-center justify-between border-t border-[#272727] pt-3 font-mono caption-4">
+                <span className="text-white/65">Multiplier</span>
                 <span
                   className={cn(
                     "font-semibold tabular-nums",
-                    doubleEvent ? "text-amber-400" : "text-neutral-500",
+                    doubleEvent ? "text-white" : "text-white/45",
                   )}
                 >
                   {doubleEvent ? "2.0× active" : "1.0× standard"}
@@ -408,22 +438,22 @@ export function BoltsCalculator({
         </div>
 
         {/* Right: Output Summary */}
-        <div className="flex flex-col justify-between bg-black/50 p-6 sm:p-8 lg:col-span-5">
+        <div className="flex min-w-0 flex-col justify-between bg-[#000000] p-6 sm:p-8 lg:col-span-5">
           <div className="space-y-6">
-            <div className="border-b border-white/[0.08] pb-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-                Effective Balance
+            <div className="border-b border-[#272727] pb-5">
+              <p className="font-mono caption-4 text-white/65">
+                Effective balance
               </p>
               <div className="mt-2 flex items-baseline gap-2.5">
-                <BoltMark className="h-5 w-5 self-center" />
+                <BoltMark className="h-5 w-5 self-center text-white" />
                 <span className="font-mono text-4xl font-bold tracking-tight text-white tabular-nums">
                   {formatBolts(effectiveBolts)}
                 </span>
-                <span className="font-mono text-sm font-semibold text-amber-400">
+                <span className="font-mono body-4 font-semibold text-white/75">
                   BOLTs
                 </span>
               </div>
-              <p className="mt-1.5 font-mono text-xs text-neutral-400 tabular-nums">
+              <p className="mt-1.5 font-mono caption-4 text-white/65 tabular-nums">
                 {doubleEvent
                   ? `Base ${formatBolts(baseBolts)} × 2 = ${formatBolts(multipliedBolts)} BOLTs`
                   : `${formatBolts(baseBolts)} / ${formatBolts(BOLTS_RULES.accountCap)} cap`}
@@ -433,60 +463,64 @@ export function BoltsCalculator({
 
             {/* Unlocked Tier Readout */}
             {unlockedPlan ? (
-              <div className="space-y-3 border-b border-white/[0.08] pb-5">
+              <div className="space-y-3 border-b border-[#272727] pb-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                    Unlocked Tier
+                  <span className="inline-flex items-center gap-1.5 font-mono caption-4 font-semibold text-white">
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#10B981]"
+                    />
+                    <span>Unlocked tier</span>
                   </span>
-                  <span className="font-mono text-xs font-semibold text-amber-400 tabular-nums">
+                  <span className="font-mono caption-4 font-semibold text-white tabular-nums">
                     {formatBolts(unlockedPlan.bolts)} BOLTs
                   </span>
                 </div>
 
                 <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-semibold tracking-tight text-white">
+                  <h3 className="title-1 text-white">
                     {unlockedPlan.name}
                   </h3>
-                  <span className="font-mono text-xs text-neutral-500">
+                  <span className="font-mono caption-4 text-white/45">
                     Ryzen 9 5950X
                   </span>
                 </div>
 
-                <dl className="grid grid-cols-3 divide-x divide-white/[0.08] border-t border-white/[0.08] pt-3 font-mono tabular-nums">
+                <dl className="grid grid-cols-3 divide-x divide-[#272727] border-t border-[#272727] pt-3 font-mono tabular-nums">
                   <div className="pr-2">
-                    <dt className="text-[10px] uppercase text-neutral-500">
+                    <dt className="caption-4 text-white/45">
                       CPU
                     </dt>
-                    <dd className="mt-0.5 text-sm font-semibold text-white">
+                    <dd className="mt-0.5 title-4 text-white">
                       {unlockedPlan.cpu} vCPU
                     </dd>
                   </div>
                   <div className="px-2">
-                    <dt className="text-[10px] uppercase text-neutral-500">
+                    <dt className="caption-4 text-white/45">
                       DDR4
                     </dt>
-                    <dd className="mt-0.5 text-sm font-semibold text-white">
+                    <dd className="mt-0.5 title-4 text-white">
                       {formatRamGb(unlockedPlan.ram_mb)}
                     </dd>
                   </div>
                   <div className="pl-2">
-                    <dt className="text-[10px] uppercase text-neutral-500">
+                    <dt className="caption-4 text-white/45">
                       NVMe
                     </dt>
-                    <dd className="mt-0.5 text-sm font-semibold text-white">
+                    <dd className="mt-0.5 title-4 text-white">
                       {unlockedPlan.disk_gb} GB
                     </dd>
                   </div>
                 </dl>
               </div>
             ) : (
-              <div className="space-y-1.5 border-b border-white/[0.08] pb-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-                  No Tier Unlocked Yet
+              <div className="space-y-1.5 border-b border-[#272727] pb-5">
+                <p className="font-mono caption-4 text-white/65">
+                  No tier unlocked yet
                 </p>
-                <p className="text-sm text-neutral-400">
+                <p className="body-4 text-white/65">
                   Add{" "}
-                  <span className="font-mono font-semibold text-amber-400 tabular-nums">
+                  <span className="font-mono font-semibold text-white tabular-nums">
                     {formatBolts(boltsToNext)} BOLTs
                   </span>{" "}
                   ({invitesNeededForNext}{" "}
@@ -501,26 +535,26 @@ export function BoltsCalculator({
 
             {/* Monotonic Cap Progress */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center justify-between gap-2 caption-4">
                 {nextPlan ? (
                   <>
-                    <span className="text-neutral-400">
+                    <span className="text-white/65">
                       Next:{" "}
                       <span className="font-medium text-white">
                         {nextPlan.name}
                       </span>{" "}
                       ({formatRamGb(nextPlan.ram_mb)})
                     </span>
-                    <span className="font-mono font-semibold text-amber-400 tabular-nums">
+                    <span className="font-mono font-semibold text-white tabular-nums">
                       +{formatBolts(boltsToNext)} ({invitesNeededForNext} inv)
                     </span>
                   </>
                 ) : (
                   <>
-                    <span className="font-medium text-emerald-400">
-                      Maximum Free Tier Unlocked
+                    <span className="font-medium text-white">
+                      Maximum free tier unlocked
                     </span>
-                    <span className="font-mono font-semibold text-emerald-400 tabular-nums">
+                    <span className="font-mono font-semibold text-white tabular-nums">
                       100% · 96 GB DDR4
                     </span>
                   </>
@@ -532,33 +566,36 @@ export function BoltsCalculator({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="BOLTs progress toward 8,000 account cap"
-                className="h-2 w-full overflow-hidden rounded-full bg-white/[0.08]"
+                className="h-2 w-full overflow-hidden rounded-full bg-[#272727]"
               >
                 <div
-                  className={cn(
-                    "h-full rounded-full transition-all duration-300",
-                    nextPlan ? "bg-amber-400" : "bg-emerald-400",
-                  )}
+                  className="h-full rounded-full bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/[0.08] pt-5 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-[#272727] pt-5 sm:grid-cols-2">
             <a
               href={VERTEX_LINKS.discord}
               target="_blank"
               rel="noopener noreferrer"
-              className="panel-cta inline-flex h-10 items-center justify-center rounded-xl px-4 text-xs font-semibold transition-opacity hover:opacity-95 sm:text-sm"
+              className={cn(
+                "panel-cta button-md inline-flex h-10 items-center justify-center px-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98]",
+                FOCUS_RING,
+              )}
             >
-              Join Discord to Earn
+              Join Discord to earn
             </a>
             <a
               href={VERTEX_LINKS.panel}
               target="_blank"
               rel="noopener noreferrer"
-              className="panel-btn-secondary inline-flex h-10 items-center justify-center rounded-xl px-4 text-xs font-medium transition-colors hover:border-white/25 hover:text-white sm:text-sm"
+              className={cn(
+                "panel-btn-secondary button-md inline-flex h-10 items-center justify-center px-4 transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#313131] hover:bg-[#1F1F1F] active:scale-[0.98]",
+                FOCUS_RING,
+              )}
             >
               Open Panel
             </a>
@@ -566,19 +603,19 @@ export function BoltsCalculator({
         </div>
       </div>
 
-      {/* 10-Tier Ladder */}
-      <div className="border-t border-white/[0.08] p-6 sm:p-8">
+      {/* 10 Tier Ladder */}
+      <div className="border-t border-[#272727] p-6 sm:p-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-            10-Tier Unlock Ladder (Click a tier to set required invites)
+          <span className="font-mono caption-4 text-white/65">
+            10 tier unlock ladder (click a tier to set required invites)
           </span>
-          <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
+          <span className="font-mono caption-4 text-white/65 tabular-nums">
             {sortedPlans.filter((p) => effectiveBolts >= p.bolts).length} /{" "}
             {sortedPlans.length} unlocked
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-5 lg:grid-cols-10">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#272727] bg-[#272727] sm:grid-cols-5 lg:grid-cols-10">
           {sortedPlans.map((plan) => {
             const isUnlocked = effectiveBolts >= plan.bolts;
             const isCurrent = unlockedPlan?.id === plan.id;
@@ -588,26 +625,36 @@ export function BoltsCalculator({
                 type="button"
                 onClick={() => selectLadderTier(plan.bolts)}
                 className={cn(
-                  "flex cursor-pointer flex-col items-start px-3 py-2.5 text-left transition-colors",
+                  "flex cursor-pointer flex-col items-start px-3 py-2.5 text-left transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]",
                   isCurrent
-                    ? "bg-amber-400/15 text-white"
+                    ? "bg-white text-black"
                     : isUnlocked
-                      ? "bg-surface text-neutral-200 hover:bg-raised"
-                      : "bg-black text-neutral-500 hover:bg-plate hover:text-neutral-300",
+                      ? "bg-[#1F1F1F] text-white hover:bg-[#313131]"
+                      : "bg-black text-white/45 hover:bg-[#181818] hover:text-white/75",
+                  FOCUS_RING,
                 )}
               >
-                <span className="truncate text-[11px] font-semibold">
+                <span className="truncate caption-3 font-semibold">
                   {plan.name.replace("VPS ", "")}
                 </span>
                 <span
                   className={cn(
-                    "font-mono text-[10px] tabular-nums",
-                    isCurrent || isUnlocked ? "text-amber-400" : "text-neutral-500",
+                    "font-mono caption-4 tabular-nums",
+                    isCurrent
+                      ? "font-semibold text-black/80"
+                      : isUnlocked
+                        ? "text-white/75"
+                        : "text-white/45",
                   )}
                 >
                   {formatRamGb(plan.ram_mb)}
                 </span>
-                <span className="font-mono text-[10px] text-neutral-500 tabular-nums">
+                <span
+                  className={cn(
+                    "font-mono caption-4 tabular-nums",
+                    isCurrent ? "text-black/65" : "text-white/45",
+                  )}
+                >
                   {plan.bolts / 1000}k
                 </span>
               </button>

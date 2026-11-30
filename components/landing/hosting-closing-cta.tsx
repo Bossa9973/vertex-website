@@ -1,116 +1,84 @@
-import {
-  ArrowRight,
-  Clock,
-  LockOpen,
-  ShieldCheck,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { VERTEX_LINKS } from "@/lib/vertex-data";
 
-const RISK_REVERSAL_ITEMS = [
-  {
-    icon: LockOpen,
-    title: "$0 upfront",
-    description:
-      "Deploy with community BOLTs from Discord invites, server boosts, or quests.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "No credit card required",
-    description:
-      "Authenticate with Discord only. Zero billing traps or automatic renewals.",
-  },
-  {
-    icon: Clock,
-    title: "15 day disk recovery window",
-    description:
-      "If a 72 hour check is missed, your disk remains recoverable inside Vertex Panel.",
-  },
+const CLOSING_CHECKLIST = [
+  "Bare metal Ryzen 9",
+  "Custom Vertex Panel",
+  "One click Pterodactyl",
+  "Reverse SSH & noVNC",
+  "15 day disk recovery",
+  "Zero credit card or KYC",
 ] as const;
 
 export function HostingClosingCta() {
   return (
     <section
       aria-labelledby="hosting-closing-heading"
-      className="relative overflow-hidden bg-[#06070a] py-16 sm:py-20"
+      className="relative overflow-x-hidden border-t border-[#272727] bg-[#131209] py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(50% 90% at 85% 50%, rgba(37, 99, 235, 0.16) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="grain pointer-events-none absolute inset-0 opacity-[0.035]"
+        className="grain pointer-events-none absolute inset-0"
       />
 
       <div className="container-page relative z-10">
         <ScrollReveal>
-          {/* Structured Risk Reversal Strip */}
-          <div className="panel-callout-warm rounded-2xl p-2">
-            <div className="grid gap-2 md:grid-cols-3">
-              {RISK_REVERSAL_ITEMS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-lg border border-amber-400/15 bg-black/45 p-4"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Icon
-                        className="h-4 w-4 shrink-0 text-amber-400"
-                        aria-hidden="true"
-                      />
-                      <span className="title-4 text-white">{item.title}</span>
-                    </div>
-                    <p className="mt-2 body-6 text-neutral-300">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <div className="max-w-[680px]">
+            <h2 id="hosting-closing-heading" className="heading-2 text-white">
+              Stop overthinking it. Launch your server.
+            </h2>
 
-          {/* Final CTA Panel */}
-          <div className="panel-surface mt-6 rounded-2xl p-6 sm:p-8">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl">
-                <h2
-                  id="hosting-closing-heading"
-                  className="heading-2 text-white"
+            <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {CLOSING_CHECKLIST.map((item) => (
+                <li
+                  key={item}
+                  className="body-6 flex items-center gap-2 text-[#A3A3A3]"
                 >
-                  Deploy on Ryzen 9 5950X infrastructure
-                </h2>
-                <p className="mt-3 body-3 text-neutral-400">
-                  Claim 1,000 BOLTs in Discord for VPS Nano with 13 GB DDR4, or
-                  open a ticket for a dedicated IPv4 server.
-                </p>
-              </div>
+                  <Check
+                    className="h-4 w-4 shrink-0 text-[#10B981]"
+                    weight="regular"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={VERTEX_LINKS.panel}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="panel-cta inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 button-md transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.98]"
-                >
-                  <span>Deploy a free 13 GB VPS</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={VERTEX_LINKS.discord}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="panel-btn-secondary inline-flex items-center justify-center rounded-lg px-3 py-2 button-md transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/25 hover:text-white active:scale-[0.98]"
-                >
-                  Ask on Discord
-                </a>
-              </div>
+            <div className="mt-8">
+              <a
+                href={VERTEX_LINKS.panelRegister}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button-md inline-flex items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-black transition-[background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-neutral-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#131209]"
+              >
+                <span>Create free server</span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0"
+                  weight="regular"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
+
+            <p className="body-6 mt-6 text-[#A3A3A3]">
+              Need dedicated IPv4, Windows ISOs, or wholesale capacity?{" "}
+              <Link
+                href="/plans"
+                className="text-white underline decoration-[#313131] underline-offset-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#131209]"
+              >
+                View paid plans
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/resellers"
+                className="text-white underline decoration-[#313131] underline-offset-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#131209]"
+              >
+                resellers
+              </Link>
+              .
+            </p>
           </div>
         </ScrollReveal>
       </div>
