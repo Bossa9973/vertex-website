@@ -1,0 +1,826 @@
+@font-face {
+  font-family: "ABC Diatype";
+  src: url("/sites/runpod/fonts/ABCDiatype-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype";
+  src: url("/sites/runpod/fonts/ABCDiatype-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype";
+  src: url("/sites/runpod/fonts/ABCDiatype-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/sites/runpod/fonts/DepartureMono-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Scoped Runpod Design System Root */
+.rp-root {
+  --rp-bg: #000010;
+  --rp-surface: rgba(255, 255, 255, 0.015);
+  --rp-elevated: rgba(255, 255, 255, 0.032);
+  --rp-prominent: rgba(255, 255, 255, 0.08);
+  --rp-prominent-hover: rgba(255, 255, 255, 0.13);
+  --rp-accent: #5d29f0;
+  --rp-accent-bright: #7040ff;
+  --rp-accent-hover: #6c3af7;
+  --rp-accent-secondary: #bbb6fd;
+  --rp-text: #ffffff;
+  --rp-text-secondary: rgba(204, 198, 223, 0.72);
+  --rp-text-tertiary: rgba(255, 255, 255, 0.34);
+  --rp-border: rgba(255, 255, 255, 0.06);
+  --rp-border-strong: rgba(255, 255, 255, 0.11);
+
+  background-color: var(--rp-bg);
+  color: var(--rp-text);
+  font-family: "ABC Diatype", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: clip;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rp-root *,
+.rp-root *::before,
+.rp-root *::after {
+  box-sizing: border-box;
+}
+
+.rp-mono {
+  font-family: "Departure Mono", ui-monospace, monospace;
+}
+
+/* Containers */
+.rp-container {
+  width: 100%;
+  max-width: 90rem; /* 1440px matching --_sizing---container--large */
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .rp-container {
+    padding-inline: 2.5rem; /* 40px matching --_spacing---section-padding--horizontal-global */
+  }
+}
+
+.rp-container-md {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .rp-container-md {
+    padding-inline: 40px;
+  }
+}
+
+.rp-container-sm {
+  width: 100%;
+  max-width: 768px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Signature Lavender-White Gradient Heading */
+.rp-heading-gradient {
+  background-color: var(--rp-accent-secondary);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.18;
+}
+
+.rp-h1 {
+  font-size: 36px;
+  line-height: 1.14;
+}
+
+@media (min-width: 768px) {
+  .rp-h1 {
+    font-size: 48px;
+    line-height: 1.16;
+  }
+}
+
+.rp-h2 {
+  font-size: 32px;
+  line-height: 1.18;
+}
+
+@media (min-width: 768px) {
+  .rp-h2 {
+    font-size: 48px;
+    line-height: 1.18;
+  }
+}
+
+/* Eyebrow Tag Pill */
+.rp-section-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--rp-border-strong);
+  background-color: var(--rp-elevated);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+/* Signature Buttons */
+.rp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 9999px;
+  background-color: var(--rp-accent);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.2;
+  padding: 16px 28px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 28px rgba(93, 41, 240, 0.28);
+}
+
+.rp-btn-primary:hover {
+  background-color: var(--rp-accent-hover);
+  box-shadow: 0 0 36px rgba(93, 41, 240, 0.48);
+}
+
+.rp-btn-primary-sm {
+  font-size: 15px;
+  padding: 11px 22px;
+  box-shadow: none;
+}
+
+.rp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 9999px;
+  background-color: var(--rp-prominent);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 15px 24px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rp-btn-secondary:hover {
+  background-color: var(--rp-prominent-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Sticky Header & Announcement Bar */
+.rp-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+}
+
+.rp-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  background-color: transparent;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.rp-header.is-past-hero .rp-announcement,
+.rp-header.is-menu-open .rp-announcement {
+  background-color: rgba(10, 8, 20, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.rp-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding-inline: 20px;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .rp-navbar {
+    padding-inline: 5%;
+  }
+}
+
+.rp-header.is-menu-open .rp-navbar {
+  background-color: rgba(10, 8, 20, 0.84);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.rp-nav-pill {
+  background-color: rgba(33, 26, 54, 0.88);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(114, 118, 152, 0.25);
+  border-radius: 9999px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.rp-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 14px;
+  font-size: 14.5px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.rp-nav-item:hover,
+.rp-nav-item[aria-expanded="true"] {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.rp-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  min-width: 580px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(35, 28, 58, 0.96) 0%, rgba(16, 13, 30, 0.98) 100%);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  padding: 20px;
+  z-index: 80;
+}
+
+.rp-dropdown-link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.rp-dropdown-link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Hero Section */
+.rp-hero {
+  position: relative;
+  min-height: 760px;
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 1024px) {
+  .rp-hero {
+    min-height: 800px;
+    max-height: 920px;
+    padding-bottom: 72px;
+  }
+}
+
+.rp-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rp-hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 45%, rgba(74, 34, 168, 0.28), transparent 65%),
+    linear-gradient(180deg, rgba(0, 0, 16, 0.25) 0%, rgba(0, 0, 16, 0) 35%, rgba(0, 0, 16, 0.85) 92%, #000010 100%);
+  pointer-events: none;
+}
+
+.rp-g2-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.rp-g2-badge:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Showcase Cards (Section 1: 1M+ Developers, What's New, State of AI Compute) */
+.rp-feature-banner-card {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.012) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 36px 24px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .rp-feature-banner-card {
+    padding: 56px 64px;
+  }
+}
+
+.rp-whats-new-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 20px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  text-decoration: none;
+  color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rp-whats-new-card:hover {
+  border-color: rgba(187, 182, 253, 0.32);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* Section 2: Auto-Cycling Lifecycle Tabs */
+.rp-tab-item {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 20px 0 20px 26px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.rp-tab-track {
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rp-tab-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #bbb6fd 0%, #5d29f0 100%);
+  border-radius: 999px;
+  animation: rp-tab-progress 6s linear forwards;
+}
+
+@keyframes rp-tab-progress {
+  from {
+    height: 0%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+/* Architectural 45px Fading Crosshair Corners (matching live runpod.io .corners) */
+.rp-corners {
+  position: relative;
+  --corner-size: 45px;
+  --corner-color: rgba(255, 255, 255, 0.1);
+  --_tl: var(--corner-color);
+  --_tr: var(--corner-color);
+  --_bl: var(--corner-color);
+  --_br: var(--corner-color);
+}
+
+.rp-corners::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--corner-size));
+  pointer-events: none;
+  background-image:
+    linear-gradient(to left, var(--_tl), transparent),
+    linear-gradient(to top, var(--_tl), transparent),
+    linear-gradient(to right, var(--_tr), transparent),
+    linear-gradient(to top, var(--_tr), transparent),
+    linear-gradient(to left, var(--_bl), transparent),
+    linear-gradient(to bottom, var(--_bl), transparent),
+    linear-gradient(to right, var(--_br), transparent),
+    linear-gradient(to bottom, var(--_br), transparent);
+  background-size:
+    var(--corner-size) 1px, 1px var(--corner-size),
+    var(--corner-size) 1px, 1px var(--corner-size),
+    var(--corner-size) 1px, 1px var(--corner-size),
+    var(--corner-size) 1px, 1px var(--corner-size);
+  background-position:
+    0 var(--corner-size), var(--corner-size) 0,
+    100% var(--corner-size), calc(100% - var(--corner-size)) 0,
+    0 calc(100% - var(--corner-size)), var(--corner-size) 100%,
+    100% calc(100% - var(--corner-size)), calc(100% - var(--corner-size)) 100%;
+  background-repeat: no-repeat;
+}
+
+.rp-corners-hide-tl { --_tl: transparent; }
+.rp-corners-hide-tr { --_tr: transparent; }
+.rp-corners-hide-bl { --_bl: transparent; }
+.rp-corners-hide-br { --_br: transparent; }
+
+/* Section 3: Exact Steps Component & Connected Timeline */
+.rp-steps-box {
+  width: 100%;
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .rp-steps-box {
+    padding: 3rem;
+  }
+}
+
+.rp-steps-glow {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  width: 150%;
+  height: 150%;
+  top: 33%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-image: url("/sites/runpod/images/glow-medium-p-500.avif");
+  background-position: 50% 47%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.7;
+}
+
+.rp-timeline-track {
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.rp-timeline-slide {
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+@media (min-width: 768px) {
+  .rp-timeline-slide {
+    width: 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rp-timeline-slide {
+    width: 30%;
+  }
+}
+
+.rp-timeline-progress {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+.rp-timeline-dot {
+  width: 20px;
+  min-width: 20px;
+  max-width: 20px;
+  height: 20px;
+  min-height: 20px;
+  max-height: 20px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rp-timeline-path {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.rp-timeline-bar {
+  height: 100%;
+  background-color: #bbb6fd;
+  border-radius: 9999px;
+  transition: width 120ms linear;
+}
+
+.rp-timeline-content {
+  padding-right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .rp-timeline-content {
+    padding-right: 4rem;
+  }
+}
+
+/* Boxed 3-Column Hairline Grid (Benefits & Enterprise) */
+.rp-benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  .rp-benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rp-benefit-cell {
+  width: 100%;
+  height: 100%;
+  padding: 2.25rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .rp-benefit-cell {
+    padding: 3rem;
+  }
+}
+
+.rp-enterprise-cell {
+  width: 100%;
+  height: 100%;
+  padding: 3.5rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .rp-enterprise-cell {
+    padding: 5rem 3.5rem;
+  }
+}
+
+.rp-enterprise-component {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-image: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.032) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.rp-impact-box {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .rp-impact-box {
+    padding: 4.5rem 4rem;
+  }
+}
+
+.rp-icon-bolt-box {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.rp-icon-bolt {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Circular Slider Arrows */
+.rp-circle-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.rp-circle-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rp-circle-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Section 4: Alternating Split Feature Rows (crisp internal dividers only) */
+.rp-split-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rp-split-row:first-child {
+  border-top: none;
+}
+
+@media (min-width: 900px) {
+  .rp-split-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.rp-split-half {
+  position: relative;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 900px) {
+  .rp-split-half {
+    padding: 72px 64px;
+  }
+  .rp-split-half-left {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* FAQ Accordion Card */
+.rp-faq-item {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.016);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rp-faq-item:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rp-faq-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 26px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Footer */
+.rp-footer {
+  border-top: 1px solid var(--rp-border-strong);
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+
+.rp-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 7px;
+  font-size: 14.5px;
+  color: var(--rp-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.rp-footer-link:hover {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-tab-fill {
+    animation: none;
+    height: 100%;
+  }
+}
