@@ -1,0 +1,36 @@
+on>
+<section class="relative md:mt-40 mt-10 md:mb-40 mb-15" aria-label="HidenCloud Trailer">
+  <div class="spotlight absolute left-0 top-0 translate-x-[-50%]"></div>
+  <div class="container mx-auto md:px-10 px-5">
+    <div class="flex flex-col md:flex-row items-center mt-20 md:mt-0 md:gap-15">
+      <!-- Video Left -->
+      <div class="w-full md:w-1/2 flex justify-center mb-10 md:mb-0">
+        <div class="w-full max-w-[600px] aspect-w-16 aspect-h-9 relative" id="trailer-video-wrapper">
+          <!-- Thumbnail with play button -->
+          <div id="trailer-thumbnail" class="absolute inset-0 flex items-center justify-center cursor-pointer group rounded-custom border-glass shadow-3xl overflow-hidden" style="background:#111;">
+            <img src="/assets/images/logo.webp" alt="HidenCloud Trailer Thumbnail" class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-80" style="object-fit:cover;">
+            <button class="absolute inset-0 flex items-center justify-center focus:outline-none" aria-label="Play video" tabindex="0" style="background:rgba(0,0,0,0.25);">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="40" fill="rgba(0,0,0,0.45)"/>
+                <polygon points="32,24 60,40 32,56" fill="#fff"/>
+              </svg>
+            </button>
+          </div>
+          <!-- Plyr video (hidden by default) -->
+          <video id="hidencloud-trailer" class="plyr rounded-custom border-glass shadow-3xl w-full h-full absolute inset-0" playsinline controls poster="/assets/images/logo.webp" style="display:none;">
+            <source src="/assets/videos/trailer.mp4" type="video/mp4">
+            Your browser does not support the video tag.          </video>
+        </div>
+      </div>
+      <!-- Content Right -->
+      <div class="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left">
+        <h1 class="md:text-4xl text-xl font-bold mb-7">HidenCloud - Where power meets security</h1>
+        <p class="md:text-lg text-sm text-white/50 bold-white mb-10 max-w-xl">
+          Join HidenCloud today for robust, secure, and scalable hosting solutions. Perfect for maximizing your online business presence effortlessly and reliably.        </p>
+        <a href="https://dash.hidencloud.com/dashboard" class="btn-primary px-10 py-4 uppercase text-center text-lg font-bold mb-4">
+          Sign Up        </a>
+      </div>
+    </div>
+  </div>
+  <style>
+    .aspect-w-16.aspect-

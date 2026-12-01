@@ -1,0 +1,143 @@
+ </div>
+      </div>
+</section>
+
+
+<section class="relative" aria-label="Plans">
+    <div class="spotlight absolute left-0 top-[100%] translate-x-[-60%] translate-y-[-50%]"></div>
+    <h1 class="text-center md:mt-30 md:mb-15 mb-10 md:text-4xl text-xl font-bold">Flexible pricing<br>For teams of all sizes</h1>
+    <!-- Responsive switcher: slider on mobile, inline on desktop -->
+    <div class="md:hidden mb-10 flex items-center justify-between gap-2" aria-label="Plans Periods Slider">
+        <button class="glide__arrow glide__arrow--left bg-glass border-glass rounded-custom px-4 py-2 period-arrow" data-glide-dir="<" aria-label="Previous">&larr;</button>
+        <div class="glide-periods flex-1" style="min-width:0;">
+            <div class="glide__track" data-glide-el="track">
+                <ul class="glide__slides items-center flex-nowrap whitespace-nowrap">
+                    <li class="glide__slide flex justify-center">
+                        <button type="button" class="plans-switch-btn px-7 py-3 rounded-custom cursor-pointer font-bold bg-glass" data-period="weekly">Weekly</button>
+                    </li>
+                    <li class="glide__slide flex justify-center">
+                        <button type="button" class="plans-switch-btn px-7 py-3 rounded-custom cursor-pointer font-bold bg-primary active" data-period="monthly">Monthly</button>
+                    </li>
+                    <li class="glide__slide flex justify-center">
+                        <button type="button" class="plans-switch-btn px-7 py-3 rounded-custom cursor-pointer font-bold bg-glass" data-period="quarterly">Quarterly <span class="text-primary">-5%</span></button>
+                    </li>
+                    <li class="glide__slide flex justify-center">
+                        <button type="button" class="plans-switch-btn px-7 py-3 rounded-custom cursor-pointer font-bold bg-glass" data-period="semiannual">Semi-Annual <span class="text-primary">-10%</span></button>
+                    </li>
+                    <li class="glide__slide flex justify-center">
+                        <button type="button" class="plans-switch-btn px-7 py-3 rounded-custom cursor-pointer font-bold bg-glass" data-period="annually">Annual <span class="text-primary">-15%</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <button class="glide__arrow glide__arrow--right bg-glass border-glass rounded-custom px-4 py-2 period-arrow" data-glide-dir=">" aria-label="Next">&rarr;</button>
+    </div>
+    <div id="plans-switch" class="hidden md:flex justify-center gap-2 md:mb-20 mb-10">
+        <button type="button" class="plans-switch-btn bg-glass border-glass rounded-custom px-5 py-3 font-bold" data-period="weekly">Weekly</button>
+        <button type="button" class="plans-switch-btn bg-glass border-glass rounded-custom px-5 py-3 font-bold active bg-primary" data-period="monthly">Monthly</button>
+        <button type="button" class="plans-switch-btn bg-glass border-glass rounded-custom px-5 py-3 font-bold" data-period="quarterly">Quarterly <span class="text-primary">-5%</span></button>
+        <button type="button" class="plans-switch-btn bg-glass border-glass rounded-custom px-5 py-3 font-bold" data-period="semiannual">Semi-Annual <span class="text-primary">-10%</span></button>
+        <button type="button" class="plans-switch-btn bg-glass border-glass rounded-custom px-5 py-3 font-bold" data-period="annually">Annual <span class="text-primary">-15%</span></button>
+    </div>
+    <div id="plans-cards-row" class="md:flex hidden mb-15">
+        <!-- LITE -->
+        <article class="flex-1 flex flex-col shadow-3xl bg-glass rounded-custom border-glass rounded-tr-none rounded-br-none my-10">
+            <div class="flex flex-col gap-7 items-center translate-y-[-30px]">
+                <div class="w-20 h-20 flex items-center justify-center rounded-full bg-glass-dark border-glass">
+                    <img src="/assets/images/lightning.svg" width="38" alt="Lightning svg">
+                </div>
+                <span class="text-primary px-7 uppercase py-1 border-primary rounded-full inline-block">Lite</span>  
+                <h2 class="plan-price text-6xl font-extrabold relative" data-monthly="1.99" data-weekly="0.60">
+                    €1<span class="text-sm">.99</span>                    <span class="absolute top-[-5px] left-[100%] text-lg font-normal plan-period-label">/MO</span>
+                </h2>
+                <h3 class="text-xl">Best for small projects</h3>
+            </div>
+            <div class="bg-glass flex-1 border-t-glass rounded-custom rounded-tr-none rounded-br-none p-10">
+                <ul class="flex flex-col gap-5">
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/performance.svg" width="21" alt="Performance icon">
+                        </div>
+                        <span>
+                            Performance: <b>Low</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/cpu.svg" width="21" alt="CPU icon">
+                        </div>
+                        <span class="flex-1">
+                            CPU: <b>AMD Ryzen 5</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/cpu.svg" width="21" alt="CPU icon">
+                        </div>
+                        <span class="flex-1">
+                            CPU-Cores: <b>From 1</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/ram.svg" width="21" alt="RAM icon">
+                        </div>
+                        <span>
+                            RAM: <b>From 1GB DDR5</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/storage.svg" width="21" alt="Storage icon">
+                        </div>
+                        <span>
+                            Disk: <b>From 10GB</b>
+                        </span>
+                    </li>
+                </ul>
+                <ul data-plans-more class="flex flex-col hidden mt-5 gap-5">
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/swap.svg" width="21" alt="SWAP icon">
+                        </div>
+                        <span>
+                            SWAP: <b>1GB</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/backup.svg" width="21" alt="Backup icon">
+                        </div>
+                        <span>
+                            Backup: <b>From 10GB</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/database.svg" width="21" alt="Database icon">
+                        </div>
+                        <span>
+                            Database: <b>From 1</b>
+                        </span>
+                    </li>
+                    <li class="flex items-center gap-5">
+                        <div class="border-glass w-10 h-10 flex items-center justify-center rounded-sm">
+                            <img src="/assets/images/ports.svg" width="21" alt="Ports icon">
+                        </div>
+                        <span>
+                            Port: <b>From 1</b>
+                        </span>
+                    </li>
+                </ul>
+                <a href="https://dash.hidencloud.com/store" class="btn-primary px-10 py-4 mt-4 text-center uppercase">Set up</a>
+            </div>
+        </article>
+        <!-- STANDARD -->
+        <article class="flex-1 shadow-3xl flex flex-col bg-glass-2 border-glass rounded-custom">
+            <div class="flex flex-col gap-7 items-center translate-y-[-30px]">
+                <div class="w-20 h-20 flex items-center justify-center rounded-full bg-glass-dark border-glass">
+                    <img src="/assets/images/fire.svg" width="38" alt="Fire svg">
+                </div>
+                <span class="text-primary px-7 uppercase py-1 border-primary rounded-full inline-block">Standard</span>  
+                <h2 class="plan-price text-6xl font-extrabold relative" data-monthly="4.99" data-weekly="1.50">
+               

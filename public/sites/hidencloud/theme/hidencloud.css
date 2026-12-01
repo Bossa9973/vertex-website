@@ -1,0 +1,82 @@
+/* HIDENCLOUD lilac theme for www.hidencloud.com (permanent since 2026-12-01; it started as the Black Friday 2026
+   look). Linked from src/Views/layouts/header.php, which also puts class="hc-theme" on <html>; every rule is scoped
+   under it. Same look as the dash and the panel. Brand colours: ~/Documents/HIDEN BRANDING. */
+
+html.hc-theme {
+  --color-primary1: #7163DB;
+  --color-primary2: #9AA4FF;
+  --color-primary1-smooth: rgba(113, 99, 219, 0.34);
+  --color-primary2-smooth: rgba(44, 47, 90, 0.6);
+  --bg-glass: rgba(113, 99, 219, 0.07);
+  --border-glass: rgba(192, 182, 242, 0.24);
+  --hc-btn: linear-gradient(100deg, #7163DB 0%, #4f4aa0 100%);
+  --hc-glow: 0 0 0 1px rgba(154, 164, 255, 0.35), 0 12px 34px -12px rgba(113, 99, 219, 0.95);
+  background-color: #07070C;
+}
+
+html.hc-theme body {
+  background-color: #07070C;
+  background-image:
+    radial-gradient(1100px 640px at 50% -140px, rgba(113, 99, 219, 0.32), rgba(113, 99, 219, 0) 70%),
+    radial-gradient(900px 700px at 108% 22%, rgba(154, 164, 255, 0.08), rgba(154, 164, 255, 0) 70%),
+    radial-gradient(900px 700px at -8% 48%, rgba(113, 99, 219, 0.11), rgba(113, 99, 219, 0) 70%);
+  background-repeat: no-repeat;
+}
+
+html.hc-theme ::selection { background-color: rgba(113, 99, 219, 0.5); }
+
+html.hc-theme .text-primary {
+  background: linear-gradient(90deg, #9AA4FF 0%, #C0B6F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+html.hc-theme .plans-switch-btn.active .text-primary,
+html.hc-theme .game-mobile-list-btn.active .text-primary {
+  background: linear-gradient(90deg, #fff 0%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html.hc-theme h1:not(.text-primary) {
+  background-image: linear-gradient(180deg, #ffffff 30%, #C0B6F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.hc-theme .btn-primary,
+html.hc-theme .bg-primary {
+  background: var(--hc-btn);
+  box-shadow: inset 0 1px 0 rgba(192, 182, 242, 0.45), var(--hc-glow);
+}
+html.hc-theme .btn-primary { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+html.hc-theme .btn-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(192, 182, 242, 0.6), 0 0 0 1px rgba(154, 164, 255, 0.6), 0 14px 44px -10px rgba(113, 99, 219, 1), 0 0 28px rgba(154, 164, 255, 0.35);
+}
+
+html.hc-theme .spotlight {
+  background: radial-gradient(69.5% 69.5% at 50% 50%, rgba(113, 99, 219, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+}
+html.hc-theme .spotlight-header {
+  background: radial-gradient(60.5% 30.5% at 55% 50%, rgba(113, 99, 219, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+}
+html.hc-theme .spotlight-sm {
+  background: radial-gradient(40.5% 30.5% at 55% 50%, rgba(113, 99, 219, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+/* ---------- Plan cards: lilac glow ---------- */
+
+/* Lite / Standard / Performance: desktop row and the mobile slider (cloned cards) */
+html.hc-theme #plans-cards-row > article,
+html.hc-theme .plans-slider-article { position: relative; }
+html.hc-theme #plans-cards-row > article { box-shadow: 0 0 0 1px rgba(154, 164, 255, 0.1), 0 40px 90px -45px rgba(113, 99, 219, 0.75); }
+html.hc-theme #plans-cards-row > article:nth-child(2) { box-shadow: 0 0 0 1px rgba(154, 164, 255, 0.28), 0 40px 100px -35px rgba(113, 99, 219, 1); }
+
+/* VPS cards */
+html.hc-theme .plans-list article { position: relative; box-shadow: 0 30px 70px -40px rgba(113, 99, 219, 0.85); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.hc-theme .btn-primary { transition: none; }
+}

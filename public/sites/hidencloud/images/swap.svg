@@ -1,0 +1,24 @@
+<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M3 7L8 7L8 5L13 8L8 11L8 9L3 9V7Z" fill="url(#paint0_linear_swap)"/>
+  <path d="M18 14L13 14L13 16L8 13L13 10L13 12L18 12V14Z" fill="url(#paint1_linear_swap)"/>
+  <circle cx="10.5" cy="4" r="1" fill="url(#paint2_linear_swap)"/>
+  <circle cx="10.5" cy="17" r="1" fill="url(#paint3_linear_swap)"/>
+  <defs>
+    <linearGradient id="paint0_linear_swap" x1="3" y1="8" x2="13" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0080FF"/>
+      <stop offset="1" stop-color="#8F07FF"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_swap" x1="8" y1="13" x2="18" y2="13" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0080FF"/>
+      <stop offset="1" stop-color="#8F07FF"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_swap" x1="9.5" y1="4" x2="11.5" y2="4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0080FF"/>
+      <stop offset="1" stop-color="#8F07FF"/>
+    </linearGradient>
+    <linearGradient id="paint3_linear_swap" x1="9.5" y1="17" x2="11.5" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0080FF"/>
+      <stop offset="1" stop-color="#8F07FF"/>
+    </linearGradient>
+  </defs>
+</svg>

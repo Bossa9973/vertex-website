@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import { FaqAndCtaSection } from "@/components/landing/faq-and-cta-section";
-import { FreeVsPaidSection } from "@/components/landing/free-vs-paid-section";
-import { HeroSection } from "@/components/landing/hero-section";
-import { PanelConsoleSection } from "@/components/landing/panel-console-section";
-import { TierSelectorSection } from "@/components/landing/tier-selector-section";
+import { VertexHomeLanding } from "@/components/home/VertexHomeLanding";
 import {
   FALLBACK_PAID_PLANS,
   HARDWARE_SPECS,
@@ -58,19 +54,14 @@ const SERVICE_JSON_LD = {
 
 export default function HomePage() {
   return (
-    <div className="bg-[#06070a] text-[#f8fafc]">
-      <HeroSection />
-      <PanelConsoleSection />
-      <TierSelectorSection />
-      <FreeVsPaidSection />
-      <FaqAndCtaSection />
-
+    <>
+      <VertexHomeLanding />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(SERVICE_JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
-    </div>
+    </>
   );
 }

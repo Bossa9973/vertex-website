@@ -1,0 +1,1529 @@
+{
+  "metrics": {
+    "title": "Game Server Hosting - Minecraft, ARK, Rust & 20+ Games | HidenCloud",
+    "scrollHeight": 8575,
+    "scrollWidth": 375,
+    "sections": [
+      {
+        "tag": "nav",
+        "id": null,
+        "aria": "Main navigation",
+        "cls": "flex justify-between mx-auto md:py-7 pt-7 relative",
+        "top": 0,
+        "h": 76,
+        "w": 335
+      },
+      {
+        "tag": "div",
+        "id": null,
+        "aria": null,
+        "cls": "mobile-header-card block md:hidden w-full mb-7",
+        "top": 76,
+        "h": 719,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "Trust indicators",
+        "cls": "md:mt-10 mt-5",
+        "top": 823,
+        "h": 604,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "Plans",
+        "cls": "relative",
+        "top": 1427,
+        "h": 1041,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "game-selector-title",
+        "cls": "",
+        "top": 2508,
+        "h": 508,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "game-detail-title-mobile",
+        "cls": "flex-1 flex flex-col",
+        "top": 2694,
+        "h": 322,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "Extra Features",
+        "cls": "md:mt-20 mt-10",
+        "top": 3056,
+        "h": 616,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "General Informations",
+        "cls": "md:mt-30 mt-10",
+        "top": 3712,
+        "h": 676,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "HidenCloud Trailer",
+        "cls": "relative md:mt-40 mt-10 md:mb-40 mb-15",
+        "top": 4468,
+        "h": 486,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "faq.title",
+        "cls": "relative md:mt-40 mt-20 md:mb-40 mb-20",
+        "top": 5034,
+        "h": 1420,
+        "w": 335
+      },
+      {
+        "tag": "section",
+        "id": null,
+        "aria": "footer-main-title",
+        "cls": "md:px-30",
+        "top": 6534,
+        "h": 338,
+        "w": 335
+      },
+      {
+        "tag": "footer",
+        "id": null,
+        "aria": "Site Footer",
+        "cls": "relative bg-glass border-t-glass py-15",
+        "top": 6872,
+        "h": 1703,
+        "w": 375
+      }
+    ],
+    "imgs": [
+      {
+        "src": "https://www.hidencloud.com/assets/images/logo.webp",
+        "attrSrc": "/assets/images/logo.webp",
+        "alt": "HidenCloud Logo",
+        "w": 1945,
+        "h": 1052
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/logo.webp",
+        "attrSrc": "/assets/images/logo.webp",
+        "alt": "HidenCloud Logo",
+        "w": 1945,
+        "h": 1052
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/flags/us.svg",
+        "attrSrc": "/assets/flags/us.svg",
+        "alt": "EN flag",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/flags/us.svg",
+        "attrSrc": "/assets/flags/us.svg",
+        "alt": "EN flag",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/flags/es.svg",
+        "attrSrc": "/assets/flags/es.svg",
+        "alt": "ES flag",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/flags/fr.svg",
+        "attrSrc": "/assets/flags/fr.svg",
+        "alt": "FR flag",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/flags/es-ct.svg",
+        "attrSrc": "/assets/flags/es-ct.svg",
+        "alt": "CA flag",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/flags/de.svg",
+        "attrSrc": "/assets/flags/de.svg",
+        "alt": "DE flag",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/banners/game-server.png",
+        "attrSrc": "/assets/banners/game-server.png",
+        "alt": "Game Server Banner illustration",
+        "w": 484,
+        "h": 428
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/azure.png",
+        "attrSrc": "/assets/brands/azure.png",
+        "alt": "Azure logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/hetzner.png",
+        "attrSrc": "/assets/brands/hetzner.png",
+        "alt": "Hetzner logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/aws.png",
+        "attrSrc": "/assets/brands/aws.png",
+        "alt": "AWS logo",
+        "w": 84,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/ovh.png",
+        "attrSrc": "/assets/brands/ovh.png",
+        "alt": "Hetzner logo",
+        "w": 96,
+        "h": 96
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/tebex.png",
+        "attrSrc": "/assets/brands/tebex.png",
+        "alt": "tebex logo",
+        "w": 361,
+        "h": 179
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/cloud.png",
+        "attrSrc": "/assets/brands/cloud.png",
+        "alt": "Azure logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/azure.png",
+        "attrSrc": "/assets/brands/azure.png",
+        "alt": "Azure logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/hetzner.png",
+        "attrSrc": "/assets/brands/hetzner.png",
+        "alt": "Hetzner logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/aws.png",
+        "attrSrc": "/assets/brands/aws.png",
+        "alt": "AWS logo",
+        "w": 84,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/ovh.png",
+        "attrSrc": "/assets/brands/ovh.png",
+        "alt": "Hetzner logo",
+        "w": 96,
+        "h": 96
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/tebex.png",
+        "attrSrc": "/assets/brands/tebex.png",
+        "alt": "tebex logo",
+        "w": 361,
+        "h": 179
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/cloud.png",
+        "attrSrc": "/assets/brands/cloud.png",
+        "alt": "Azure logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/banners/game-server.png",
+        "attrSrc": "/assets/banners/game-server.png",
+        "alt": "Game Server Banner",
+        "w": 484,
+        "h": 428
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/azure.png",
+        "attrSrc": "/assets/brands/azure.png",
+        "alt": "Azure logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/hetzner.png",
+        "attrSrc": "/assets/brands/hetzner.png",
+        "alt": "Hetzner logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/aws.png",
+        "attrSrc": "/assets/brands/aws.png",
+        "alt": "AWS logo",
+        "w": 84,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/ovh.png",
+        "attrSrc": "/assets/brands/ovh.png",
+        "alt": "Hetzner logo",
+        "w": 96,
+        "h": 96
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/tebex.png",
+        "attrSrc": "/assets/brands/tebex.png",
+        "alt": "tebex logo",
+        "w": 361,
+        "h": 179
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/cloud.png",
+        "attrSrc": "/assets/brands/cloud.png",
+        "alt": "Azure logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/azure.png",
+        "attrSrc": "/assets/brands/azure.png",
+        "alt": "Azure logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/hetzner.png",
+        "attrSrc": "/assets/brands/hetzner.png",
+        "alt": "Hetzner logo",
+        "w": 174,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/aws.png",
+        "attrSrc": "/assets/brands/aws.png",
+        "alt": "AWS logo",
+        "w": 84,
+        "h": 64
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/ovh.png",
+        "attrSrc": "/assets/brands/ovh.png",
+        "alt": "Hetzner logo",
+        "w": 96,
+        "h": 96
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/tebex.png",
+        "attrSrc": "/assets/brands/tebex.png",
+        "alt": "tebex logo",
+        "w": 361,
+        "h": 179
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/brands/cloud.png",
+        "attrSrc": "/assets/brands/cloud.png",
+        "alt": "Azure logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/lightning.svg",
+        "attrSrc": "/assets/images/lightning.svg",
+        "alt": "Lightning svg",
+        "w": 38,
+        "h": 38
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/performance.svg",
+        "attrSrc": "/assets/images/performance.svg",
+        "alt": "Performance icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ram.svg",
+        "attrSrc": "/assets/images/ram.svg",
+        "alt": "RAM icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/storage.svg",
+        "attrSrc": "/assets/images/storage.svg",
+        "alt": "Storage icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/swap.svg",
+        "attrSrc": "/assets/images/swap.svg",
+        "alt": "SWAP icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/backup.svg",
+        "attrSrc": "/assets/images/backup.svg",
+        "alt": "Backup icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/database.svg",
+        "attrSrc": "/assets/images/database.svg",
+        "alt": "Database icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ports.svg",
+        "attrSrc": "/assets/images/ports.svg",
+        "alt": "Ports icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/fire.svg",
+        "attrSrc": "/assets/images/fire.svg",
+        "alt": "Fire svg",
+        "w": 38,
+        "h": 38
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/performance.svg",
+        "attrSrc": "/assets/images/performance.svg",
+        "alt": "Performance icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ram.svg",
+        "attrSrc": "/assets/images/ram.svg",
+        "alt": "RAM icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/storage.svg",
+        "attrSrc": "/assets/images/storage.svg",
+        "alt": "Storage icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/swap.svg",
+        "attrSrc": "/assets/images/swap.svg",
+        "alt": "SWAP icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/backup.svg",
+        "attrSrc": "/assets/images/backup.svg",
+        "alt": "Backup icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/database.svg",
+        "attrSrc": "/assets/images/database.svg",
+        "alt": "Database icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ports.svg",
+        "attrSrc": "/assets/images/ports.svg",
+        "alt": "Ports icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/star.svg",
+        "attrSrc": "/assets/images/star.svg",
+        "alt": "Star svg",
+        "w": 38,
+        "h": 38
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/performance.svg",
+        "attrSrc": "/assets/images/performance.svg",
+        "alt": "Performance icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ram.svg",
+        "attrSrc": "/assets/images/ram.svg",
+        "alt": "RAM icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/storage.svg",
+        "attrSrc": "/assets/images/storage.svg",
+        "alt": "Storage icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/swap.svg",
+        "attrSrc": "/assets/images/swap.svg",
+        "alt": "SWAP icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/backup.svg",
+        "attrSrc": "/assets/images/backup.svg",
+        "alt": "Backup icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/database.svg",
+        "attrSrc": "/assets/images/database.svg",
+        "alt": "Database icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ports.svg",
+        "attrSrc": "/assets/images/ports.svg",
+        "alt": "Ports icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/lightning.svg",
+        "attrSrc": "/assets/images/lightning.svg",
+        "alt": "Lightning svg",
+        "w": 38,
+        "h": 38
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/performance.svg",
+        "attrSrc": "/assets/images/performance.svg",
+        "alt": "Performance icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ram.svg",
+        "attrSrc": "/assets/images/ram.svg",
+        "alt": "RAM icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/storage.svg",
+        "attrSrc": "/assets/images/storage.svg",
+        "alt": "Storage icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/swap.svg",
+        "attrSrc": "/assets/images/swap.svg",
+        "alt": "SWAP icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/backup.svg",
+        "attrSrc": "/assets/images/backup.svg",
+        "alt": "Backup icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/database.svg",
+        "attrSrc": "/assets/images/database.svg",
+        "alt": "Database icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ports.svg",
+        "attrSrc": "/assets/images/ports.svg",
+        "alt": "Ports icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/fire.svg",
+        "attrSrc": "/assets/images/fire.svg",
+        "alt": "Fire svg",
+        "w": 38,
+        "h": 38
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/performance.svg",
+        "attrSrc": "/assets/images/performance.svg",
+        "alt": "Performance icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ram.svg",
+        "attrSrc": "/assets/images/ram.svg",
+        "alt": "RAM icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/storage.svg",
+        "attrSrc": "/assets/images/storage.svg",
+        "alt": "Storage icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/swap.svg",
+        "attrSrc": "/assets/images/swap.svg",
+        "alt": "SWAP icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/backup.svg",
+        "attrSrc": "/assets/images/backup.svg",
+        "alt": "Backup icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/database.svg",
+        "attrSrc": "/assets/images/database.svg",
+        "alt": "Database icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ports.svg",
+        "attrSrc": "/assets/images/ports.svg",
+        "alt": "Ports icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/star.svg",
+        "attrSrc": "/assets/images/star.svg",
+        "alt": "Star svg",
+        "w": 38,
+        "h": 38
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/performance.svg",
+        "attrSrc": "/assets/images/performance.svg",
+        "alt": "Performance icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/cpu.svg",
+        "attrSrc": "/assets/images/cpu.svg",
+        "alt": "CPU icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ram.svg",
+        "attrSrc": "/assets/images/ram.svg",
+        "alt": "RAM icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/storage.svg",
+        "attrSrc": "/assets/images/storage.svg",
+        "alt": "Storage icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/swap.svg",
+        "attrSrc": "/assets/images/swap.svg",
+        "alt": "SWAP icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/backup.svg",
+        "attrSrc": "/assets/images/backup.svg",
+        "alt": "Backup icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/database.svg",
+        "attrSrc": "/assets/images/database.svg",
+        "alt": "Database icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/ports.svg",
+        "attrSrc": "/assets/images/ports.svg",
+        "alt": "Ports icon",
+        "w": 21,
+        "h": 21
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/cs2.png",
+        "attrSrc": "/assets/games/cs2.png",
+        "alt": "Counter-Strike 2 logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/ark-asa.png",
+        "attrSrc": "/assets/games/ark-asa.png",
+        "alt": "ARK logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/rust.png",
+        "attrSrc": "/assets/games/rust.png",
+        "alt": "Rust logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/palworld.png",
+        "attrSrc": "/assets/games/palworld.png",
+        "alt": "Palworld logo",
+        "w": 168,
+        "h": 168
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/ark.png",
+        "attrSrc": "/assets/games/ark.png",
+        "alt": "ARK logo",
+        "w": 107,
+        "h": 107
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/dayz.png",
+        "attrSrc": "/assets/games/dayz.png",
+        "alt": "DayZ logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/valheim.png",
+        "attrSrc": "/assets/games/valheim.png",
+        "alt": "Valheim logo",
+        "w": 145,
+        "h": 145
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/terraria.png",
+        "attrSrc": "/assets/games/terraria.png",
+        "alt": "Terraria logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/sons-of-the-forest.png",
+        "attrSrc": "/assets/games/sons-of-the-forest.png",
+        "alt": "Sons of The Forest logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/theforest.png",
+        "attrSrc": "/assets/games/theforest.png",
+        "alt": "The Forest logo",
+        "w": 196,
+        "h": 196
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/enshrouded.png",
+        "attrSrc": "/assets/games/enshrouded.png",
+        "alt": "Enshrouded logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/v-rising.png",
+        "attrSrc": "/assets/games/v-rising.png",
+        "alt": "V Rising logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/7daystodie.png",
+        "attrSrc": "/assets/games/7daystodie.png",
+        "alt": "7 Days To Die logo",
+        "w": 96,
+        "h": 96
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/squad.png",
+        "attrSrc": "/assets/games/squad.png",
+        "alt": "Squad logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/arma-reforger.png",
+        "attrSrc": "/assets/games/arma-reforger.png",
+        "alt": "ARMA Reforger logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/conan-exiles.png",
+        "attrSrc": "/assets/games/conan-exiles.png",
+        "alt": "Conan Exiles logo",
+        "w": 509,
+        "h": 501
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/fivem.png",
+        "attrSrc": "/assets/games/fivem.png",
+        "alt": "FiveM logo",
+        "w": 90,
+        "h": 90
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/garrysmod.png",
+        "attrSrc": "/assets/games/garrysmod.png",
+        "alt": "Garry's Mod logo",
+        "w": 84,
+        "h": 84
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/tf2.png",
+        "attrSrc": "/assets/games/tf2.png",
+        "alt": "Team Fortress 2 logo",
+        "w": 88,
+        "h": 88
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/mordhau.png",
+        "attrSrc": "/assets/games/mordhau.png",
+        "alt": "Mordhau logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/beam-mp.png",
+        "attrSrc": "/assets/games/beam-mp.png",
+        "alt": "BeamMP logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/bannerlord.png",
+        "attrSrc": "/assets/games/bannerlord.png",
+        "alt": "Mount and Blade II logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/dont-starve-together.png",
+        "attrSrc": "/assets/games/dont-starve-together.png",
+        "alt": "Don't Starve Together logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/core-keeper.png",
+        "attrSrc": "/assets/games/core-keeper.png",
+        "alt": "Core Keeper logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/soulmask.png",
+        "attrSrc": "/assets/games/soulmask.png",
+        "alt": "Soulmask logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/foundry.png",
+        "attrSrc": "/assets/games/foundry.png",
+        "alt": "Foundry logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/path-of-titans.png",
+        "attrSrc": "/assets/games/path-of-titans.png",
+        "alt": "Path of Titans logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/multi-theft-auto.png",
+        "attrSrc": "/assets/games/multi-theft-auto.png",
+        "alt": "Multi Theft Auto logo",
+        "w": 225,
+        "h": 225
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/assetto-corsa.png",
+        "attrSrc": "/assets/games/assetto-corsa.png",
+        "alt": "Assetto Corsa logo",
+        "w": 512,
+        "h": 439
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/space-engineers.png",
+        "attrSrc": "/assets/games/space-engineers.png",
+        "alt": "Space Engineers logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/amongus.png",
+        "attrSrc": "/assets/games/amongus.png",
+        "alt": "Among Us logo",
+        "w": 84,
+        "h": 84
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/satisfactory.png",
+        "attrSrc": "/assets/games/satisfactory.png",
+        "alt": "Satisfactory logo",
+        "w": 104,
+        "h": 104
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/vintage-story.png",
+        "attrSrc": "/assets/games/vintage-story.png",
+        "alt": "Vintage Story logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/scpsl.png",
+        "attrSrc": "/assets/games/scpsl.png",
+        "alt": "SCP logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/factorio.png",
+        "attrSrc": "/assets/games/factorio.png",
+        "alt": "Factorio logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/hytale.png",
+        "attrSrc": "/assets/games/hytale.png",
+        "alt": "Hytale logo",
+        "w": 415,
+        "h": 240
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/unturned.png",
+        "attrSrc": "/assets/games/unturned.png",
+        "alt": "Unturned logo",
+        "w": 74,
+        "h": 74
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/insurgency.webp",
+        "attrSrc": "/assets/games/insurgency.webp",
+        "alt": "Insurgency logo",
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/sourcengine.png",
+        "attrSrc": "/assets/games/sourcengine.png",
+        "alt": "Custom Source Engine Game logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/csgo.png",
+        "attrSrc": "/assets/games/csgo.png",
+        "alt": "Counter-Strike logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/cs2.png",
+        "attrSrc": "/assets/games/cs2.png",
+        "alt": "Counter-Strike 2 logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/ark-asa.png",
+        "attrSrc": "/assets/games/ark-asa.png",
+        "alt": "ARK logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/rust.png",
+        "attrSrc": "/assets/games/rust.png",
+        "alt": "Rust logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/palworld.png",
+        "attrSrc": "/assets/games/palworld.png",
+        "alt": "Palworld logo",
+        "w": 168,
+        "h": 168
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/ark.png",
+        "attrSrc": "/assets/games/ark.png",
+        "alt": "ARK logo",
+        "w": 107,
+        "h": 107
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/dayz.png",
+        "attrSrc": "/assets/games/dayz.png",
+        "alt": "DayZ logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/valheim.png",
+        "attrSrc": "/assets/games/valheim.png",
+        "alt": "Valheim logo",
+        "w": 145,
+        "h": 145
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/terraria.png",
+        "attrSrc": "/assets/games/terraria.png",
+        "alt": "Terraria logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/sons-of-the-forest.png",
+        "attrSrc": "/assets/games/sons-of-the-forest.png",
+        "alt": "Sons of The Forest logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/theforest.png",
+        "attrSrc": "/assets/games/theforest.png",
+        "alt": "The Forest logo",
+        "w": 196,
+        "h": 196
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/enshrouded.png",
+        "attrSrc": "/assets/games/enshrouded.png",
+        "alt": "Enshrouded logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/v-rising.png",
+        "attrSrc": "/assets/games/v-rising.png",
+        "alt": "V Rising logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/7daystodie.png",
+        "attrSrc": "/assets/games/7daystodie.png",
+        "alt": "7 Days To Die logo",
+        "w": 96,
+        "h": 96
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/squad.png",
+        "attrSrc": "/assets/games/squad.png",
+        "alt": "Squad logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/arma-reforger.png",
+        "attrSrc": "/assets/games/arma-reforger.png",
+        "alt": "ARMA Reforger logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/conan-exiles.png",
+        "attrSrc": "/assets/games/conan-exiles.png",
+        "alt": "Conan Exiles logo",
+        "w": 509,
+        "h": 501
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/fivem.png",
+        "attrSrc": "/assets/games/fivem.png",
+        "alt": "FiveM logo",
+        "w": 90,
+        "h": 90
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/garrysmod.png",
+        "attrSrc": "/assets/games/garrysmod.png",
+        "alt": "Garry's Mod logo",
+        "w": 84,
+        "h": 84
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/tf2.png",
+        "attrSrc": "/assets/games/tf2.png",
+        "alt": "Team Fortress 2 logo",
+        "w": 88,
+        "h": 88
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/mordhau.png",
+        "attrSrc": "/assets/games/mordhau.png",
+        "alt": "Mordhau logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/beam-mp.png",
+        "attrSrc": "/assets/games/beam-mp.png",
+        "alt": "BeamMP logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/bannerlord.png",
+        "attrSrc": "/assets/games/bannerlord.png",
+        "alt": "Mount and Blade II logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/dont-starve-together.png",
+        "attrSrc": "/assets/games/dont-starve-together.png",
+        "alt": "Don't Starve Together logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/core-keeper.png",
+        "attrSrc": "/assets/games/core-keeper.png",
+        "alt": "Core Keeper logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/soulmask.png",
+        "attrSrc": "/assets/games/soulmask.png",
+        "alt": "Soulmask logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/foundry.png",
+        "attrSrc": "/assets/games/foundry.png",
+        "alt": "Foundry logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/path-of-titans.png",
+        "attrSrc": "/assets/games/path-of-titans.png",
+        "alt": "Path of Titans logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/multi-theft-auto.png",
+        "attrSrc": "/assets/games/multi-theft-auto.png",
+        "alt": "Multi Theft Auto logo",
+        "w": 225,
+        "h": 225
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/assetto-corsa.png",
+        "attrSrc": "/assets/games/assetto-corsa.png",
+        "alt": "Assetto Corsa logo",
+        "w": 512,
+        "h": 439
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/space-engineers.png",
+        "attrSrc": "/assets/games/space-engineers.png",
+        "alt": "Space Engineers logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/amongus.png",
+        "attrSrc": "/assets/games/amongus.png",
+        "alt": "Among Us logo",
+        "w": 84,
+        "h": 84
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/satisfactory.png",
+        "attrSrc": "/assets/games/satisfactory.png",
+        "alt": "Satisfactory logo",
+        "w": 104,
+        "h": 104
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/vintage-story.png",
+        "attrSrc": "/assets/games/vintage-story.png",
+        "alt": "Vintage Story logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/scpsl.png",
+        "attrSrc": "/assets/games/scpsl.png",
+        "alt": "SCP logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/factorio.png",
+        "attrSrc": "/assets/games/factorio.png",
+        "alt": "Factorio logo",
+        "w": 256,
+        "h": 256
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/hytale.png",
+        "attrSrc": "/assets/games/hytale.png",
+        "alt": "Hytale logo",
+        "w": 415,
+        "h": 240
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/unturned.png",
+        "attrSrc": "/assets/games/unturned.png",
+        "alt": "Unturned logo",
+        "w": 74,
+        "h": 74
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/insurgency.webp",
+        "attrSrc": "/assets/games/insurgency.webp",
+        "alt": "Insurgency logo",
+        "w": 1024,
+        "h": 1024
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/sourcengine.png",
+        "attrSrc": "/assets/games/sourcengine.png",
+        "alt": "Custom Source Engine Game logo",
+        "w": 144,
+        "h": 144
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/csgo.png",
+        "attrSrc": "/assets/games/csgo.png",
+        "alt": "Counter-Strike logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/games/minecraft.png",
+        "attrSrc": "/assets/games/minecraft.png",
+        "alt": "Minecraft logo",
+        "w": 102,
+        "h": 102
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/logo.webp",
+        "attrSrc": "/assets/images/logo.webp",
+        "alt": "HidenCloud Trailer Thumbnail",
+        "w": 1945,
+        "h": 1052
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/panel.png",
+        "attrSrc": "/assets/images/panel.png",
+        "alt": "Screenshot of HidenCloud server management panel",
+        "w": 1920,
+        "h": 928
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/images/logo.webp",
+        "attrSrc": "/assets/images/logo.webp",
+        "alt": "HidenCloud Logo",
+        "w": 1945,
+        "h": 1052
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/socials/youtube.png",
+        "attrSrc": "/assets/socials/youtube.png",
+        "alt": "Youtube logo",
+        "w": 640,
+        "h": 443
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/socials/instagram.png",
+        "attrSrc": "/assets/socials/instagram.png",
+        "alt": "Instagram logo",
+        "w": 5001,
+        "h": 5001
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/socials/x.jpg",
+        "attrSrc": "/assets/socials/x.jpg",
+        "alt": "X (Twitter) logo",
+        "w": 1600,
+        "h": 1600
+      },
+      {
+        "src": "https://www.hidencloud.com/assets/socials/tiktok.png",
+        "attrSrc": "/assets/socials/tiktok.png",
+        "alt": "Tiktok logo",
+        "w": 1016,
+        "h": 1012
+      }
+    ]
+  },
+  "assetUrls": [
+    "https://www.hidencloud.com/assets/flags/es.svg",
+    "https://www.hidencloud.com/assets/flags/us.svg",
+    "https://www.hidencloud.com/assets/images/logo.webp",
+    "https://www.hidencloud.com/assets/flags/fr.svg",
+    "https://www.hidencloud.com/assets/flags/de.svg",
+    "https://www.hidencloud.com/assets/banners/game-server.png",
+    "https://www.hidencloud.com/assets/flags/es-ct.svg",
+    "https://www.hidencloud.com/assets/brands/azure.png",
+    "https://www.hidencloud.com/assets/brands/aws.png",
+    "https://www.hidencloud.com/assets/brands/hetzner.png",
+    "https://www.hidencloud.com/assets/brands/ovh.png",
+    "https://www.hidencloud.com/assets/brands/cloud.png",
+    "https://www.hidencloud.com/assets/images/lightning.svg",
+    "https://www.hidencloud.com/assets/images/performance.svg",
+    "https://www.hidencloud.com/assets/images/cpu.svg",
+    "https://www.hidencloud.com/assets/images/storage.svg",
+    "https://www.hidencloud.com/assets/images/swap.svg",
+    "https://www.hidencloud.com/assets/images/ram.svg",
+    "https://www.hidencloud.com/assets/images/database.svg",
+    "https://www.hidencloud.com/assets/images/ports.svg",
+    "https://www.hidencloud.com/assets/images/backup.svg",
+    "https://www.hidencloud.com/assets/images/star.svg",
+    "https://www.hidencloud.com/assets/games/cs2.png",
+    "https://www.hidencloud.com/assets/games/ark-asa.png",
+    "https://www.hidencloud.com/assets/games/minecraft.png",
+    "https://www.hidencloud.com/assets/games/rust.png",
+    "https://www.hidencloud.com/assets/games/palworld.png",
+    "https://www.hidencloud.com/assets/images/fire.svg",
+    "https://www.hidencloud.com/assets/games/dayz.png",
+    "https://www.hidencloud.com/assets/games/ark.png",
+    "https://www.hidencloud.com/assets/games/valheim.png",
+    "https://www.hidencloud.com/assets/games/terraria.png",
+    "https://www.hidencloud.com/assets/games/theforest.png",
+    "https://www.hidencloud.com/assets/games/sons-of-the-forest.png",
+    "https://www.hidencloud.com/assets/games/enshrouded.png",
+    "https://www.hidencloud.com/assets/games/v-rising.png",
+    "https://www.hidencloud.com/assets/games/squad.png",
+    "https://www.hidencloud.com/assets/games/7daystodie.png",
+    "https://www.hidencloud.com/assets/games/arma-reforger.png",
+    "https://www.hidencloud.com/assets/games/conan-exiles.png",
+    "https://www.hidencloud.com/assets/games/fivem.png",
+    "https://www.hidencloud.com/assets/games/garrysmod.png",
+    "https://www.hidencloud.com/assets/games/tf2.png",
+    "https://www.hidencloud.com/assets/brands/tebex.png",
+    "https://www.hidencloud.com/assets/games/mordhau.png",
+    "https://www.hidencloud.com/assets/games/beam-mp.png",
+    "https://www.hidencloud.com/assets/games/bannerlord.png",
+    "https://www.hidencloud.com/assets/games/dont-starve-together.png",
+    "https://www.hidencloud.com/assets/games/core-keeper.png",
+    "https://www.hidencloud.com/assets/games/foundry.png",
+    "https://www.hidencloud.com/assets/games/soulmask.png",
+    "https://www.hidencloud.com/assets/games/path-of-titans.png",
+    "https://www.hidencloud.com/assets/games/multi-theft-auto.png",
+    "https://www.hidencloud.com/assets/games/amongus.png",
+    "https://www.hidencloud.com/assets/games/space-engineers.png",
+    "https://www.hidencloud.com/assets/games/assetto-corsa.png",
+    "https://www.hidencloud.com/assets/games/satisfactory.png",
+    "https://www.hidencloud.com/assets/games/vintage-story.png",
+    "https://www.hidencloud.com/assets/games/scpsl.png",
+    "https://www.hidencloud.com/assets/games/unturned.png",
+    "https://www.hidencloud.com/assets/games/hytale.png",
+    "https://www.hidencloud.com/assets/games/factorio.png",
+    "https://www.hidencloud.com/assets/games/insurgency.webp",
+    "https://www.hidencloud.com/assets/images/panel.png",
+    "https://www.hidencloud.com/assets/games/csgo.png",
+    "https://www.hidencloud.com/assets/games/sourcengine.png",
+    "https://www.google.bg/ads/ga-audiences?v=1&t=sr&slf_rd=1&_r=4&ngs=1&ibt=1&tid=G-W7JJ5G9D4Z&cid=624107047.1796123997&gtm=45je6bh1v9196826297za208zd9196826297xf1&rcb=19&aip=1&dma=1&dma_cps=a&gcs=G1--&gcd=13l3l3R2l5l1&npa=1&frm=0&tag_exp=115616985~115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034&z=474416807",
+    "https://www.hidencloud.com/assets/socials/youtube.png",
+    "https://www.hidencloud.com/assets/socials/tiktok.png",
+    "https://www.hidencloud.com/assets/socials/x.jpg",
+    "https://www.hidencloud.com/assets/socials/instagram.png"
+  ]
+}

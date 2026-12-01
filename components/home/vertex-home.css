@@ -1,0 +1,329 @@
+/* Clean Vertex Nodes Homepage Styles — HidenCloud Frosted Bento + Weirdhost Editorial Rhythm */
+
+.vh-root {
+  --vh-bg: #07080d;
+  --vh-glass: rgba(37, 99, 235, 0.065);
+  --vh-glass-neutral: rgba(255, 255, 255, 0.035);
+  --vh-glass-dark: rgb(11, 13, 22);
+  --vh-border: rgba(147, 197, 253, 0.2);
+  --vh-border-soft: rgba(255, 255, 255, 0.1);
+  --vh-blue-1: #2563eb;
+  --vh-blue-2: #60a5fa;
+  --vh-btn: linear-gradient(100deg, #2563eb 0%, #1d4ed8 100%);
+  --vh-btn-glow:
+    0 0 0 1px rgba(147, 197, 253, 0.35),
+    0 12px 32px -10px rgba(37, 99, 235, 0.85);
+  --vh-light: #f7f7f7;
+  --vh-light-2: #ececec;
+  --vh-ink: #141414;
+  --vh-ink-2: #4a4a4a;
+  --vh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--vh-bg);
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+/* Soft HidenCloud-style ambient top glow (recolored strictly to clean cobalt blue) */
+.vh-root .vh-top-canvas {
+  background-color: var(--vh-bg);
+  background-image:
+    radial-gradient(
+      1100px 620px at 50% -140px,
+      rgba(37, 99, 235, 0.28),
+      rgba(37, 99, 235, 0) 70%
+    ),
+    radial-gradient(
+      820px 640px at 105% 24%,
+      rgba(96, 165, 250, 0.08),
+      rgba(96, 165, 250, 0) 70%
+    ),
+    radial-gradient(
+      820px 640px at -6% 48%,
+      rgba(37, 99, 235, 0.09),
+      rgba(37, 99, 235, 0) 70%
+    );
+  background-repeat: no-repeat;
+}
+
+/* ── Adaptive Clean Navbar (HidenCloud simplicity + Weirdhost on-light switch) ── */
+.vh-root .vh-hd {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  color: #ffffff;
+  transition:
+    background-color 0.25s ease-out,
+    border-color 0.25s ease-out,
+    color 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.vh-root .vh-hd.is-solid {
+  background: rgba(7, 8, 13, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.vh-root .vh-hd.on-light {
+  color: var(--vh-ink);
+}
+
+.vh-root .vh-hd.on-light.is-solid {
+  background: rgba(247, 247, 247, 0.92);
+  border-bottom-color: rgba(20, 20, 20, 0.1);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.12);
+}
+
+/* ── HidenCloud Frosted Glass & Cobalt Text Tokens ── */
+.vh-root .vh-text-accent {
+  background: linear-gradient(90deg, #60a5fa 0%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.vh-root .vh-glass {
+  background-color: var(--vh-glass);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--vh-border);
+}
+
+.vh-root .vh-glass-featured {
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.26) 0%,
+    rgba(23, 37, 84, 0.42) 100%
+  );
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  box-shadow:
+    0 0 0 1px rgba(147, 197, 253, 0.22),
+    0 36px 90px -32px rgba(37, 99, 235, 0.72);
+}
+
+.vh-root .vh-glass-card {
+  background-color: var(--vh-glass);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--vh-border);
+  box-shadow:
+    0 0 0 1px rgba(147, 197, 253, 0.08),
+    0 36px 84px -44px rgba(37, 99, 235, 0.55);
+}
+
+.vh-root .vh-rounded {
+  border-radius: 21px;
+}
+
+.vh-root .vh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--vh-btn);
+  box-shadow:
+    inset 0 1px 0 rgba(191, 219, 254, 0.45),
+    var(--vh-btn-glow);
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.2s var(--vh-ease);
+}
+
+.vh-root .vh-btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(191, 219, 254, 0.6),
+    0 0 0 1px rgba(147, 197, 253, 0.55),
+    0 14px 40px -8px rgba(37, 99, 235, 0.95);
+  transform: translateY(-1px);
+}
+
+.vh-root .vh-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  font-weight: 700;
+  color: #090a0f;
+  background: #ffffff;
+  box-shadow: 0 2px 32px 6px rgba(255, 255, 255, 0.2);
+  transition:
+    transform 0.22s var(--vh-ease),
+    box-shadow 0.22s ease;
+}
+
+.vh-root .vh-btn-white:hover {
+  transform: scale(1.015);
+  box-shadow: 0 4px 24px 2px rgba(255, 255, 255, 0.12);
+}
+
+/* ── 1:1 HidenCloud Notched SVG Bento Cutout ── */
+.vh-root .vh-bento-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 723;
+  overflow: hidden;
+}
+
+.vh-root .vh-shape-background {
+  position: absolute;
+  inset: 0;
+  background-color: var(--vh-glass);
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: top center;
+  z-index: 1;
+}
+
+.vh-root .vh-shape-bg1 {
+  mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1262.91 683.5' xmlns='http://www.w3.org/2000/svg'><path d='m748.47,429.49h409c24.76,0,44.84,16.67,44.84,37.23v137.12c0,20.56-20.07,37.23-44.84,37.23h-409c-24.76,0-44.84-16.67-44.84-37.23v-137.12c0-20.56,20.07-37.23,44.84-37.23Z'/></svg>");
+}
+
+.vh-root .vh-shape-bg2 {
+  mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1262.91 683.5' xmlns='http://www.w3.org/2000/svg'><path d='M115.8,579.5H45.3c-24.8,0-44.8-18.8-44.8-42c0,0,0-495,0-495c0-23.2,20.1-42,44.8-42h305.3c16.4,0,31.5,8.4,39.4,21.9l19.4,33.3c7.9,13.5,23,21.9,39.4,21.9h769c24.8,0,44.8,18.8,44.8,42v330.5c0,23.2-20.1,42-44.8,42H686.1c-24.8,0-44.8,18.8-44.8,42v3.3c0,23.2-20.1,42-44.8,42H466.9H115.8z'/></svg>");
+}
+
+.vh-root .vh-shape-blur {
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.vh-root .vh-shape-stroke {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vh-root .vh-shape-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.vh-root .vh-bento-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  border-radius: 14px;
+  padding: 9px 13px;
+  background-color: var(--vh-glass);
+  border: 1px solid var(--vh-border);
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.vh-root .vh-bento-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 0%;
+  height: 3px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+  transition: all 0.3s ease;
+}
+
+.vh-root .vh-bento-tab.active,
+.vh-root .vh-bento-tab:hover {
+  color: #ffffff;
+}
+
+.vh-root .vh-bento-tab.active::after,
+.vh-root .vh-bento-tab:hover::after {
+  box-shadow: 0 -6px 18px 4px rgba(37, 99, 235, 0.35);
+  width: 60%;
+}
+
+/* Marquee */
+@keyframes vh-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.vh-root .vh-brands-track {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: max-content;
+  animation: vh-marquee 22s linear infinite;
+}
+
+/* ── Weirdhost Dark ↔ Light Editorial Transition Bridges ── */
+.vh-root .vh-fade {
+  height: 120px;
+}
+
+.vh-root .vh-fade--to-light {
+  background: linear-gradient(
+    180deg,
+    var(--vh-bg) 0%,
+    #252932 35%,
+    #9ca3af 72%,
+    var(--vh-light) 100%
+  );
+}
+
+.vh-root .vh-fade--to-dark {
+  background: linear-gradient(
+    180deg,
+    var(--vh-light-2) 0%,
+    #9ca3af 28%,
+    #252932 66%,
+    var(--vh-bg) 100%
+  );
+}
+
+.vh-root .on-light {
+  background-color: var(--vh-light);
+  color: var(--vh-ink);
+}
+
+.vh-root .on-light-alt {
+  background-color: var(--vh-light-2);
+  color: var(--vh-ink);
+}
+
+/* Gentle floating motion for hero 3D mascot */
+@keyframes vh-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.vh-root .vh-float {
+  animation: vh-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vh-root .vh-brands-track,
+  .vh-root .vh-float {
+    animation: none;
+  }
+}
