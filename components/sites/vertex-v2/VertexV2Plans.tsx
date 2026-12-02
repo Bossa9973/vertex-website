@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import NumberFlow from "@number-flow/react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { BoltMark } from "@/components/vertex-logo";
 import { useVertexCatalog } from "@/lib/catalog-client";
 import { formatBolts, formatRamGb } from "@/lib/utils";
 import {
@@ -17,6 +18,9 @@ import {
 import {
   BrandIcon,
   FluidPillTabs,
+  FreeLimitsStrip,
+  LiveSourceLabel,
+  usePrefersReducedMotion,
   type BrandSlug,
 } from "./VertexWebGLPrimitives";
 import { useVertexV2Modal } from "./VertexV2Shell";
@@ -34,7 +38,8 @@ function distroSlug(name: string): BrandSlug {
 
 export function VertexV2Plans() {
   const { openSalesModal } = useVertexV2Modal();
-  const { data } = useVertexCatalog();
+  const { data, source } = useVertexCatalog();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [track, setTrack] = useState<"free" | "paid">("free");
   const [targetPlanId, setTargetPlanId] = useState<number>(5);
@@ -125,11 +130,14 @@ export function VertexV2Plans() {
       <section id="tiers" className="border-b border-[rgba(255,255,255,0.08)] scroll-mt-24">
         <div className="p-6 md:p-10 border-b border-[rgba(255,255,255,0.08)] flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="eyebrow-tag">CATALOG MATRIX</span>
+            <div className="flex flex-wrap items-center gap-4 mb-2">
+              <span className="vx-eyebrow !mb-0">CATALOG MATRIX</span>
+              <LiveSourceLabel source={source} />
+            </div>
             <h2 className="vx-heading-gradient vx-h2">
               {track === "free"
-                ? "10 Free BOLTs KVM Tiers"
-                : "4 Paid Dedicated IPv4 Tiers"}
+                ? `${freePlans.length} Free BOLTs KVM Tiers`
+                : `${paidPlans.length} Paid Dedicated IPv4 Tiers`}
             </h2>
           </div>
 
@@ -166,8 +174,11 @@ export function VertexV2Plans() {
                     </td>
                     <td className="vx-mono text-[#E4E4E7]">{plan.cpu} vCPU</td>
                     <td className="vx-mono text-[#E4E4E7]">{plan.disk_gb} GB</td>
-                    <td className="vx-mono text-[#E4E4E7]">
-                      {formatBolts(plan.bolts)}
+                    <td className="vx-mono text-[#F59E0B]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <BoltMark className="w-3.5 h-3.5 text-[#F59E0B]" />
+                        {formatBolts(plan.bolts)}
+                      </span>
                     </td>
                     <td className="text-[13px] text-[#A1A1AA]">
                       Zero-IPv4 NAT + Tunnel
@@ -234,6 +245,7 @@ export function VertexV2Plans() {
             ))}
           </div>
         )}
+        <FreeLimitsStrip mode={track} className="border-x-0 border-b-0" />
       </section>
 
       {/* Interactive BOLTs Calculator */}
@@ -341,22 +353,29 @@ export function VertexV2Plans() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-[1px] bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.08)]">
-              <div className="bg-[#060607] p-4">
+            <div className="vx-hairline-grid grid-cols-2 border border-[rgba(255,255,255,0.08)]">
+              <div className="vx-cell vx-cell--canvas p-4">
                 <div className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#71717A] mb-1">
                   REQUIRED FOR {formatRamGb(targetPlan.ram_mb)}
                 </div>
-                <div className="vx-mono text-[24px] font-semibold text-[#F4F4F5]">
-                  <NumberFlow value={targetPlan.bolts} />
-                  <span className="text-[12px] text-[#A1A1AA] ml-1">BOLTs</span>
+                <div className="vx-mono text-[24px] font-semibold text-[#F59E0B] inline-flex items-center gap-1.5">
+                  <BoltMark className="w-4 h-4 text-[#F59E0B]" />
+                  <NumberFlow
+                    animated={!prefersReducedMotion}
+                    value={targetPlan.bolts}
+                  />
+                  <span className="text-[12px] text-[#A1A1AA] ml-0.5">BOLTs</span>
                 </div>
               </div>
-              <div className="bg-[#060607] p-4">
+              <div className="vx-cell vx-cell--canvas p-4">
                 <div className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#71717A] mb-1">
                   INVITES NEEDED
                 </div>
                 <div className="vx-mono text-[24px] font-semibold text-[#E4E4E7]">
-                  <NumberFlow value={invitesNeeded} />
+                  <NumberFlow
+                    animated={!prefersReducedMotion}
+                    value={invitesNeeded}
+                  />
                   <span className="text-[12px] text-[#A1A1AA] ml-1">invites</span>
                 </div>
               </div>
@@ -374,16 +393,15 @@ export function VertexV2Plans() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[rgba(255,255,255,0.08)]">
+        <div className="vx-hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {templates.map((tpl) => (
-            <div key={tpl.uuid} className="bg-[#060607] p-4 flex items-center gap-3">
-              <span className="w-8 h-8 rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
-                <BrandIcon
-                  slug={distroSlug(tpl.name)}
-                  alt={tpl.name}
-                  className="w-4 h-4"
-                />
-              </span>
+            <div key={tpl.uuid} className="vx-cell vx-cell--canvas p-4 flex items-center gap-3">
+              <BrandIcon
+                slug={distroSlug(tpl.name)}
+                alt={tpl.name}
+                monochrome
+                className="w-4 h-4 opacity-85"
+              />
               <div className="min-w-0">
                 <div className="text-[13.5px] font-medium text-[#F4F4F5] truncate">
                   {tpl.name}

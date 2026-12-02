@@ -7,6 +7,7 @@ import { FALLBACK_TEMPLATES, HARDWARE_SPECS } from "@/lib/vertex-data";
 import {
   BrandIcon,
   IsoLocationBadge,
+  LiveSourceLabel,
   SegmentedMeter,
   type BrandSlug,
 } from "./VertexWebGLPrimitives";
@@ -34,22 +35,28 @@ export function VertexV2Status() {
   const templates =
     data.templates.length > 0 ? data.templates : FALLBACK_TEMPLATES;
   const operational = nodes.filter((n) => n.status === "operational").length;
+  const isoList = nodes.map((n) => resolveNodeIsoCode(n));
 
   return (
     <>
       <section className="p-6 md:p-10 border-b border-[rgba(255,255,255,0.08)]">
         <div className="max-w-[720px]">
           <div className="inline-flex items-center gap-2 vx-mono text-[11px] uppercase tracking-[0.12em] text-[#E4E4E7] mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-            {operational}/{nodes.length} RYZEN 9 NODES ONLINE
+            {source === "live" ? (
+              <>
+                <span className="vx-status-dot" aria-hidden="true" />
+                <span>
+                  {operational}/{nodes.length} NODES ONLINE
+                </span>
+              </>
+            ) : (
+              <span className="text-[#A1A1AA]">FALLBACK SNAPSHOT</span>
+            )}
           </div>
           <h1 className="vx-heading-hero vx-h1 mb-4">Infrastructure Status</h1>
           <p className="text-[15.5px] text-[#A1A1AA] leading-relaxed mb-7">
-            Public sanitized telemetry across our bare-metal{" "}
-            {HARDWARE_SPECS.cpuModel} {HARDWARE_SPECS.hypervisor} fleet in{" "}
-            <span className="vx-mono text-[#E4E4E7]">DE-FRA-01</span>,{" "}
-            <span className="vx-mono text-[#E4E4E7]">US-NYC-01</span>, and{" "}
-            <span className="vx-mono text-[#E4E4E7]">IN-BOM-01</span>.
+            Public telemetry across bare-metal {HARDWARE_SPECS.cpuModel}{" "}
+            {HARDWARE_SPECS.hypervisor} nodes ({isoList.join(", ")}).
           </p>
 
           <div className="inline-flex flex-wrap items-center gap-4">
@@ -62,37 +69,34 @@ export function VertexV2Status() {
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
               {loading ? "Refreshing..." : "Refresh telemetry"}
             </button>
-            <span className="vx-mono text-[11.5px] uppercase tracking-[0.08em] text-[#71717A]">
-              SOURCE: {source === "live" ? "LIVE /API/CATALOG" : "FALLBACK SNAPSHOT"}
-            </span>
+            <LiveSourceLabel source={source} />
           </div>
         </div>
       </section>
 
       <section className="border-b border-[rgba(255,255,255,0.08)]">
-        <div className="px-6 py-4 border-b border-[rgba(255,255,255,0.08)]">
-          <span className="eyebrow-tag !mb-0">REGIONAL BARE-METAL NODES</span>
+        <div className="px-6 py-4 border-b border-[rgba(255,255,255,0.08)] flex flex-wrap items-center justify-between gap-2">
+          <span className="vx-eyebrow !mb-0">REGIONAL BARE-METAL NODES</span>
+          <LiveSourceLabel source={source} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[rgba(255,255,255,0.08)]">
+        <div className="vx-hairline-grid grid-cols-1 md:grid-cols-3">
           {nodes.map((node) => {
-            const ramPct = Math.round(node.memory_utilization_pct ?? 62);
-            const diskPct = Math.round(node.disk_utilization_pct ?? 51);
+            const ramPct = Math.round(node.memory_utilization_pct ?? 0);
+            const diskPct = Math.round(node.disk_utilization_pct ?? 0);
             const inStock = node.in_stock;
             const iso = resolveNodeIsoCode(node);
             const region = resolveNodeRegionLabel(node);
 
             return (
-              <div key={node.id} className="bg-[#0B0B0D] p-6 space-y-5">
+              <div key={node.id} className="vx-cell p-6 space-y-5">
                 <div className="flex items-center justify-between">
                   <IsoLocationBadge code={iso} />
                   <span className="inline-flex items-center gap-1.5 vx-mono text-[11px] uppercase tracking-[0.08em] text-[#E4E4E7]">
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        inStock ? "bg-[#22C55E]" : "bg-[#71717A]"
-                      }`}
-                    />
-                    {inStock ? "IN_STOCK" : "WAITLIST"}
+                    {inStock && <span className="vx-status-dot" aria-hidden="true" />}
+                    <span className={inStock ? "text-[#E4E4E7]" : "text-[#71717A]"}>
+                      {inStock ? "IN STOCK" : "OUT OF STOCK"}
+                    </span>
                   </span>
                 </div>
 
@@ -138,13 +142,12 @@ export function VertexV2Status() {
               key={tpl.uuid}
               className="bg-[#060607] p-4 flex items-center gap-3"
             >
-              <span className="w-8 h-8 rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
-                <BrandIcon
-                  slug={distroSlug(tpl.name)}
-                  alt={tpl.name}
-                  className="w-4 h-4"
-                />
-              </span>
+              <BrandIcon
+                slug={distroSlug(tpl.name)}
+                alt={tpl.name}
+                monochrome
+                className="w-4 h-4 opacity-85"
+              />
               <div className="min-w-0">
                 <div className="text-[13.5px] font-medium text-[#F4F4F5] truncate">
                   {tpl.name}

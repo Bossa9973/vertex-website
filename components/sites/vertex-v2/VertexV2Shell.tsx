@@ -28,9 +28,10 @@ import {
   BrandIcon,
   CopyConfirmPill,
   VertexPanelBackdrop,
+  usePrefersReducedMotion,
   type BrandSlug,
 } from "./VertexWebGLPrimitives";
-import { VERTEX_V2_CONFIG } from "./vertex-v2-config";
+import { VERTEX_V2_CONFIG, resolveNodeIsoCode } from "./vertex-v2-config";
 import {
   VX_NAV_APPS,
   VX_NAV_COMPUTE_LEFT,
@@ -72,12 +73,12 @@ const CRYPTO_CURRENCIES: {
 
 function NavItemGlyph({ title }: { title: string }) {
   const wrapClass =
-    "w-8 h-8 rounded-[4px] bg-[#060607] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0 mt-0.5 text-[#E4E4E7]";
+    "w-8 h-8 rounded-[2px] bg-[#060607] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0 mt-0.5 text-[#E4E4E7]";
 
   if (title.includes("Pterodactyl")) {
     return (
       <span className={wrapClass}>
-        <BrandIcon slug="pterodactyl" alt="Pterodactyl" className="w-4 h-4" />
+        <BrandIcon slug="pterodactyl" alt="Pterodactyl" monochrome className="w-4 h-4" />
       </span>
     );
   }
@@ -153,7 +154,8 @@ function NavItemGlyph({ title }: { title: string }) {
 
 export function VertexV2Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { data } = useVertexCatalog();
+  const { data, source } = useVertexCatalog();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -176,18 +178,20 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
   const operationalNodes = nodes.filter(
     (n) => n.status === "operational",
   ).length;
-  const totalNodes = nodes.length || 3;
+  const totalNodes = nodes.length;
   const isMaintenance =
     Boolean(data.meta.maintenance) || data.meta.status === "maintenance";
+  const nodeCodesSummary = nodes.map((n) => resolveNodeIsoCode(n)).join(", ");
 
   const announcements = VERTEX_V2_CONFIG.announcements;
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const id = window.setInterval(() => {
       setAnnouncementIdx((prev) => (prev + 1) % announcements.length);
     }, 8000);
     return () => window.clearInterval(id);
-  }, [announcements.length]);
+  }, [announcements.length, prefersReducedMotion]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -254,8 +258,9 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
           onMouseLeave={() => setOpenDropdown(null)}
         >
           <Link href={currentAnnouncement.href} className="vx-announcement">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] shrink-0" />
-            <span className="truncate">{currentAnnouncement.text}</span>
+            <span className="vx-status-dot" aria-hidden="true" />
+            <span className="sm:hidden">{announcements[0].mobileText}</span>
+            <span className="hidden sm:inline">{currentAnnouncement.text}</span>
             <ArrowRight className="w-3 h-3 shrink-0 text-[#71717A]" />
           </Link>
 
@@ -474,7 +479,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               {/* Mobile Hamburger */}
               <button
                 type="button"
-                className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] text-[#F4F4F5] cursor-pointer"
+                className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] text-[#F4F4F5] cursor-pointer"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
@@ -486,7 +491,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
 
           {/* Mobile Drawer */}
           {mobileMenuOpen && (
-            <div className="xl:hidden bg-[#060607]/95 backdrop-blur-xl border-b border-[rgba(255,255,255,0.08)] px-5 pt-4 pb-8 max-h-[calc(100vh-88px)] overflow-y-auto">
+            <div className="xl:hidden bg-[#060607] border-b border-[rgba(255,255,255,0.08)] px-5 pt-4 pb-8 max-h-[calc(100vh-88px)] overflow-y-auto">
               <div className="divide-y divide-[rgba(255,255,255,0.08)]">
                 {(
                   [
@@ -621,7 +626,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   </span>
                 </Link>
                 <p className="text-[13px] text-[#A1A1AA] leading-relaxed max-w-[230px]">
-                  Bare-metal AMD Ryzen 9 5950X KVM hosting across DE-FRA-01, US-NYC-01, and IN-BOM-01.
+                  Bare-metal AMD Ryzen 9 5950X KVM hosting across {nodeCodesSummary}.
                 </p>
                 <div className="vx-mono text-[11px] uppercase tracking-[0.1em] text-[#71717A]">
                   PROXMOX VE · KVM · DDR4 ECC
@@ -763,15 +768,17 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/vertex/status"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] vx-mono text-[11.5px] text-[#E4E4E7] no-underline hover:border-[rgba(255,255,255,0.24)] transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] vx-mono text-[11.5px] text-[#E4E4E7] no-underline hover:border-[rgba(255,255,255,0.24)] transition-colors"
                 >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${isMaintenance ? "bg-[#A1A1AA]" : "bg-[#22C55E]"}`}
-                  />
+                  {source === "live" && !isMaintenance && (
+                    <span className="vx-status-dot" aria-hidden="true" />
+                  )}
                   <span>
                     {isMaintenance
                       ? "MAINTENANCE"
-                      : `${operationalNodes}/${totalNodes} NODES ONLINE`}
+                      : source === "live"
+                        ? `${operationalNodes}/${totalNodes} NODES ONLINE`
+                        : "FALLBACK SNAPSHOT"}
                   </span>
                 </Link>
                 <span className="text-[13px] text-[#A1A1AA]">
@@ -790,14 +797,14 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               <div className="flex flex-wrap items-center gap-3">
                 <span className="vx-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A] inline-flex items-center gap-1.5">
                   <Terminal className="w-3.5 h-3.5" />
-                  ZERO-IPV4 RELAY
+                  SSH RELAY
                 </span>
                 <CopyConfirmPill value={sshCmd} />
               </div>
             </div>
 
             <div className="pt-6 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12.5px] text-[#A1A1AA]">
-              <span>© 2026 Vertex Nodes. Cookieless infrastructure storefront.</span>
+              <span>© 2026 Vertex Nodes.</span>
               <div className="flex items-center gap-6">
                 <Link
                   href="/vertex/terms"
@@ -825,11 +832,14 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
         {/* Search Command Modal (Cmd/Ctrl + K) */}
         {searchOpen && (
           <div
-            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search Vertex"
+            className="fixed inset-0 z-[100] bg-black/85 flex items-start justify-center pt-[12vh] px-4"
             onClick={() => setSearchOpen(false)}
           >
             <div
-              className="w-full max-w-[580px] rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.16)] shadow-2xl overflow-hidden"
+              className="w-full max-w-[580px] rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.16)] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center gap-3 px-4 py-3 border-b border-[rgba(255,255,255,0.08)]">
@@ -877,11 +887,14 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
         {/* Paid IPv4 / Reseller Crypto Ticket Modal */}
         {salesOpen && (
           <div
-            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Vertex Crypto Sales Inquiry"
+            className="fixed inset-0 z-[100] bg-black/85 flex items-center justify-center p-4"
             onClick={() => setSalesOpen(false)}
           >
             <div
-              className="w-full max-w-[540px] rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.16)] p-6 shadow-2xl"
+              className="w-full max-w-[540px] rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.16)] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4 mb-5">
@@ -936,7 +949,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                             : "bg-[#0B0B0D] text-[#A1A1AA] hover:text-[#F4F4F5]"
                         }`}
                       >
-                        <BrandIcon slug={coin.slug} alt={coin.name} className="w-5 h-5" />
+                        <BrandIcon slug={coin.slug} alt={coin.name} monochrome className="w-5 h-5" />
                         <span className="vx-mono text-[11px] font-medium">
                           {coin.symbol}
                         </span>

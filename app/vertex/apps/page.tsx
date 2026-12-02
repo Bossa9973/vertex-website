@@ -28,15 +28,15 @@ export default function VertexV2AppsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="p-6 md:p-10 flex flex-col justify-between">
             <div>
-              <span className="eyebrow-tag">1-CLICK HYPERVISOR ECOSYSTEM</span>
+              <span className="vx-eyebrow">1-CLICK HYPERVISOR AUTOMATION</span>
               <h1 className="vx-heading-hero vx-h1 mb-4">
-                Zero-SSH apps &amp; nested automation.
+                1-click apps and container automation.
               </h1>
               <p className="text-[15.5px] text-[#A1A1AA] leading-relaxed mb-7">
                 Vertex KVM servers run hypervisor-level automation over the
                 Proxmox QEMU Guest Agent: 1-click Pterodactyl over Cloudflare
-                Tunnels, Incus + VMGuard nested hosts, 4-layer Zero-IPv4 shells,
-                and Eon AI CLI.
+                Tunnels, Incus + VMGuard nested hosts, four outbound access
+                layers, and Eon AI CLI.
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -98,7 +98,7 @@ export default function VertexV2AppsPage() {
             </h2>
             <p className="text-[14.5px] text-[#A1A1AA] leading-relaxed mb-6">
               Paste your Cloudflare Zero Trust tunnel token during deploy. Vertex
-              orchestrates the full production game hosting stack over QEMU
+              installs the full game hosting stack over QEMU
               Guest Agent without opening a single public IPv4 port.
             </p>
 
@@ -232,22 +232,29 @@ export default function VertexV2AppsPage() {
             </div>
           </div>
 
-          <div className="bg-[#0B0B0D] p-6 md:p-10 flex items-center">
-            <div className="w-full border border-[rgba(255,255,255,0.08)] bg-[#060607] p-5 vx-mono text-[12.5px] space-y-2.5">
-              <div className="flex items-center justify-between text-[#71717A] pb-2 border-b border-[rgba(255,255,255,0.08)]">
-                <span>EON-CLI · AUTHENTICATED</span>
-                <span className="text-[#E4E4E7]">+2 PRO ACTIVE</span>
-              </div>
-              <div className="text-[#F4F4F5]">$ eon auth login --device</div>
-              <div className="text-[#A1A1AA]">
-                OK Linked dash.vertexnodes.top/device (Paid IPv4 · +2 Pro active)
-              </div>
-              <div className="text-[#F4F4F5]">
-                $ eon chat &quot;verify cloudflared tunnel routes&quot;
-              </div>
-              <div className="text-[#E4E4E7]">
-                &gt; panel.domain:80 OK · wings.domain:8080 OK · TLS 1.3 healthy
-              </div>
+          <div className="bg-[#0B0B0D] p-6 md:p-10 flex flex-col justify-center gap-4">
+            <div className="vx-mono text-[10.5px] uppercase tracking-[0.1em] text-[#71717A]">
+              CLI DEVICE LOGIN
+            </div>
+            <CopyConfirmPill value="eon auth login --device" className="w-full" />
+            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 border-t border-[rgba(255,255,255,0.08)] text-[13px]">
+              {[
+                { provider: "OpenAI", tier: "FREE" },
+                { provider: "Anthropic", tier: "PRO" },
+                { provider: "Google", tier: "FREE" },
+                { provider: "DeepSeek", tier: "FREE" },
+                { provider: "Alibaba", tier: "PRO" },
+              ].map((item) => (
+                <span
+                  key={item.provider}
+                  className="inline-flex items-center gap-1.5 text-[#E4E4E7]"
+                >
+                  <span>{item.provider}</span>
+                  <span className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#71717A]">
+                    {item.tier}
+                  </span>
+                </span>
+              ))}
             </div>
           </div>
         </div>

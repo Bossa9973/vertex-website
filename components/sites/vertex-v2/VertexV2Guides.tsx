@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, Check, Copy, Maximize2, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Maximize2 } from "lucide-react";
 import {
   BOLTS_RULES,
   PTERODACTYL_GUIDE_STEPS,
@@ -10,6 +10,7 @@ import {
 import {
   CopyConfirmPill,
   FluidPillTabs,
+  ScreenshotLightbox,
 } from "./VertexWebGLPrimitives";
 
 export function VertexV2Guides() {
@@ -39,7 +40,7 @@ export function VertexV2Guides() {
         <div className="max-w-[740px]">
           <span className="eyebrow-tag">OPERATIONAL GUIDES</span>
           <h1 className="vx-heading-hero vx-h1 mb-4">
-            Real setup playbooks. Zero guesswork.
+            Step-by-step setup guides.
           </h1>
           <p className="text-[15.5px] text-[#A1A1AA] leading-relaxed mb-7">
             Step-by-step walkthroughs modeled on our Panel docs—covering 1-click
@@ -260,38 +261,18 @@ export function VertexV2Guides() {
         )}
       </section>
 
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-[110] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
-          onClick={() => setLightbox(null)}
-        >
-          <div
-            className="relative max-w-5xl w-full rounded-[4px] border border-[rgba(255,255,255,0.16)] bg-[#0B0B0D] overflow-hidden shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[rgba(255,255,255,0.08)]">
-              <span className="vx-mono text-[12px] text-[#E4E4E7]">
-                {lightbox.caption}
-              </span>
-              <button
-                type="button"
-                onClick={() => setLightbox(null)}
-                aria-label="Close lightbox"
-                className="w-7 h-7 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#111114] text-[#A1A1AA] hover:text-[#F4F4F5] flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="p-4 bg-[#060607] flex items-center justify-center">
-              <img
-                src={lightbox.src}
-                alt={lightbox.alt}
-                className="max-h-[78vh] w-auto object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <ScreenshotLightbox
+        item={
+          lightbox
+            ? {
+                src: lightbox.src,
+                alt: lightbox.alt,
+                title: lightbox.caption,
+              }
+            : null
+        }
+        onClose={() => setLightbox(null)}
+      />
     </>
   );
 }

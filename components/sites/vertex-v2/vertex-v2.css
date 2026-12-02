@@ -19,6 +19,7 @@
   --cta-bg: #f4f4f5;
   --cta-text: #060607;
   --status-online: #22c55e;
+  --status-bolts: #f59e0b;
 
   /* Kill pill geometry */
   --radius-card: 2px;
@@ -43,6 +44,24 @@
 
 .vx-root * {
   box-sizing: border-box;
+}
+
+.vx-root :focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.vx-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--status-online);
+  flex-shrink: 0;
+}
+
+.vx-status-dot--muted {
+  background-color: var(--text-muted);
 }
 
 .vx-mono {
@@ -142,7 +161,8 @@
   }
 }
 
-/* Bare Monospace Eyebrow Label (No Pill, No Border, No Fill) */
+/* Bare Monospace Eyebrow Label (No Pill, No Border, No Fill, No Icon) */
+.vx-eyebrow,
 .eyebrow-tag,
 .vx-section-tag {
   display: inline-flex;
@@ -169,6 +189,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   border-radius: var(--radius-control);
   background-color: var(--cta-bg);
   color: var(--cta-text);
@@ -183,6 +204,13 @@
     background-color 150ms ease,
     border-color 150ms ease,
     transform 120ms var(--vx-ease-out);
+}
+
+@media (min-width: 640px) {
+  .btn-primary,
+  .vx-btn-primary {
+    min-height: 0;
+  }
 }
 
 .btn-primary:active,
@@ -209,6 +237,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   border-radius: var(--radius-control);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -223,6 +252,13 @@
     background-color 150ms ease,
     border-color 150ms ease,
     transform 120ms var(--vx-ease-out);
+}
+
+@media (min-width: 640px) {
+  .btn-secondary,
+  .vx-btn-secondary {
+    min-height: 0;
+  }
 }
 
 .btn-secondary:active,
@@ -344,7 +380,6 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
   padding: 12px;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.85);
   z-index: 70;
   transform-origin: top left;
   animation: vx-popover-in 150ms var(--vx-ease-out);
@@ -395,6 +430,16 @@
   display: grid;
   gap: 1px;
   background-color: var(--border-hairline);
+}
+
+.vx-hairline-grid > .vx-cell {
+  background-color: var(--bg-surface);
+  border: 0;
+  border-radius: 0;
+}
+
+.vx-hairline-grid > .vx-cell--canvas {
+  background-color: var(--bg-canvas);
 }
 
 /* Data Tables (Flush Structural) */
@@ -514,5 +559,8 @@
   .vx-btn-primary:active,
   .vx-btn-secondary:active {
     transform: none !important;
+  }
+  .vx-dropdown-panel {
+    animation: none !important;
   }
 }

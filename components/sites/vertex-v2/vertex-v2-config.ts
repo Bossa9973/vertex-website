@@ -1,8 +1,9 @@
-import type { CatalogNode } from "@/lib/vertex-data";
+import { FALLBACK_NODES, type CatalogNode } from "@/lib/vertex-data";
 
 export interface VxTickerItem {
   id: string;
   text: string;
+  mobileText: string;
   href: string;
   external?: boolean;
 }
@@ -54,19 +55,22 @@ export const VERTEX_V2_CONFIG: VxAdminHydratableConfig = {
   announcements: [
     {
       id: "nodes-online",
-      text: "DE-FRA-01 / US-NYC-01 / IN-BOM-01 — AMD RYZEN 9 5950X KVM NODES ONLINE",
+      text: "AMD RYZEN 9 5950X PROXMOX KVM NODES — 13 GB TO 96 GB DDR4 ECC",
+      mobileText: "RYZEN 9 5950X KVM NODES ONLINE",
       href: "/vertex/status",
       external: false,
     },
     {
       id: "ptero-tunnel",
-      text: "1-CLICK PTERODACTYL PANEL + WINGS OVER CLOUDFLARE TUNNEL — ZERO IPV4 REQUIRED",
+      text: "1-CLICK PTERODACTYL PANEL + WINGS OVER CLOUDFLARE TUNNEL",
+      mobileText: "1-CLICK PTERODACTYL OVER TUNNEL",
       href: "/vertex/guides#pterodactyl",
       external: false,
     },
     {
       id: "reseller-zero",
-      text: "WHITE-LABEL KVM RESELLER INFRASTRUCTURE — $0 UPFRONT DEPOSIT / UP TO 30% MARKUP",
+      text: "WHITE-LABEL KVM RESELLER PROGRAM — $0 UPFRONT / UP TO 30% MARKUP",
+      mobileText: "RESELLER PROGRAM · $0 UPFRONT",
       href: "/vertex/resellers",
       external: false,
     },
@@ -84,51 +88,20 @@ export const VERTEX_V2_CONFIG: VxAdminHydratableConfig = {
       cpuModel: "AMD Ryzen 9 5950X",
       uplink: "10 Gbps",
     },
+    SG: {
+      isoCode: "SG-SIN-01",
+      regionLabel: "Singapore, SG",
+      cpuModel: "AMD Ryzen 9 5950X",
+      uplink: "10 Gbps",
+    },
     IN: {
       isoCode: "IN-BOM-01",
       regionLabel: "Mumbai, IN",
       cpuModel: "AMD Ryzen 9 5950X",
       uplink: "10 Gbps",
     },
-    SG: {
-      isoCode: "IN-BOM-01",
-      regionLabel: "Mumbai, IN",
-      cpuModel: "AMD Ryzen 9 5950X",
-      uplink: "10 Gbps",
-    },
   },
-  fallbackNodes: [
-    {
-      id: 1,
-      name: "Node DE 1 · Frankfurt",
-      location_code: "DE",
-      location_name: "Frankfurt, Germany",
-      memory_utilization_pct: 64,
-      disk_utilization_pct: 52,
-      in_stock: true,
-      status: "operational",
-    },
-    {
-      id: 2,
-      name: "Node US 1 · New York",
-      location_code: "US",
-      location_name: "New York, USA",
-      memory_utilization_pct: 58,
-      disk_utilization_pct: 47,
-      in_stock: true,
-      status: "operational",
-    },
-    {
-      id: 3,
-      name: "Node IN 1 · Mumbai",
-      location_code: "IN",
-      location_name: "Mumbai, India",
-      memory_utilization_pct: 71,
-      disk_utilization_pct: 61,
-      in_stock: true,
-      status: "operational",
-    },
-  ],
+  fallbackNodes: FALLBACK_NODES,
   resellerEstimator: {
     wholesaleBaselineUsd: 26,
     brand: {
