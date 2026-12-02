@@ -1,0 +1,222 @@
+[
+  {
+    "file": "01-landing-desktop.png",
+    "route": "/vertex",
+    "viewport": "desktop",
+    "bytes": 2383619,
+    "scrollHeight": 5168,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 2,
+    "brokenImages": 0,
+    "errors": [
+      "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+  },
+  {
+    "file": "01-landing-mobile.png",
+    "route": "/vertex",
+    "viewport": "mobile",
+    "bytes": 1943961,
+    "scrollHeight": 9271,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 2,
+    "brokenImages": 0,
+    "errors": [
+      "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+  },
+  {
+    "file": "02-plans-desktop.png",
+    "route": "/vertex/plans",
+    "viewport": "desktop",
+    "bytes": 1487093,
+    "scrollHeight": 4054,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "02-plans-mobile.png",
+    "route": "/vertex/plans",
+    "viewport": "mobile",
+    "bytes": 1056576,
+    "scrollHeight": 7117,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "03-apps-desktop.png",
+    "route": "/vertex/apps",
+    "viewport": "desktop",
+    "bytes": 1593411,
+    "scrollHeight": 2932,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "03-apps-mobile.png",
+    "route": "/vertex/apps",
+    "viewport": "mobile",
+    "bytes": 1260898,
+    "scrollHeight": 5477,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "04-resellers-desktop.png",
+    "route": "/vertex/resellers",
+    "viewport": "desktop",
+    "bytes": 1302044,
+    "scrollHeight": 2999,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 1,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "04-resellers-mobile.png",
+    "route": "/vertex/resellers",
+    "viewport": "mobile",
+    "bytes": 1042213,
+    "scrollHeight": 5893,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 1,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "05-status-desktop.png",
+    "route": "/vertex/status",
+    "viewport": "desktop",
+    "bytes": 727646,
+    "scrollHeight": 1709,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "05-status-mobile.png",
+    "route": "/vertex/status",
+    "viewport": "mobile",
+    "bytes": 487250,
+    "scrollHeight": 2915,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "06-guides-desktop.png",
+    "route": "/vertex/guides",
+    "viewport": "desktop",
+    "bytes": 2144652,
+    "scrollHeight": 3846,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "06-guides-mobile.png",
+    "route": "/vertex/guides",
+    "viewport": "mobile",
+    "bytes": 1667636,
+    "scrollHeight": 6182,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "07-faq-desktop.png",
+    "route": "/vertex/faq",
+    "viewport": "desktop",
+    "bytes": 933329,
+    "scrollHeight": 2423,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "07-faq-mobile.png",
+    "route": "/vertex/faq",
+    "viewport": "mobile",
+    "bytes": 660257,
+    "scrollHeight": 3609,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "08-terms-desktop.png",
+    "route": "/vertex/terms",
+    "viewport": "desktop",
+    "bytes": 848088,
+    "scrollHeight": 1955,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "08-terms-mobile.png",
+    "route": "/vertex/terms",
+    "viewport": "mobile",
+    "bytes": 584791,
+    "scrollHeight": 2943,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "09-privacy-desktop.png",
+    "route": "/vertex/privacy",
+    "viewport": "desktop",
+    "bytes": 773306,
+    "scrollHeight": 1883,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "file": "09-privacy-mobile.png",
+    "route": "/vertex/privacy",
+    "viewport": "mobile",
+    "bytes": 516065,
+    "scrollHeight": 2738,
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "canvases": 0,
+    "brokenImages": 0,
+    "errors": []
+  }
+]

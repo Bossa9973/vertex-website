@@ -3,18 +3,7 @@
 import React, { useMemo, useState } from "react";
 import NumberFlow from "@number-flow/react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Calculator,
-  CheckCircle2,
-  Clock,
-  Cpu,
-  Globe,
-  ShieldCheck,
-  Terminal,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useVertexCatalog } from "@/lib/catalog-client";
 import { formatBolts, formatRamGb } from "@/lib/utils";
 import {
@@ -28,8 +17,6 @@ import {
 import {
   BrandIcon,
   FluidPillTabs,
-  LiquidMetalButton,
-  SpotlightSurface,
   type BrandSlug,
 } from "./VertexWebGLPrimitives";
 import { useVertexV2Modal } from "./VertexV2Shell";
@@ -81,56 +68,53 @@ export function VertexV2Plans() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 md:pt-36 pb-16 border-b border-neutral-900">
-        <div className="vx-container text-center max-w-[780px]">
-          <span className="vx-section-tag mb-5">
-            <BrandIcon slug="amd" alt="AMD" className="w-4 h-4" />
+      <section className="p-6 md:p-10 border-b border-[rgba(255,255,255,0.08)]">
+        <div className="max-w-[760px]">
+          <span className="eyebrow-tag">
             {HARDWARE_SPECS.cpuModel} · {HARDWARE_SPECS.hypervisor}
           </span>
-          <h1 className="vx-heading-hero vx-h1 mb-5">
+          <h1 className="vx-heading-hero vx-h1 mb-4">
             Ryzen 9 5950X KVM Plans
           </h1>
-          <p className="text-[16px] text-neutral-400 leading-relaxed max-w-[620px] mx-auto mb-8">
+          <p className="text-[15.5px] text-[#A1A1AA] leading-relaxed mb-7">
             Earn up to 96 GB DDR4 ECC RAM free with community BOLTs, or deploy
             unmetered Dedicated Public IPv4 servers in crypto with zero 72-hour
             activity checks.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-8">
-            <LiquidMetalButton preset="chromatic" strength={0.85}>
-              <a
-                href={VERTEX_LINKS.panel}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 px-6 py-3 text-[14.5px] font-semibold text-white no-underline transition-colors"
-              >
-                Create free server
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </LiquidMetalButton>
+          <div className="flex flex-wrap items-center gap-3 mb-7">
+            <a
+              href={VERTEX_LINKS.panel}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              Create free server
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
             <button
               type="button"
               onClick={() => openSalesModal("paid")}
-              className="vx-btn-secondary"
+              className="btn-secondary"
             >
               Order Dedicated IPv4
-              <ArrowRight className="w-4 h-4 text-neutral-400" />
+              <ArrowRight className="w-4 h-4 text-[#A1A1AA]" />
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 text-[12.5px]">
+          <div className="flex flex-wrap items-center gap-1.5">
             {[
               { label: "All 14 Tiers", href: "#tiers" },
               { label: "BOLTs Calculator", href: "#calculator" },
               { label: "OS Templates", href: "#templates" },
               { label: "Free vs. Paid", href: "#compare" },
-            ].map((pill) => (
+            ].map((anchor) => (
               <a
-                key={pill.label}
-                href={pill.href}
-                className="px-3.5 py-1.5 rounded-full border border-neutral-800 bg-neutral-950 text-neutral-300 hover:text-white hover:border-neutral-700 no-underline transition-colors"
+                key={anchor.label}
+                href={anchor.href}
+                className="px-3 py-1.5 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] vx-mono text-[11.5px] text-[#A1A1AA] hover:text-[#F4F4F5] no-underline transition-colors"
               >
-                {pill.label}
+                {anchor.label}
               </a>
             ))}
           </div>
@@ -138,391 +122,320 @@ export function VertexV2Plans() {
       </section>
 
       {/* Tiers Catalog */}
-      <section id="tiers" className="py-20 scroll-mt-24">
-        <div className="vx-container space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <span className="vx-section-tag mb-3">
-                <Cpu className="w-3.5 h-3.5 text-blue-400" />
-                Catalog Matrix
-              </span>
-              <h2 className="vx-heading-gradient vx-h2">
-                {track === "free"
-                  ? "10 Free BOLTs KVM Tiers"
-                  : "4 Paid Dedicated IPv4 Tiers"}
-              </h2>
-            </div>
-
-            <FluidPillTabs
-              layoutId="plans-page-track"
-              value={track}
-              onChange={setTrack}
-              tabs={[
-                {
-                  id: "free",
-                  label: "Free · BOLTs",
-                  icon: <Zap className="w-3.5 h-3.5 text-amber-400" />,
-                  badge: "10",
-                },
-                {
-                  id: "paid",
-                  label: "Paid · Dedicated IPv4",
-                  icon: <Globe className="w-3.5 h-3.5 text-blue-400" />,
-                  badge: "4",
-                },
-              ]}
-            />
-          </div>
-
-          {track === "free" ? (
-            <div className="vx-table-wrap">
-              <table className="vx-table">
-                <thead>
-                  <tr>
-                    <th>Tier</th>
-                    <th>DDR4 ECC RAM</th>
-                    <th>Ryzen 9 vCPU</th>
-                    <th>NVMe Gen4</th>
-                    <th>BOLTs / 30d</th>
-                    <th>Network</th>
-                    <th className="text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {freePlans.map((plan) => (
-                    <tr key={plan.id}>
-                      <td className="font-semibold text-white">{plan.name}</td>
-                      <td className="vx-mono text-white">
-                        {formatRamGb(plan.ram_mb)}
-                      </td>
-                      <td className="vx-mono">{plan.cpu} vCPU</td>
-                      <td className="vx-mono">{plan.disk_gb} GB</td>
-                      <td className="vx-mono text-amber-300 font-medium">
-                        {formatBolts(plan.bolts)}
-                      </td>
-                      <td className="text-[13px] text-neutral-400">
-                        Zero-IPv4 NAT + Tunnel
-                      </td>
-                      <td className="text-right">
-                        <a
-                          href={VERTEX_LINKS.panel}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-900 hover:bg-blue-600 border border-neutral-800 hover:border-blue-500 text-[12.5px] font-medium text-white no-underline transition-colors"
-                        >
-                          Deploy
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {paidPlans.map((plan, idx) => (
-                <SpotlightSurface
-                  key={plan.id}
-                  beam={idx === 1}
-                  beamColor="blue"
-                  className="p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[16px] font-semibold text-white">
-                        {plan.name}
-                      </span>
-                      <span className="vx-mono text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
-                        Dedicated IPv4
-                      </span>
-                    </div>
-                    <div className="flex items-baseline gap-1 mb-5">
-                      <span className="vx-mono text-[34px] font-semibold text-white">
-                        ${plan.price_usd}
-                      </span>
-                      <span className="text-[13px] text-neutral-500">/mo</span>
-                    </div>
-                    <ul className="space-y-2.5 list-none p-0 m-0 text-[13.5px] text-neutral-300 mb-6">
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
-                        <span className="vx-mono">
-                          {formatRamGb(plan.ram_mb)} DDR4 ECC
-                        </span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
-                        <span className="vx-mono">
-                          {plan.cpu} Ryzen 9 vCPU
-                        </span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" />
-                        <span className="vx-mono">
-                          {plan.disk_gb} GB NVMe Gen4
-                        </span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>Zero 72h checks · Custom ISOs</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openSalesModal("paid")}
-                    className={
-                      idx === 1
-                        ? "vx-btn-primary w-full justify-center text-[13.5px] py-2.5"
-                        : "vx-btn-secondary w-full justify-center text-[13.5px] py-2.5"
-                    }
-                  >
-                    Order in crypto
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </SpotlightSurface>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Interactive BOLTs Calculator */}
-      <section id="calculator" className="py-20 vx-divider scroll-mt-24">
-        <div className="vx-container">
-          <SpotlightSurface beam beamColor="gold" className="p-6 md:p-9">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-              <div>
-                <span className="vx-section-tag mb-4">
-                  <Calculator className="w-3.5 h-3.5 text-amber-400" />
-                  Interactive BOLTs Planner
-                </span>
-                <h2 className="vx-heading-gradient vx-h2 mb-3">
-                  Calculate your path to free compute.
-                </h2>
-                <p className="text-[14.5px] text-neutral-400 leading-relaxed mb-6">
-                  Combine Discord server boosts (3,000–5,000 BOLTs/mo), active
-                  chat milestones, and verified invites (200 BOLTs each) to
-                  reach any tier.
-                </p>
-
-                <div className="space-y-3">
-                  {BOLTS_EARN_METHODS.map((m) => (
-                    <div
-                      key={m.title}
-                      className="rounded-xl border border-neutral-800 bg-black/70 px-4 py-3 flex items-center justify-between gap-4"
-                    >
-                      <div>
-                        <div className="text-[13.5px] font-medium text-white">
-                          {m.title}
-                        </div>
-                        <div className="text-[12px] text-neutral-400">
-                          {m.requirement}
-                        </div>
-                      </div>
-                      <span className="vx-mono text-[12.5px] text-amber-300 shrink-0">
-                        {m.reward}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-neutral-800 bg-black p-6 space-y-6">
-                <div>
-                  <label className="block text-[13px] font-medium text-neutral-300 mb-2.5">
-                    1. Select target Free KVM tier
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {freePlans.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => setTargetPlanId(p.id)}
-                        className={`px-3 py-1.5 rounded-lg vx-mono text-[12px] border transition-colors cursor-pointer ${
-                          targetPlan.id === p.id
-                            ? "bg-amber-500/20 border-amber-400 text-amber-200"
-                            : "bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white"
-                        }`}
-                      >
-                        {formatRamGb(p.ram_mb)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[13px] font-medium text-neutral-300 mb-2.5">
-                    2. Discord Server Boosts
-                  </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      { count: 0, label: "0 Boosts" },
-                      { count: 1, label: "1 Boost (+3k)" },
-                      { count: 2, label: "2+ Boosts (+5k)" },
-                    ].map((opt) => (
-                      <button
-                        key={opt.count}
-                        type="button"
-                        onClick={() => setBoostCount(opt.count)}
-                        className={`py-2 px-3 rounded-xl text-[12.5px] font-medium border transition-colors cursor-pointer ${
-                          boostCount === opt.count
-                            ? "bg-blue-600/20 border-blue-500 text-white"
-                            : "bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between text-[13px] mb-2">
-                    <span className="text-neutral-300">
-                      3. Monthly chat &amp; event BOLTs
-                    </span>
-                    <span className="vx-mono text-amber-300">
-                      {formatBolts(chatBonus)} BOLTs
-                    </span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={2000}
-                    step={100}
-                    value={chatBonus}
-                    onChange={(e) => setChatBonus(Number(e.target.value))}
-                    className="vx-range"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 pt-4 border-t border-neutral-800">
-                  <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
-                    <div className="text-[12px] text-neutral-400 mb-1">
-                      Required for {formatRamGb(targetPlan.ram_mb)}
-                    </div>
-                    <div className="vx-mono text-[24px] font-semibold text-amber-300">
-                      <NumberFlow value={targetPlan.bolts} />
-                      <span className="text-[12px] text-neutral-500 ml-1">
-                        BOLTs
-                      </span>
-                    </div>
-                  </div>
-                  <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
-                    <div className="text-[12px] text-neutral-400 mb-1">
-                      Additional invites needed
-                    </div>
-                    <div className="vx-mono text-[24px] font-semibold text-emerald-400">
-                      <NumberFlow value={invitesNeeded} />
-                      <span className="text-[12px] text-neutral-500 ml-1">
-                        invites
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </SpotlightSurface>
-        </div>
-      </section>
-
-      {/* OS Templates with Real Official Distro SVGs */}
-      <section id="templates" className="py-20 vx-divider scroll-mt-24">
-        <div className="vx-container space-y-8">
+      <section id="tiers" className="border-b border-[rgba(255,255,255,0.08)] scroll-mt-24">
+        <div className="p-6 md:p-10 border-b border-[rgba(255,255,255,0.08)] flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="vx-section-tag mb-3">
-              <Terminal className="w-3.5 h-3.5 text-emerald-400" />
-              KVM Templates
-            </span>
+            <span className="eyebrow-tag">CATALOG MATRIX</span>
             <h2 className="vx-heading-gradient vx-h2">
-              Instant Linux &amp; Windows Server images
+              {track === "free"
+                ? "10 Free BOLTs KVM Tiers"
+                : "4 Paid Dedicated IPv4 Tiers"}
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {templates.map((tpl) => (
-              <SpotlightSurface key={tpl.uuid} className="p-4 flex items-center gap-3.5">
-                <span className="w-10 h-10 rounded-xl bg-black border border-neutral-800 flex items-center justify-center shrink-0">
-                  <BrandIcon
-                    slug={distroSlug(tpl.name)}
-                    alt={tpl.name}
-                    className="w-5 h-5"
-                  />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-[14px] font-semibold text-white truncate">
-                    {tpl.name}
+          <FluidPillTabs
+            value={track}
+            onChange={setTrack}
+            tabs={[
+              { id: "free", label: "Free · BOLTs", badge: String(freePlans.length) },
+              { id: "paid", label: "Paid · Dedicated IPv4", badge: String(paidPlans.length) },
+            ]}
+          />
+        </div>
+
+        {track === "free" ? (
+          <div className="overflow-x-auto bg-[#060607]">
+            <table className="vx-table">
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>DDR4 ECC RAM</th>
+                  <th>Ryzen 9 vCPU</th>
+                  <th>NVMe Gen4</th>
+                  <th>BOLTs / 30d</th>
+                  <th>Network</th>
+                  <th className="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {freePlans.map((plan) => (
+                  <tr key={plan.id}>
+                    <td className="font-medium text-[#F4F4F5]">{plan.name}</td>
+                    <td className="vx-mono text-[#F4F4F5]">
+                      {formatRamGb(plan.ram_mb)}
+                    </td>
+                    <td className="vx-mono text-[#E4E4E7]">{plan.cpu} vCPU</td>
+                    <td className="vx-mono text-[#E4E4E7]">{plan.disk_gb} GB</td>
+                    <td className="vx-mono text-[#E4E4E7]">
+                      {formatBolts(plan.bolts)}
+                    </td>
+                    <td className="text-[13px] text-[#A1A1AA]">
+                      Zero-IPv4 NAT + Tunnel
+                    </td>
+                    <td className="text-right">
+                      <a
+                        href={VERTEX_LINKS.panel}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#0B0B0D] hover:bg-[#F4F4F5] border border-[rgba(255,255,255,0.16)] text-[12px] font-medium text-[#F4F4F5] hover:text-[#060607] no-underline transition-colors"
+                      >
+                        Deploy
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[rgba(255,255,255,0.08)]">
+            {paidPlans.map((plan, idx) => (
+              <div
+                key={plan.id}
+                className="bg-[#060607] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[15.5px] font-semibold text-[#F4F4F5]">
+                      {plan.name}
+                    </span>
+                    <span className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#71717A]">
+                      DEDICATED IPV4
+                    </span>
                   </div>
-                  <div className="text-[12px] text-neutral-400 truncate">
-                    Proxmox KVM image
+                  <div className="flex items-baseline gap-1 mb-5">
+                    <span className="vx-mono text-[32px] font-semibold text-[#F4F4F5]">
+                      ${plan.price_usd}
+                    </span>
+                    <span className="vx-mono text-[12px] text-[#71717A]">/mo</span>
                   </div>
+                  <ul className="space-y-2 list-none p-0 m-0 vx-mono text-[12.5px] text-[#E4E4E7] mb-6 border-t border-[rgba(255,255,255,0.08)] pt-4">
+                    <li>{formatRamGb(plan.ram_mb)} DDR4 ECC</li>
+                    <li>{plan.cpu} Ryzen 9 vCPU</li>
+                    <li>{plan.disk_gb} GB NVMe Gen4</li>
+                    <li className="text-[#A1A1AA]">Zero 72h checks · Custom ISOs</li>
+                  </ul>
                 </div>
-              </SpotlightSurface>
+
+                <button
+                  type="button"
+                  onClick={() => openSalesModal("paid")}
+                  className={
+                    idx === 1
+                      ? "btn-primary w-full justify-center text-[13px]"
+                      : "btn-secondary w-full justify-center text-[13px]"
+                  }
+                >
+                  Order in crypto
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             ))}
           </div>
+        )}
+      </section>
+
+      {/* Interactive BOLTs Calculator */}
+      <section id="calculator" className="border-b border-[rgba(255,255,255,0.08)] scroll-mt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[1px] bg-[rgba(255,255,255,0.08)]">
+          <div className="bg-[#060607] p-6 md:p-10">
+            <span className="eyebrow-tag">INTERACTIVE BOLTS PLANNER</span>
+            <h2 className="vx-heading-gradient vx-h2 mb-3">
+              Calculate your path to free compute.
+            </h2>
+            <p className="text-[14.5px] text-[#A1A1AA] leading-relaxed mb-6">
+              Combine Discord server boosts (3,000–5,000 BOLTs/mo), active
+              chat milestones, and verified invites (200 BOLTs each) to reach
+              any tier.
+            </p>
+
+            <div className="divide-y divide-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.08)]">
+              {BOLTS_EARN_METHODS.map((m) => (
+                <div
+                  key={m.title}
+                  className="bg-[#0B0B0D] px-4 py-3 flex items-center justify-between gap-4"
+                >
+                  <div>
+                    <div className="text-[13.5px] font-medium text-[#F4F4F5]">
+                      {m.title}
+                    </div>
+                    <div className="text-[12px] text-[#A1A1AA]">
+                      {m.requirement}
+                    </div>
+                  </div>
+                  <span className="vx-mono text-[12px] text-[#E4E4E7] shrink-0">
+                    {m.reward}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-[#0B0B0D] p-6 md:p-10 space-y-6">
+            <div>
+              <label className="block vx-mono text-[11px] uppercase tracking-[0.1em] text-[#71717A] mb-2.5">
+                01 / SELECT TARGET FREE KVM TIER
+              </label>
+              <div className="flex flex-wrap gap-1.5">
+                {freePlans.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setTargetPlanId(p.id)}
+                    className={`px-3 py-1.5 rounded-[4px] vx-mono text-[12px] border transition-colors cursor-pointer ${
+                      targetPlan.id === p.id
+                        ? "bg-[#F4F4F5] border-[#F4F4F5] text-[#060607] font-medium"
+                        : "bg-[#060607] border-[rgba(255,255,255,0.12)] text-[#A1A1AA] hover:text-[#F4F4F5]"
+                    }`}
+                  >
+                    {formatRamGb(p.ram_mb)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block vx-mono text-[11px] uppercase tracking-[0.1em] text-[#71717A] mb-2.5">
+                02 / DISCORD SERVER BOOSTS
+              </label>
+              <div className="grid grid-cols-3 gap-[1px] bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.12)] rounded-[4px] overflow-hidden">
+                {[
+                  { count: 0, label: "0 Boosts" },
+                  { count: 1, label: "1 Boost (+3k)" },
+                  { count: 2, label: "2+ Boosts (+5k)" },
+                ].map((opt) => (
+                  <button
+                    key={opt.count}
+                    type="button"
+                    onClick={() => setBoostCount(opt.count)}
+                    className={`py-2 px-3 text-[12.5px] font-medium border-0 transition-colors cursor-pointer ${
+                      boostCount === opt.count
+                        ? "bg-[#F4F4F5] text-[#060607]"
+                        : "bg-[#060607] text-[#A1A1AA] hover:text-[#F4F4F5]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between text-[13px] mb-2.5">
+                <span className="vx-mono text-[11px] uppercase tracking-[0.1em] text-[#71717A]">
+                  03 / MONTHLY CHAT &amp; EVENT BOLTS
+                </span>
+                <span className="vx-mono text-[#F4F4F5]">
+                  {formatBolts(chatBonus)} BOLTs
+                </span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={2000}
+                step={100}
+                value={chatBonus}
+                onChange={(e) => setChatBonus(Number(e.target.value))}
+                className="vx-range"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-[1px] bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.08)]">
+              <div className="bg-[#060607] p-4">
+                <div className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#71717A] mb-1">
+                  REQUIRED FOR {formatRamGb(targetPlan.ram_mb)}
+                </div>
+                <div className="vx-mono text-[24px] font-semibold text-[#F4F4F5]">
+                  <NumberFlow value={targetPlan.bolts} />
+                  <span className="text-[12px] text-[#A1A1AA] ml-1">BOLTs</span>
+                </div>
+              </div>
+              <div className="bg-[#060607] p-4">
+                <div className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#71717A] mb-1">
+                  INVITES NEEDED
+                </div>
+                <div className="vx-mono text-[24px] font-semibold text-[#E4E4E7]">
+                  <NumberFlow value={invitesNeeded} />
+                  <span className="text-[12px] text-[#A1A1AA] ml-1">invites</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* OS Templates */}
+      <section id="templates" className="border-b border-[rgba(255,255,255,0.08)] scroll-mt-24">
+        <div className="p-6 md:p-10 border-b border-[rgba(255,255,255,0.08)]">
+          <span className="eyebrow-tag">KVM TEMPLATES</span>
+          <h2 className="vx-heading-gradient vx-h2">
+            Instant Linux &amp; Windows Server images
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-[rgba(255,255,255,0.08)]">
+          {templates.map((tpl) => (
+            <div key={tpl.uuid} className="bg-[#060607] p-4 flex items-center gap-3">
+              <span className="w-8 h-8 rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+                <BrandIcon
+                  slug={distroSlug(tpl.name)}
+                  alt={tpl.name}
+                  className="w-4 h-4"
+                />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[13.5px] font-medium text-[#F4F4F5] truncate">
+                  {tpl.name}
+                </div>
+                <div className="vx-mono text-[11px] text-[#71717A] truncate">
+                  Proxmox KVM image
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Free vs Paid Comparison */}
-      <section id="compare" className="py-20 vx-divider scroll-mt-24">
-        <div className="vx-container-md">
-          <div className="text-center mb-10">
-            <h2 className="vx-heading-gradient vx-h2 mb-3">
-              Free vs. Paid at a glance
-            </h2>
+      <section id="compare" className="scroll-mt-24">
+        <div className="p-6 md:p-10 border-b border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <h2 className="vx-heading-gradient vx-h2">Free vs. Paid at a glance</h2>
+          <Link href="/vertex/faq" className="btn-secondary vx-btn-primary-sm">
+            Read billing FAQ
+            <ArrowRight className="w-3.5 h-3.5 text-[#A1A1AA]" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[1px] bg-[rgba(255,255,255,0.08)]">
+          <div className="bg-[#060607] p-6 md:p-8 space-y-3">
+            <div className="vx-mono text-[12px] uppercase tracking-[0.1em] text-[#F4F4F5] pb-3 border-b border-[rgba(255,255,255,0.08)]">
+              FREE · BOLTS
+            </div>
+            <p className="text-[14px] text-[#A1A1AA]">
+              72h Shrinkme + Turnstile activity check (30m grace window)
+            </p>
+            <p className="text-[14px] text-[#A1A1AA]">
+              Zero-IPv4 NAT + Cloudflare Tunnel + sish / tmate / noVNC
+            </p>
+            <p className="text-[14px] text-[#A1A1AA]">
+              Strictly Linux templates · Up to 2 active free VMs per account
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <SpotlightSurface className="p-6 space-y-3.5">
-              <div className="flex items-center gap-2 text-[16px] font-semibold text-white pb-3 border-b border-neutral-800">
-                <Zap className="w-4 h-4 text-amber-400" />
-                Free · BOLTs
-              </div>
-              <div className="flex items-start gap-2.5 text-[14px] text-neutral-300">
-                <Clock className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                <span>72h Shrinkme + Turnstile activity check (30m grace)</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-[14px] text-neutral-300">
-                <Terminal className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                <span>Zero-IPv4 NAT + Cloudflare Tunnel + sish / noVNC</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-[14px] text-neutral-300">
-                <BrandIcon slug="linux" alt="Linux" className="w-4 h-4 mt-0.5" />
-                <span>Strictly Linux templates · Up to 2 VMs per account</span>
-              </div>
-            </SpotlightSurface>
-
-            <SpotlightSurface beam beamColor="blue" className="p-6 space-y-3.5">
-              <div className="flex items-center gap-2 text-[16px] font-semibold text-white pb-3 border-b border-neutral-800">
-                <Globe className="w-4 h-4 text-blue-400" />
-                Paid · Dedicated IPv4
-              </div>
-              <div className="flex items-start gap-2.5 text-[14px] text-neutral-200">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Zero 72h checks · Zero ad gates · Unrestricted ports</span>
-              </div>
-              <div className="flex items-start gap-2.5 text-[14px] text-neutral-200">
-                <BrandIcon slug="windows" alt="Windows" className="w-4 h-4 mt-0.5" />
-                <span>Linux, Windows Server, custom ISOs + Eon Pro models</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-[14px] text-neutral-200">
-                <div className="flex items-center gap-1 shrink-0">
-                  <BrandIcon slug="tether" alt="USDT" className="w-4 h-4" />
-                  <BrandIcon slug="solana" alt="SOL" className="w-4 h-4" />
-                  <BrandIcon slug="bitcoin" alt="BTC" className="w-4 h-4" />
-                </div>
-                <span>Crypto settlement from $14/mo via Discord sales</span>
-              </div>
-            </SpotlightSurface>
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link href="/vertex/faq" className="vx-btn-secondary">
-              Have billing or renewal questions? Read FAQ
-              <ArrowRight className="w-4 h-4 text-neutral-400" />
-            </Link>
+          <div className="bg-[#0B0B0D] p-6 md:p-8 space-y-3">
+            <div className="vx-mono text-[12px] uppercase tracking-[0.1em] text-[#F4F4F5] pb-3 border-b border-[rgba(255,255,255,0.08)]">
+              PAID · DEDICATED IPV4
+            </div>
+            <p className="text-[14px] text-[#E4E4E7]">
+              Zero 72h checks · Zero ad gates · Unrestricted TCP/UDP ports
+            </p>
+            <p className="text-[14px] text-[#E4E4E7]">
+              Linux, Windows Server, custom ISOs + Eon Pro models
+            </p>
+            <p className="text-[14px] text-[#E4E4E7]">
+              Crypto settlement from $14/mo via Discord sales
+            </p>
           </div>
         </div>
       </section>

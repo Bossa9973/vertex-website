@@ -11,7 +11,6 @@ import {
   Bot,
   Calculator,
   ChevronDown,
-  Cpu,
   Globe,
   HelpCircle,
   Menu,
@@ -31,8 +30,8 @@ import {
   VertexPanelBackdrop,
   type BrandSlug,
 } from "./VertexWebGLPrimitives";
+import { VERTEX_V2_CONFIG } from "./vertex-v2-config";
 import {
-  VX_ANNOUNCEMENTS,
   VX_NAV_APPS,
   VX_NAV_COMPUTE_LEFT,
   VX_NAV_COMPUTE_RIGHT,
@@ -57,14 +56,6 @@ export function useVertexV2Modal() {
   return useContext(VertexV2ModalContext);
 }
 
-export function VxArrowRight({ className = "w-4 h-4" }: { className?: string }) {
-  return <ArrowRight className={className} aria-hidden="true" />;
-}
-
-export function VxArrowLeft({ className = "w-4 h-4" }: { className?: string }) {
-  return <ArrowRight className={`${className} rotate-180`} aria-hidden="true" />;
-}
-
 const CRYPTO_CURRENCIES: {
   id: string;
   symbol: string;
@@ -80,78 +71,81 @@ const CRYPTO_CURRENCIES: {
 ];
 
 function NavItemGlyph({ title }: { title: string }) {
+  const wrapClass =
+    "w-8 h-8 rounded-[4px] bg-[#060607] border border-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0 mt-0.5 text-[#E4E4E7]";
+
   if (title.includes("Pterodactyl")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5">
+      <span className={wrapClass}>
         <BrandIcon slug="pterodactyl" alt="Pterodactyl" className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Incus")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
+      <span className={wrapClass}>
         <ShieldCheck className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Zero-IPv4")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-blue-400">
+      <span className={wrapClass}>
         <Terminal className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Eon")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-blue-400">
+      <span className={wrapClass}>
         <Bot className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("BOLTs Tiers")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-amber-400">
+      <span className={wrapClass}>
         <Zap className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Dedicated IPv4")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-blue-400">
+      <span className={wrapClass}>
         <Globe className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Calculator")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-neutral-200">
+      <span className={wrapClass}>
         <Calculator className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Status")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-emerald-400">
+      <span className={wrapClass}>
         <Activity className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("FAQ")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-neutral-300">
+      <span className={wrapClass}>
         <HelpCircle className="w-4 h-4" />
       </span>
     );
   }
   if (title.includes("Terms")) {
     return (
-      <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-neutral-300">
+      <span className={wrapClass}>
         <ShieldCheck className="w-4 h-4" />
       </span>
     );
   }
   return (
-    <span className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 text-blue-400">
+    <span className={wrapClass}>
       <BookOpen className="w-4 h-4" />
     </span>
   );
@@ -159,10 +153,8 @@ function NavItemGlyph({ title }: { title: string }) {
 
 export function VertexV2Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHome = pathname === "/vertex";
   const { data } = useVertexCatalog();
 
-  const [pastHero, setPastHero] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownKey>(null);
@@ -179,31 +171,23 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
     at: 0,
   });
 
-  const operationalNodes = data.nodes.filter(
+  const nodes =
+    data.nodes.length > 0 ? data.nodes : VERTEX_V2_CONFIG.fallbackNodes;
+  const operationalNodes = nodes.filter(
     (n) => n.status === "operational",
   ).length;
-  const totalNodes = data.nodes.length || 3;
+  const totalNodes = nodes.length || 3;
   const isMaintenance =
     Boolean(data.meta.maintenance) || data.meta.status === "maintenance";
 
-  useEffect(() => {
-    const onScroll = () => {
-      setPastHero(window.scrollY > (isHome ? 80 : 32));
-    };
-    const id = window.requestAnimationFrame(onScroll);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.cancelAnimationFrame(id);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [isHome]);
+  const announcements = VERTEX_V2_CONFIG.announcements;
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setAnnouncementIdx((prev) => (prev + 1) % VX_ANNOUNCEMENTS.length);
+      setAnnouncementIdx((prev) => (prev + 1) % announcements.length);
     }, 8000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [announcements.length]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -246,7 +230,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
   };
 
   const sshCmd = `ssh ${VERTEX_LINKS.sshHost}`;
-  const currentAnnouncement = VX_ANNOUNCEMENTS[announcementIdx];
+  const currentAnnouncement = announcements[announcementIdx] ?? announcements[0];
   const filteredSearch = VX_SEARCH_DIRECTORY.filter(
     (item) =>
       !searchQuery.trim() ||
@@ -262,18 +246,17 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
       }}
     >
       <div className="vx-root">
-        {/* Site-Wide Real Panel Obsidian + Orbital Glow Backdrop */}
         <VertexPanelBackdrop />
 
-        {/* Sticky Header & Announcement Bar */}
+        {/* Sticky Full-Width Header + Monochrome 28px Ticker */}
         <header
-          className={`vx-header ${pastHero ? "is-past-hero" : ""} ${mobileMenuOpen ? "is-menu-open" : ""}`}
+          className="vx-header"
           onMouseLeave={() => setOpenDropdown(null)}
         >
           <Link href={currentAnnouncement.href} className="vx-announcement">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] shrink-0" />
             <span className="truncate">{currentAnnouncement.text}</span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-neutral-400" />
+            <ArrowRight className="w-3 h-3 shrink-0 text-[#71717A]" />
           </Link>
 
           <div className="vx-navbar-wrap">
@@ -282,18 +265,21 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/vertex"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex items-center gap-2.5 shrink-0 text-white no-underline hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2.5 shrink-0 text-[#F4F4F5] no-underline hover:opacity-85 transition-opacity"
                 aria-label="Vertex Nodes Home"
               >
-                <VertexMark className="h-6 w-6 text-white" />
-                <span className="text-[18px] font-semibold tracking-[-0.03em] text-white">
+                <VertexMark className="h-5 w-5 text-[#F4F4F5]" />
+                <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#F4F4F5]">
                   Vertex
+                </span>
+                <span className="vx-mono text-[10px] tracking-[0.12em] uppercase text-[#71717A] hidden sm:inline">
+                  KVM
                 </span>
               </Link>
 
-              {/* Desktop Center Floating Pill */}
+              {/* Desktop Flat Navigation Strip */}
               <div className="hidden xl:flex items-center relative">
-                <div className="vx-nav-pill">
+                <div className="vx-nav-strip">
                   <div onMouseEnter={() => openMenuByHover("compute")}>
                     <button
                       type="button"
@@ -303,7 +289,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                     >
                       Compute
                       <ChevronDown
-                        className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 ${openDropdown === "compute" ? "rotate-180" : ""}`}
+                        className={`w-3.5 h-3.5 text-[#71717A] transition-transform duration-150 ${openDropdown === "compute" ? "rotate-180" : ""}`}
                       />
                     </button>
                   </div>
@@ -317,7 +303,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                     >
                       Apps
                       <ChevronDown
-                        className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 ${openDropdown === "apps" ? "rotate-180" : ""}`}
+                        className={`w-3.5 h-3.5 text-[#71717A] transition-transform duration-150 ${openDropdown === "apps" ? "rotate-180" : ""}`}
                       />
                     </button>
                   </div>
@@ -331,7 +317,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                     >
                       Resources
                       <ChevronDown
-                        className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 ${openDropdown === "resources" ? "rotate-180" : ""}`}
+                        className={`w-3.5 h-3.5 text-[#71717A] transition-transform duration-150 ${openDropdown === "resources" ? "rotate-180" : ""}`}
                       />
                     </button>
                   </div>
@@ -355,10 +341,10 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   </Link>
                 </div>
 
-                {/* Compute Mega-Dropdown */}
+                {/* Compute Dropdown */}
                 {openDropdown === "compute" && (
                   <div className="vx-dropdown-panel grid grid-cols-[2fr_1fr] gap-4 min-w-[650px]">
-                    <div className="grid grid-cols-2 gap-1 pr-4 border-r border-neutral-800">
+                    <div className="grid grid-cols-2 gap-1 pr-4 border-r border-[rgba(255,255,255,0.08)]">
                       {VX_NAV_COMPUTE_LEFT.map((item) => (
                         <Link
                           key={item.title}
@@ -368,10 +354,10 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                         >
                           <NavItemGlyph title={item.title} />
                           <div>
-                            <div className="text-[14px] font-medium text-white mb-0.5">
+                            <div className="text-[13.5px] font-medium text-[#F4F4F5] mb-0.5">
                               {item.title}
                             </div>
-                            <p className="text-[12.5px] leading-snug text-neutral-400">
+                            <p className="text-[12px] leading-snug text-[#A1A1AA]">
                               {item.description}
                             </p>
                           </div>
@@ -383,23 +369,22 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                         href={VX_NAV_COMPUTE_RIGHT.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-xl border border-neutral-800 bg-neutral-950 p-3.5 hover:border-neutral-700 transition-colors no-underline block"
+                        className="rounded-[4px] border border-[rgba(255,255,255,0.08)] bg-[#060607] p-3.5 hover:border-[rgba(255,255,255,0.2)] transition-colors no-underline block"
                       >
-                        <div className="flex items-center justify-between text-[14px] font-medium text-white mb-1.5">
+                        <div className="flex items-center justify-between text-[13.5px] font-medium text-[#F4F4F5] mb-1.5">
                           <span className="inline-flex items-center gap-2">
-                            <Server className="w-4 h-4 text-blue-400" />
+                            <Server className="w-4 h-4 text-[#E4E4E7]" />
                             {VX_NAV_COMPUTE_RIGHT.title}
                           </span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#71717A]" />
                         </div>
-                        <p className="text-[12.5px] leading-relaxed text-neutral-400">
+                        <p className="text-[12px] leading-relaxed text-[#A1A1AA]">
                           {VX_NAV_COMPUTE_RIGHT.description}
                         </p>
                       </a>
-                      <div className="mt-3 px-2 flex items-center gap-2 text-[11.5px] text-neutral-500">
-                        <BrandIcon slug="amd" alt="AMD" className="w-4 h-4" />
-                        <BrandIcon slug="proxmox" alt="Proxmox" className="w-4 h-4" />
-                        <span>Ryzen 9 5950X · Proxmox KVM</span>
+                      <div className="mt-3 px-1 flex items-center gap-2 vx-mono text-[11px] text-[#71717A]">
+                        <BrandIcon slug="amd" alt="AMD" className="w-3.5 h-3.5" />
+                        <span>RYZEN 9 5950X · PROXMOX KVM</span>
                       </div>
                     </div>
                   </div>
@@ -417,10 +402,10 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                       >
                         <NavItemGlyph title={item.title} />
                         <div>
-                          <div className="text-[14px] font-medium text-white mb-0.5">
+                          <div className="text-[13.5px] font-medium text-[#F4F4F5] mb-0.5">
                             {item.title}
                           </div>
-                          <p className="text-[12.5px] leading-snug text-neutral-400">
+                          <p className="text-[12px] leading-snug text-[#A1A1AA]">
                             {item.description}
                           </p>
                         </div>
@@ -441,10 +426,10 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                       >
                         <NavItemGlyph title={item.title} />
                         <div>
-                          <div className="text-[14px] font-medium text-white mb-0.5">
+                          <div className="text-[13.5px] font-medium text-[#F4F4F5] mb-0.5">
                             {item.title}
                           </div>
-                          <p className="text-[12.5px] leading-snug text-neutral-400">
+                          <p className="text-[12px] leading-snug text-[#A1A1AA]">
                             {item.description}
                           </p>
                         </div>
@@ -454,25 +439,24 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                 )}
               </div>
 
-              {/* Desktop Right Actions */}
-              <div className="hidden xl:flex items-center gap-2.5">
+              {/* Desktop Right Actions (Sharp 4px Controls) */}
+              <div className="hidden xl:flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   aria-label="Search Vertex"
-                  className="inline-flex items-center gap-2 h-9 px-3 rounded-full border border-neutral-800 bg-neutral-950/90 text-neutral-400 hover:text-white hover:border-neutral-700 transition-colors cursor-pointer text-[12.5px]"
+                  className="inline-flex items-center gap-2 h-8 px-2.5 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] text-[#A1A1AA] hover:text-[#F4F4F5] hover:border-[rgba(255,255,255,0.22)] transition-colors cursor-pointer text-[12px]"
                 >
                   <Search className="w-3.5 h-3.5" />
-                  <span className="vx-mono text-[11px] text-neutral-500">⌘K</span>
+                  <span className="vx-mono text-[10.5px] text-[#71717A]">⌘K</span>
                 </button>
 
                 <a
                   href={VERTEX_LINKS.discord}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-neutral-300 hover:text-white transition-colors px-2.5 py-2 no-underline"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] text-[12.5px] font-medium text-[#E4E4E7] hover:text-[#F4F4F5] hover:border-[rgba(255,255,255,0.22)] transition-colors no-underline"
                 >
-                  <BrandIcon slug="discord" alt="Discord" className="w-4 h-4" />
                   Discord
                 </a>
 
@@ -480,7 +464,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   href={VERTEX_LINKS.panel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="vx-btn-primary vx-btn-primary-sm"
+                  className="btn-primary h-8 px-3.5 text-[12.5px] py-0"
                 >
                   Open Panel
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -490,20 +474,20 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               {/* Mobile Hamburger */}
               <button
                 type="button"
-                className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-neutral-800 bg-neutral-950 text-white cursor-pointer"
+                className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] text-[#F4F4F5] cursor-pointer"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </nav>
           </div>
 
-          {/* Mobile Full-Height Drawer */}
+          {/* Mobile Drawer */}
           {mobileMenuOpen && (
-            <div className="xl:hidden bg-black/95 backdrop-blur-2xl border-b border-neutral-800 px-5 pt-4 pb-8 max-h-[calc(100vh-110px)] overflow-y-auto">
-              <div className="divide-y divide-neutral-800/80">
+            <div className="xl:hidden bg-[#060607]/95 backdrop-blur-xl border-b border-[rgba(255,255,255,0.08)] px-5 pt-4 pb-8 max-h-[calc(100vh-88px)] overflow-y-auto">
+              <div className="divide-y divide-[rgba(255,255,255,0.08)]">
                 {(
                   [
                     {
@@ -527,11 +511,11 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                           cur === group.key ? null : group.key,
                         )
                       }
-                      className="w-full flex items-center justify-between py-2 text-[17px] font-medium text-white bg-transparent border-0 cursor-pointer"
+                      className="w-full flex items-center justify-between py-2 text-[15px] font-medium text-[#F4F4F5] bg-transparent border-0 cursor-pointer"
                     >
                       {group.label}
                       <ChevronDown
-                        className={`w-4 h-4 text-neutral-400 transition-transform ${mobileAccordion === group.key ? "rotate-180" : ""}`}
+                        className={`w-4 h-4 text-[#71717A] transition-transform ${mobileAccordion === group.key ? "rotate-180" : ""}`}
                       />
                     </button>
                     {mobileAccordion === group.key && (
@@ -543,17 +527,17 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                               href={item.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-2.5 text-[14.5px] text-neutral-300 hover:text-white no-underline py-1"
+                              className="flex items-center gap-2 text-[14px] text-[#A1A1AA] hover:text-[#F4F4F5] no-underline py-1"
                             >
                               {item.title}
-                              <ArrowUpRight className="w-3.5 h-3.5 text-neutral-500" />
+                              <ArrowUpRight className="w-3.5 h-3.5 text-[#71717A]" />
                             </a>
                           ) : (
                             <Link
                               key={item.title}
                               href={item.href}
                               onClick={() => setMobileMenuOpen(false)}
-                              className="block text-[14.5px] text-neutral-300 hover:text-white no-underline py-1"
+                              className="block text-[14px] text-[#A1A1AA] hover:text-[#F4F4F5] no-underline py-1"
                             >
                               {item.title}
                             </Link>
@@ -568,7 +552,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/vertex/plans"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1 text-[17px] font-medium text-white no-underline"
+                    className="block py-1 text-[15px] font-medium text-[#F4F4F5] no-underline"
                   >
                     Plans
                   </Link>
@@ -577,7 +561,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/vertex/resellers"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-1 text-[17px] font-medium text-white no-underline"
+                    className="block py-1 text-[15px] font-medium text-[#F4F4F5] no-underline"
                   >
                     Resellers
                   </Link>
@@ -587,9 +571,8 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                     href={VERTEX_LINKS.discord}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 py-1 text-[17px] font-medium text-white no-underline"
+                    className="inline-flex items-center gap-2 py-1 text-[15px] font-medium text-[#F4F4F5] no-underline"
                   >
-                    <BrandIcon slug="discord" alt="Discord" className="w-5 h-5" />
                     Discord Community
                   </a>
                 </div>
@@ -600,7 +583,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   href={VERTEX_LINKS.panel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="vx-btn-primary w-full justify-center"
+                  className="btn-primary w-full justify-center"
                 >
                   Open Panel
                   <ArrowUpRight className="w-4 h-4" />
@@ -611,7 +594,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen(false);
                     openSalesModal("paid");
                   }}
-                  className="vx-btn-secondary w-full justify-center"
+                  className="btn-secondary w-full justify-center"
                 >
                   Order Dedicated IPv4
                 </button>
@@ -620,47 +603,39 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
           )}
         </header>
 
-        {/* Main Content */}
-        <main className="relative z-10">{children}</main>
+        {/* Main Content Locked to 1200px Structural Spine */}
+        <main className="relative z-10 vx-spine">{children}</main>
 
-        {/* Global Footer */}
+        {/* Global Footer Locked to 1200px Structural Spine */}
         <footer className="vx-footer relative z-10">
-          <div className="vx-container">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-10 pb-14">
-              {/* Brand Col */}
+          <div className="vx-spine px-5 md:px-8 pt-14 pb-8">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-10 pb-12">
               <div className="col-span-2 md:col-span-1 space-y-4">
                 <Link
                   href="/vertex"
-                  className="inline-flex items-center gap-2.5 text-white no-underline"
+                  className="inline-flex items-center gap-2 text-[#F4F4F5] no-underline"
                 >
-                  <VertexMark className="h-6 w-6 text-white" />
-                  <span className="text-[19px] font-semibold tracking-[-0.03em]">
+                  <VertexMark className="h-5 w-5 text-[#F4F4F5]" />
+                  <span className="text-[17px] font-semibold tracking-[-0.02em]">
                     Vertex
                   </span>
                 </Link>
-                <p className="text-[13px] text-neutral-400 leading-relaxed max-w-[230px]">
-                  Bare-metal AMD Ryzen 9 5950X KVM hosting across Frankfurt, New York, and Singapore.
+                <p className="text-[13px] text-[#A1A1AA] leading-relaxed max-w-[230px]">
+                  Bare-metal AMD Ryzen 9 5950X KVM hosting across DE-FRA-01, US-NYC-01, and IN-BOM-01.
                 </p>
-                <div className="flex items-center gap-2.5 pt-1">
-                  <BrandIcon slug="amd" alt="AMD" className="w-5 h-5 opacity-75" />
-                  <BrandIcon slug="proxmox" alt="Proxmox" className="w-4 h-4 opacity-80" />
-                  <BrandIcon slug="cloudflare" alt="Cloudflare" className="w-4 h-4 opacity-80" />
-                  <BrandIcon slug="docker" alt="Docker" className="w-4 h-4 opacity-80" />
+                <div className="vx-mono text-[11px] uppercase tracking-[0.1em] text-[#71717A]">
+                  PROXMOX VE · KVM · DDR4 ECC
                 </div>
               </div>
 
-              {/* Compute */}
               <div>
-                <h3 className="text-[13.5px] font-semibold text-white mb-4">
+                <h3 className="vx-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A] font-medium mb-4">
                   Compute
                 </h3>
-                <ul className="space-y-3 list-none p-0 m-0">
+                <ul className="space-y-2.5 list-none p-0 m-0">
                   <li>
                     <Link href="/vertex/plans" className="vx-footer-link">
                       Free BOLTs VPS
-                      <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">
-                        Free
-                      </span>
                     </Link>
                   </li>
                   <li>
@@ -681,12 +656,11 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                 </ul>
               </div>
 
-              {/* 1-Click Apps */}
               <div>
-                <h3 className="text-[13.5px] font-semibold text-white mb-4">
+                <h3 className="vx-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A] font-medium mb-4">
                   1-Click Apps
                 </h3>
-                <ul className="space-y-3 list-none p-0 m-0">
+                <ul className="space-y-2.5 list-none p-0 m-0">
                   <li>
                     <Link href="/vertex/apps#pterodactyl" className="vx-footer-link">
                       Pterodactyl + Wings
@@ -710,12 +684,11 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                 </ul>
               </div>
 
-              {/* Resources */}
               <div>
-                <h3 className="text-[13.5px] font-semibold text-white mb-4">
+                <h3 className="vx-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A] font-medium mb-4">
                   Resources
                 </h3>
-                <ul className="space-y-3 list-none p-0 m-0">
+                <ul className="space-y-2.5 list-none p-0 m-0">
                   <li>
                     <Link href="/vertex/guides" className="vx-footer-link">
                       Operational Guides
@@ -744,12 +717,11 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                 </ul>
               </div>
 
-              {/* Community */}
               <div>
-                <h3 className="text-[13.5px] font-semibold text-white mb-4">
+                <h3 className="vx-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A] font-medium mb-4">
                   Community
                 </h3>
-                <ul className="space-y-3 list-none p-0 m-0">
+                <ul className="space-y-2.5 list-none p-0 m-0">
                   <li>
                     <a
                       href={VERTEX_LINKS.discord}
@@ -757,7 +729,6 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                       rel="noopener noreferrer"
                       className="vx-footer-link"
                     >
-                      <BrandIcon slug="discord" alt="Discord" className="w-3.5 h-3.5" />
                       discord.gg/freevps
                     </a>
                   </li>
@@ -787,29 +758,29 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Zero-IPv4 SSH Relay Bar with Watermelon CopyConfirmPill */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-7 border-t border-neutral-800/80">
-              <div className="flex flex-wrap items-center gap-3">
+            {/* Zero-IPv4 SSH Relay & Telemetry Status Bar */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-6 border-t border-[rgba(255,255,255,0.08)]">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/vertex/status"
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-800 bg-neutral-950 text-[12.5px] text-neutral-300 no-underline hover:border-neutral-700 transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#0B0B0D] vx-mono text-[11.5px] text-[#E4E4E7] no-underline hover:border-[rgba(255,255,255,0.24)] transition-colors"
                 >
                   <span
-                    className={`w-2 h-2 rounded-full ${isMaintenance ? "bg-amber-400" : "bg-emerald-400"}`}
+                    className={`w-1.5 h-1.5 rounded-full ${isMaintenance ? "bg-[#A1A1AA]" : "bg-[#22C55E]"}`}
                   />
                   <span>
                     {isMaintenance
-                      ? "Scheduled Maintenance"
-                      : `${operationalNodes}/${totalNodes} Ryzen 9 nodes operational`}
+                      ? "MAINTENANCE"
+                      : `${operationalNodes}/${totalNodes} NODES ONLINE`}
                   </span>
                 </Link>
-                <span className="text-[12.5px] text-neutral-500">
-                  Need 24/7 help? Ask Eon on{" "}
+                <span className="text-[13px] text-[#A1A1AA]">
+                  24/7 engineering support via{" "}
                   <a
                     href={VERTEX_LINKS.discord}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-neutral-300 hover:text-white underline underline-offset-4"
+                    className="text-[#E4E4E7] hover:text-white underline underline-offset-4"
                   >
                     Discord
                   </a>
@@ -817,32 +788,32 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[12.5px] text-neutral-500 inline-flex items-center gap-1.5">
+                <span className="vx-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A] inline-flex items-center gap-1.5">
                   <Terminal className="w-3.5 h-3.5" />
-                  Zero-IPv4 relay
+                  ZERO-IPV4 RELAY
                 </span>
                 <CopyConfirmPill value={sshCmd} />
               </div>
             </div>
 
-            <div className="pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12.5px] text-neutral-500">
-              <span>© 2026 Vertex Nodes. Cookieless marketing site.</span>
+            <div className="pt-6 border-t border-[rgba(255,255,255,0.08)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12.5px] text-[#A1A1AA]">
+              <span>© 2026 Vertex Nodes. Cookieless infrastructure storefront.</span>
               <div className="flex items-center gap-6">
                 <Link
                   href="/vertex/terms"
-                  className="hover:text-neutral-200 text-neutral-500 no-underline transition-colors"
+                  className="hover:text-[#F4F4F5] text-[#A1A1AA] no-underline transition-colors"
                 >
                   Terms of Service
                 </Link>
                 <Link
                   href="/vertex/privacy"
-                  className="hover:text-neutral-200 text-neutral-500 no-underline transition-colors"
+                  className="hover:text-[#F4F4F5] text-[#A1A1AA] no-underline transition-colors"
                 >
                   Privacy Policy
                 </Link>
                 <Link
                   href="/vertex/status"
-                  className="hover:text-neutral-200 text-neutral-500 no-underline transition-colors"
+                  className="hover:text-[#F4F4F5] text-[#A1A1AA] no-underline transition-colors"
                 >
                   Status
                 </Link>
@@ -854,48 +825,48 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
         {/* Search Command Modal (Cmd/Ctrl + K) */}
         {searchOpen && (
           <div
-            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-start justify-center pt-[12vh] px-4"
+            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
             onClick={() => setSearchOpen(false)}
           >
             <div
-              className="w-full max-w-[580px] rounded-2xl bg-neutral-950 border border-neutral-800 shadow-2xl overflow-hidden"
+              className="w-full max-w-[580px] rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.16)] shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center gap-3 px-4 py-3.5 border-b border-neutral-800">
-                <Search className="w-4 h-4 text-neutral-400 shrink-0" />
+              <div className="flex items-center gap-3 px-4 py-3 border-b border-[rgba(255,255,255,0.08)]">
+                <Search className="w-4 h-4 text-[#71717A] shrink-0" />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search plans, Pterodactyl, VMGuard, BOLTs, resellers..."
-                  className="w-full bg-transparent text-white text-[14.5px] outline-none placeholder:text-neutral-500"
+                  className="w-full bg-transparent text-[#F4F4F5] text-[14px] outline-none placeholder:text-[#71717A]"
                 />
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
-                  className="vx-mono text-[11px] text-neutral-400 hover:text-white px-2 py-1 rounded-md border border-neutral-800 bg-neutral-900 cursor-pointer"
+                  className="vx-mono text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5] px-2 py-1 rounded-[2px] border border-[rgba(255,255,255,0.12)] bg-[#111114] cursor-pointer"
                 >
                   ESC
                 </button>
               </div>
-              <div className="max-h-[360px] overflow-y-auto p-2 space-y-1">
+              <div className="max-h-[360px] overflow-y-auto p-1.5 space-y-0.5">
                 {filteredSearch.map((item) => (
                   <Link
                     key={item.title}
                     href={item.href}
                     onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-neutral-900 text-white no-underline transition-colors"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-[2px] hover:bg-[#111114] text-[#F4F4F5] no-underline transition-colors"
                   >
-                    <span className="text-[14px] font-medium">{item.title}</span>
-                    <span className="text-[11.5px] text-neutral-400 bg-neutral-900 border border-neutral-800 px-2 py-0.5 rounded-md">
+                    <span className="text-[13.5px] font-medium">{item.title}</span>
+                    <span className="vx-mono text-[10.5px] uppercase tracking-[0.08em] text-[#A1A1AA] bg-[#060607] border border-[rgba(255,255,255,0.08)] px-2 py-0.5 rounded-[2px]">
                       {item.category}
                     </span>
                   </Link>
                 ))}
                 {filteredSearch.length === 0 && (
-                  <div className="py-8 text-center text-[13.5px] text-neutral-500">
-                    No matching pages for &ldquo;{searchQuery}&rdquo;.
+                  <div className="py-8 text-center text-[13px] text-[#71717A]">
+                    No matching routes for &ldquo;{searchQuery}&rdquo;.
                   </div>
                 )}
               </div>
@@ -903,25 +874,24 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Upgraded Paid IPv4 / Reseller Crypto Ticket Modal (Real Coin SVGs + Liquid Metal CTA) */}
+        {/* Paid IPv4 / Reseller Crypto Ticket Modal */}
         {salesOpen && (
           <div
-            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setSalesOpen(false)}
           >
             <div
-              className="w-full max-w-[540px] rounded-2xl bg-neutral-950 border border-neutral-800 p-6 md:p-7 shadow-2xl"
+              className="w-full max-w-[540px] rounded-[4px] bg-[#0B0B0D] border border-[rgba(255,255,255,0.16)] p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-4 mb-5">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-neutral-800 bg-neutral-900 text-[12px] font-medium text-neutral-300 mb-3">
-                    <BrandIcon slug="discord" alt="Discord" className="w-3.5 h-3.5" />
+                  <span className="eyebrow-tag">
                     {salesTopic === "reseller"
-                      ? "Reseller Onboarding"
-                      : "Crypto Dedicated IPv4"}
-                  </div>
-                  <h3 className="text-[22px] font-semibold text-white tracking-[-0.02em]">
+                      ? "RESELLER ONBOARDING"
+                      : "DEDICATED IPV4 · CRYPTO"}
+                  </span>
+                  <h3 className="text-[20px] font-semibold text-[#F4F4F5] tracking-[-0.02em]">
                     {salesTopic === "reseller"
                       ? "Apply for the Vertex Reseller Program"
                       : "Order Paid Dedicated IPv4 KVM"}
@@ -931,29 +901,28 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setSalesOpen(false)}
                   aria-label="Close modal"
-                  className="w-8 h-8 rounded-full border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-white flex items-center justify-center cursor-pointer"
+                  className="w-8 h-8 rounded-[4px] border border-[rgba(255,255,255,0.12)] bg-[#111114] text-[#A1A1AA] hover:text-[#F4F4F5] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="text-[14px] text-neutral-400 leading-relaxed mb-5">
+              <p className="text-[14px] text-[#A1A1AA] leading-relaxed mb-5">
                 {salesTopic === "reseller"
                   ? "Choose Zero Cost ($0 upfront, up to 30% markup) or Own Inventory (100% revenue, unlimited pricing) via our Discord partner team. Instant NOWPayments & Maxelpay settlement."
                   : PAID_VPS_CONFIG.quoteNotice}
               </p>
 
-              {/* Official Full-Color Crypto Selector */}
-              <div className="rounded-xl border border-neutral-800 bg-black/60 p-4 mb-5">
+              <div className="rounded-[2px] border border-[rgba(255,255,255,0.08)] bg-[#060607] p-4 mb-5">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[12px] font-medium text-neutral-400">
-                    Select preferred crypto settlement
+                  <span className="vx-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">
+                    CRYPTO SETTLEMENT RAIL
                   </span>
-                  <span className="vx-mono text-[11px] text-emerald-400">
+                  <span className="vx-mono text-[11px] text-[#E4E4E7]">
                     NOWPayments · Maxelpay
                   </span>
                 </div>
-                <div className="grid grid-cols-5 gap-2">
+                <div className="grid grid-cols-5 gap-[1px] bg-[rgba(255,255,255,0.08)] border border-[rgba(255,255,255,0.08)]">
                   {CRYPTO_CURRENCIES.map((coin) => {
                     const active = selectedCoin === coin.id;
                     return (
@@ -961,13 +930,13 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                         key={coin.id}
                         type="button"
                         onClick={() => setSelectedCoin(coin.id)}
-                        className={`flex flex-col items-center gap-1.5 py-2.5 px-1.5 rounded-xl border transition-colors cursor-pointer ${
+                        className={`flex flex-col items-center gap-1.5 py-2.5 px-1.5 transition-colors cursor-pointer border-0 ${
                           active
-                            ? "bg-neutral-900 border-blue-500/70 text-white"
-                            : "bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:border-neutral-700 hover:text-white"
+                            ? "bg-[#111114] text-[#F4F4F5]"
+                            : "bg-[#0B0B0D] text-[#A1A1AA] hover:text-[#F4F4F5]"
                         }`}
                       >
-                        <BrandIcon slug={coin.slug} alt={coin.name} className="w-6 h-6" />
+                        <BrandIcon slug={coin.slug} alt={coin.name} className="w-5 h-5" />
                         <span className="vx-mono text-[11px] font-medium">
                           {coin.symbol}
                         </span>
@@ -975,23 +944,11 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                     );
                   })}
                 </div>
-                <div className="mt-3 pt-3 border-t border-neutral-800/80 grid grid-cols-2 gap-2.5 text-[12px] text-neutral-300">
-                  <div className="inline-flex items-center gap-2">
-                    <Globe className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                    <span>Dedicated Public IPv4</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                    <span>Zero 72h activity checks</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2">
-                    <Cpu className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
-                    <span>Ryzen 9 5950X · NVMe</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2">
-                    <BrandIcon slug="windows" alt="Windows" className="w-3.5 h-3.5" />
-                    <span>Linux &amp; Windows ISOs</span>
-                  </div>
+                <div className="mt-3 pt-3 border-t border-[rgba(255,255,255,0.08)] grid grid-cols-2 gap-2 text-[12px] text-[#E4E4E7]">
+                  <div>Dedicated Public IPv4</div>
+                  <div>Zero 72h activity checks</div>
+                  <div>Ryzen 9 5950X · NVMe</div>
+                  <div>Linux &amp; Windows ISOs</div>
                 </div>
               </div>
 
@@ -1000,13 +957,8 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   href={VERTEX_LINKS.discord}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="vx-btn-primary py-2.5 px-5 text-[14px]"
+                  className="btn-primary text-[13.5px]"
                 >
-                  <BrandIcon
-                    slug="discord"
-                    alt="Discord"
-                    className="w-4 h-4 brightness-0 invert"
-                  />
                   Open Discord Ticket
                   <ArrowRight className="w-4 h-4" />
                 </a>
@@ -1014,7 +966,7 @@ export function VertexV2Shell({ children }: { children: React.ReactNode }) {
                   href={VERTEX_LINKS.panel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="vx-btn-secondary py-2.5 text-[14px]"
+                  className="btn-secondary text-[13.5px]"
                 >
                   Open Panel
                 </a>
