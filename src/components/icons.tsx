@@ -239,7 +239,13 @@ export function NginxBrandIcon(props: IconProps) {
   );
 }
 
-export function CpuModuleDrawing() {
+export function CpuModuleDrawing({ activeLayer }: { activeLayer?: number }) {
+  const layers = [
+    { y: 54, delay: "0ms" },
+    { y: 45, delay: "50ms" },
+    { y: 36, delay: "90ms" },
+    { y: 27, delay: "120ms" },
+  ];
   return (
     <svg
       className="module-drawing cpu"
@@ -259,53 +265,32 @@ export function CpuModuleDrawing() {
         d="M4 78h46l20-11h24m76-40h23l13-7h29"
       />
       <g transform="translate(37 -3) scale(1.25)">
-        <g transform="translate(36 54)">
-          <g
-            className="module-part"
-            style={{ "--module-delay": "0ms" } as React.CSSProperties}
-          >
-            <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-            <path className="plate-side" d="m0 0 24 13v4L0 4z" />
-            <path className="plate-end" d="m24 13 25-13v4L24 17z" />
+        {layers.map((layer, idx) => (
+          <g key={layer.y} transform={`translate(36 ${layer.y})`}>
+            <g
+              className="module-part"
+              data-active={activeLayer === idx ? "true" : undefined}
+              style={{ "--module-delay": layer.delay } as React.CSSProperties}
+            >
+              <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
+              <path className="plate-side" d="m0 0 24 13v4L0 4z" />
+              <path className="plate-end" d="m24 13 25-13v4L24 17z" />
+            </g>
           </g>
-        </g>
-        <g transform="translate(36 45)">
-          <g
-            className="module-part"
-            style={{ "--module-delay": "65ms" } as React.CSSProperties}
-          >
-            <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-            <path className="plate-side" d="m0 0 24 13v4L0 4z" />
-            <path className="plate-end" d="m24 13 25-13v4L24 17z" />
-          </g>
-        </g>
-        <g transform="translate(36 36)">
-          <g
-            className="module-part"
-            style={{ "--module-delay": "130ms" } as React.CSSProperties}
-          >
-            <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-            <path className="plate-side" d="m0 0 24 13v4L0 4z" />
-            <path className="plate-end" d="m24 13 25-13v4L24 17z" />
-          </g>
-        </g>
-        <g transform="translate(36 27)">
-          <g
-            className="module-part"
-            style={{ "--module-delay": "195ms" } as React.CSSProperties}
-          >
-            <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-            <path className="plate-side" d="m0 0 24 13v4L0 4z" />
-            <path className="plate-end" d="m24 13 25-13v4L24 17z" />
-          </g>
-        </g>
+        ))}
         <path d="m49 26 11-5 12 6-11 6z" className="chip-center" />
       </g>
     </svg>
   );
 }
 
-export function ContainersModuleDrawing() {
+export function ContainersModuleDrawing({ litPods }: { litPods?: number[] }) {
+  const pods = [
+    { pos: "96 38", delay: "0ms" },
+    { pos: "66 53", delay: "50ms" },
+    { pos: "125 52", delay: "90ms" },
+    { pos: "96 68", delay: "120ms" },
+  ];
   return (
     <svg
       className="module-drawing containers"
@@ -325,46 +310,22 @@ export function ContainersModuleDrawing() {
         d="M4 78h46l20-11h24m76-40h23l13-7h29"
       />
       <path className="bus" d="m63 68 59-31 58 30-59 32z" />
-      <g transform="translate(96 38)">
-        <g
-          className="module-part"
-          style={{ "--module-delay": "0ms" } as React.CSSProperties}
-        >
-          <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-          <path className="plate-side" d="m0 0 24 13v11L0 11z" />
-          <path className="plate-end" d="m24 13 25-13v11L24 24z" />
-        </g>
-      </g>
-      <g transform="translate(66 53)">
-        <g
-          className="module-part"
-          style={{ "--module-delay": "60ms" } as React.CSSProperties}
-        >
-          <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-          <path className="plate-side" d="m0 0 24 13v11L0 11z" />
-          <path className="plate-end" d="m24 13 25-13v11L24 24z" />
-        </g>
-      </g>
-      <g transform="translate(125 52)">
-        <g
-          className="module-part"
-          style={{ "--module-delay": "120ms" } as React.CSSProperties}
-        >
-          <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-          <path className="plate-side" d="m0 0 24 13v11L0 11z" />
-          <path className="plate-end" d="m24 13 25-13v11L24 24z" />
-        </g>
-      </g>
-      <g transform="translate(96 68)">
-        <g
-          className="module-part"
-          style={{ "--module-delay": "180ms" } as React.CSSProperties}
-        >
-          <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
-          <path className="plate-side" d="m0 0 24 13v11L0 11z" />
-          <path className="plate-end" d="m24 13 25-13v11L24 24z" />
-        </g>
-      </g>
+      {pods.map((pod, idx) => {
+        const hasFilter = litPods && litPods.length > 0;
+        const isLit = !hasFilter || litPods.includes(idx);
+        return (
+          <g key={pod.pos} transform={`translate(${pod.pos})`}>
+            <g
+              className={`module-part${hasFilter ? (isLit ? " pod-lit" : " pod-dim") : ""}`}
+              style={{ "--module-delay": pod.delay } as React.CSSProperties}
+            >
+              <path className="plate-top" d="m0 0 24-12 25 12-25 13z" />
+              <path className="plate-side" d="m0 0 24 13v11L0 11z" />
+              <path className="plate-end" d="m24 13 25-13v11L24 24z" />
+            </g>
+          </g>
+        );
+      })}
     </svg>
   );
 }

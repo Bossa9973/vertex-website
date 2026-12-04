@@ -96,6 +96,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
+          data-open={menuOpen}
           hidden={!menuOpen}
           onClick={() => setMenuOpen(false)}
         >

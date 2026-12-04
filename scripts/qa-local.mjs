@@ -67,6 +67,38 @@ async function main() {
     await page.click(".view-close");
     await page.waitForTimeout(250);
 
+    // Test standalone VPS & Docker sections (ClipTabs + SmoothAccordion)
+    await page.locator("#vps").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    await page.locator('#vps button[role="tab"]:has-text("Debian 13")').click();
+    await page.locator('#vps button.accordion-trigger').click();
+    await page.waitForTimeout(350);
+    const vpsState = await page.evaluate(() => ({
+      clipPath: document.querySelector("#vps .preset-tabs-active")?.style.clipPath,
+      cmd: document.querySelector("#vps .console-body .console-line span:last-child")?.textContent,
+      expanded: document.querySelector("#vps .accordion-trigger")?.getAttribute("aria-expanded"),
+    }));
+    await page.locator("#vps").screenshot({ path: path.join(OUT_DIR, "qa-vps-band-1440.png") });
+
+    await page.locator("#docker").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    await page.locator('#docker button[role="tab"]:has-text("Node.js")').click();
+    await page.waitForTimeout(350);
+    const dockerState = await page.evaluate(() => ({
+      clipPath: document.querySelector("#docker .preset-tabs-active")?.style.clipPath,
+      cmd: document.querySelector("#docker .console-body .console-line span:last-child")?.textContent,
+      litCount: document.querySelectorAll("#docker .pod-lit").length,
+    }));
+    await page.locator("#docker").screenshot({ path: path.join(OUT_DIR, "qa-docker-band-1440.png") });
+
+    // Test FAQ SmoothAccordion
+    await page.locator("#faq").scrollIntoViewIfNeeded();
+    await page.locator("#faq .accordion-trigger").first().click();
+    await page.waitForTimeout(300);
+    const faqExpanded = await page.evaluate(() =>
+      document.querySelector("#faq .accordion-trigger")?.getAttribute("aria-expanded"),
+    );
+
     // Test Credit calculator
     await page.locator('label.offer:has(input[value="30000"])').click();
     await page.locator('.resource[data-cost="500"] button[data-change="1"]').click();
@@ -142,6 +174,9 @@ async function main() {
       imgCheck,
       blueprintState,
       viewerState,
+      vpsState,
+      dockerState,
+      faqExpanded,
       calcActive,
       calcReset,
       privacyStatus: privRes?.status(),
