@@ -1,0 +1,123 @@
+/* Instrument controls and motion for the hardware stage. */
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.line-mask {
+  display: block;
+  overflow: clip;
+  padding: .055em .06em .09em 0;
+  margin: -.055em -.06em -.09em 0;
+}
+.line-mask > span { display: block; }
+.machine-art .layer { transition: translate .45s cubic-bezier(.2,.72,.18,1); }
+.machine-art .top { translate: 0 calc(-1 * var(--spread, 0px)); }
+.machine-art .bottom { translate: 0 calc(.65 * var(--spread, 0px)); }
+.machine-art .blueprint-image {
+  z-index: 2;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .85s cubic-bezier(.7,0,.15,1);
+}
+.drawing-mode .blueprint-image { clip-path: inset(0 0% 0 0); }
+.drawing-mode .layer { animation-play-state: paused; translate: 0 0; }
+.drawing-mode .machine-art .layer { opacity: 0; transition: opacity .15s .6s; }
+.drawing-guide {
+  pointer-events: none;
+  position: absolute;
+  inset: 5% 5% 8%;
+  opacity: 0;
+  transition: opacity .5s;
+  z-index: -1;
+}
+.drawing-mode .drawing-guide { opacity: .75; }
+.guide-top, .guide-side { position: absolute; color: #5981db; }
+.guide-top { left: 13%; right: 11%; top: 3%; border-top: 1px solid; transform: scaleX(0); }
+.guide-side { left: 8%; top: 14%; bottom: 12%; border-left: 1px solid; transform: scaleY(0); }
+.guide-top, .guide-side {transition: transform .6s cubic-bezier(.2,.7,.2,1);}
+.drawing-mode .guide-top, .drawing-mode .guide-side {transform: scale(1);}
+.guide-top::before, .guide-top::after, .guide-side::before, .guide-side::after {
+  content: ""; position: absolute; background: currentColor;
+}
+.guide-top::before, .guide-top::after { height: 7px; width: 1px; top: -4px; }
+.guide-top::after { right: 0; }
+.guide-side::before, .guide-side::after { width: 7px; height: 1px; left: -4px; }
+.guide-side::after { bottom: 0; }
+.blueprint-toggle {
+  position: absolute; bottom: 6%; left: 5%; min-height: 32px;
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid #bfc8d7; background: #f7f8faeb; border-radius: 20px;
+  padding: 0 12px; font-size: 12px; font-weight: 600;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.blueprint-toggle[hidden] { display:none; }
+.blueprint-toggle .icon { width: 14px; height:14px; }
+.blueprint-toggle:hover, .blueprint-toggle[aria-pressed=true] { color: #1640bd; background: #e6eeff; border-color: #6993ef; }
+.start-band { color: #fff; }
+.runtime-top { min-height: 82px; position: relative; }
+.module-drawing {
+  height: 112px; width: 45%; position: absolute; right: -3%; top: 50%;
+  transform: translateY(-50%); color: #436bb8; overflow: visible; pointer-events:none;
+}
+.module-drawing .trace { stroke: #8dadd4; stroke-width: .9; }
+.module-drawing .pulse { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 8 92; }
+.plate-top { fill: #f4f8ff; }
+.plate-side { fill: #aac6f5; }
+.plate-end { fill: #658ce1; }
+.chip-center { fill: #2758d2; stroke: none; }
+.bus { fill:#d7e3fc; stroke:#7596d7; }
+.containers .plate-top { fill: #d9e8ff; }
+.containers .plate-side { fill: #628ef2; }
+.containers .plate-end { fill: #315ac7; }
+.module-part { transition: transform .5s cubic-bezier(.22,1,.36,1) var(--module-delay); }
+.runtime:is(:hover,:focus-within) .module-part { transform: translateY(-6px); }
+.allocation-meter {
+  height: 3px; overflow: hidden; border-radius: 3px; margin: 7px 0 0;
+  background: #45516a;
+}
+.allocation-meter span {
+  display:block; height:100%; background:#81abff; transform-origin:left;
+  transform: scaleX(var(--allocation,0)); transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.budget-summary { border-top:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .hero-copy h1 { animation: none; }
+  .line-mask > span { animation: typeset-in .92s cubic-bezier(.16,1,.3,1) both; }
+  .line-mask:nth-child(2) > span { animation-delay: 105ms; }
+  .runtime:not(.pending) .pulse { animation: route-signal 1.35s ease-out 2; }
+  .runtime:is(:hover,:focus-within) .pulse { animation: route-signal 1.6s linear infinite; }
+  .budget:not(.pending) .offer { animation: seat-row .55s cubic-bezier(.2,.7,.2,1) both; }
+  .offer:nth-of-type(2) { animation-delay: 50ms !important; }
+  .offer:nth-of-type(3) { animation-delay: 100ms !important; }
+  .offer:nth-of-type(4) { animation-delay: 150ms !important; }
+  #viewer[open] { animation: viewer-in .33s cubic-bezier(.2,.85,.2,1); }
+  #viewer[open]::backdrop { animation: backdrop-in .27s ease-out; }
+  details[open] > :is(.runtime-more,p) { animation: seat-row .3s ease-out; }
+  .runtime.docker.reveal { transition-delay: 65ms; }
+  .btn:hover .icon { transform: translateX(2px); }
+  .btn .icon { transition: transform .23s ease-out; }
+  @keyframes typeset-in { from { transform:translateY(109%) rotate(2deg); } to { transform:translateY(0) rotate(0); } }
+  @keyframes route-signal { from { stroke-dashoffset: 100; } to {stroke-dashoffset:0;} }
+  @keyframes seat-row { from { opacity: 0; transform:translateY(9px); } to { opacity:1;transform:none; } }
+  @keyframes viewer-in { from { opacity:0;transform:translateY(15px) scale(.976); } to { opacity:1;transform:none; } }
+  @keyframes backdrop-in { from {opacity:0;} to {opacity:1;} }
+}
+@media (min-width:701px) and (max-width:1050px) {
+  .runtime-top { flex-direction:column; align-items:flex-start; gap:7px; }
+  .module-drawing { width:49%; }
+}
+@media (max-width:700px) {
+  .blueprint-toggle { min-height:29px; bottom:5%; font-size:11px; }
+  .runtime-top { min-height:72px; }
+  .runtime-type { max-width:6.8em; }
+  .module-drawing { width:43%; right:-2%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .module-part, .machine-art .layer { translate:0 0 !important; transform:none !important; }
+  .machine-art .blueprint-image, .drawing-guide, .guide-side, .guide-top { transition:none; }
+}
+

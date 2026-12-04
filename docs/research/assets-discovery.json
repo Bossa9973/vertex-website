@@ -1,0 +1,30 @@
+{
+  "images": [
+    {
+      "src": "https://nodaroo.com/favicon.ico",
+      "alt": "Icon for nodaroo.com",
+      "width": 0,
+      "height": 0,
+      "classes": "_77a24d0cbce7cb594f3b92db _d055d7b469009d805bca4d8e",
+      "parentClasses": "_e6238173311f716f1a142aa2",
+      "siblings": 1,
+      "position": "static",
+      "zIndex": "auto"
+    }
+  ],
+  "videos": [],
+  "backgroundImages": [],
+  "svgCount": 0,
+  "fonts": [
+    "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji",
+    "sans-serif",
+    "monospace"
+  ],
+  "favicons": [],
+  "smoothScrollCheck": {
+    "htmlClasses": "",
+    "bodyClasses": "",
+    "scrollBehavior": "auto",
+    "scrollPaddingTop": "auto"
+  }
+}

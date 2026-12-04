@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nodaroo — Free VPS & Docker hosting</title>
+    <meta
+      name="description"
+      content="Start with a free Linux VPS or Docker container. Host Minecraft, Python, Node.js, and Nginx, then add hosting resources with prepaid credits."
+    />
+    <meta name="theme-color" content="#f7f8fa" />
+    <link rel="icon" href="/mark.png" />
+    <link
+      rel="preload"
+      href="/assets/inter-tight.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/motion.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg
+      aria-hidden="true"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol
+        id="console"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m4 6 5 5-5 5m8 1h7" />
+      </symbol>
+      <symbol
+        id="cube"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" />
+      </symbol>
+      <symbol
+        id="layers"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m12 3 10 5-10 5L2 8zm-9 9 9 4.5 9-4.5m-18 5 9 4.5 9-4.5" />
+      </symbol>
+      <symbol
+        id="chev"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol
+        id="plus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M12 5v14" />
+      </symbol>
+      <symbol
+        id="minus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol
+        id="expand"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+      </symbol>
+      <symbol
+        id="chip"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="5" y="5" width="14" height="14" rx="2" />
+        <rect x="9" y="9" width="6" height="6" />
+        <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3" />
+      </symbol>
+      <symbol
+        id="check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+      <symbol
+        id="server"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="3" width="18" height="7" rx="1" />
+        <rect x="3" y="14" width="18" height="7" rx="1" />
+        <path d="M6 6.5h1m-1 11h1" />
+      </symbol>
+      <symbol
+        id="menu"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 7h18M3 12h18M3 17h18" />
+      </symbol>
+      <symbol
+        id="close"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol
+        id="wallet"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="M2 10h20" />
+      </symbol>
+      <symbol
+        id="rotate"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" />
+      </symbol>
+      <symbol
+        id="mouse"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="6" y="2" width="12" height="20" rx="6" />
+        <path d="M12 6v4" />
+      </symbol>
+      <symbol
+        id="pin"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+        <circle cx="12" cy="10" r="2" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar"><span class="reading-progress" aria-hidden="true"></span>
+      <div class="shell navrow">
+        <a class="wordmark" href="/" aria-label="Nodaroo home"
+          ><img src="/mark.png" alt="" />Nodaroo</a
+        >
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#platform">Platform</a><a href="#credits">Credits</a
+          ><a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn dark" href="https://free.nodaroo.com/"
+            ><svg aria-hidden="true" class="icon">
+              <use href="#console"></use></svg
+            >Dashboard</a
+          ><button
+            class="mobile-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Open menu"
+          >
+            <svg aria-hidden="true" class="icon"><use href="#menu"></use></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="#platform">Platform</a><a href="#credits">Credits</a
+        ><a href="#faq">FAQ</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="shell hero-wrap">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <i class="signal" aria-hidden="true"></i>Independent cloud hosting
+            </p>
+            <h1 id="headline">
+              <span class="line-mask"><span>Free hosting.</span></span> <span class="line-mask"><span>Full control<span class="accent">.</span></span></span>
+            </h1>
+            <p class="intro">
+              Run a Linux VPS, a game server, or your next app. Start free and
+              add resources as you grow.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="https://free.nodaroo.com/"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#console"></use></svg
+                >Start hosting free</a
+              ><a class="btn quiet" href="#platform"
+                >Explore platform
+                <svg aria-hidden="true" class="icon">
+                  <use href="#chev"></use></svg
+              ></a>
+            </div>
+          </div>
+          <div
+            class="machine-stage"
+            aria-label="Interactive exploded-view server illustration"
+          >
+            <div class="plot-grid"></div>
+            <i class="cross tl"></i><i class="cross tr"></i
+            ><i class="cross bl"></i><i class="cross br"></i>
+            <div class="machine-shadow"></div>
+            <div class="machine-art" id="machine-art">
+              <img
+                class="combined"
+                src="/assets/hardware/server.webp"
+                alt="Exploded three-layer Nodaroo compute node in graphite and cobalt blue"
+                fetchpriority="high"
+              />
+            </div>
+            
+  <div class="drawing-guide" aria-hidden="true">
+    <span class="guide-top"></span><span class="guide-side"></span>
+  </div>
+  <button id="blueprint" class="blueprint-toggle" type="button" aria-pressed="false" aria-controls="machine-art">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7h16M2 12h16M7 2v16m5-16v16"/></svg>
+    Blueprint
+  </button>
+            <button class="inspect" id="inspect">
+              <svg aria-hidden="true" class="icon"><use href="#cube"></use></svg
+              >Inspect in 3D
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="techstrip">
+        <div class="shell techrow">
+          <span class="strip-label">Deploy with</span
+          ><span class="techbrand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>Docker</title>
+              <path
+                d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"
+              /></svg
+            >Docker</span
+          ><span class="techbrand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>Ubuntu</title>
+              <path
+                d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"
+              /></svg
+            >Ubuntu</span
+          ><span class="techbrand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>Node.js</title>
+              <path
+                d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+              /></svg
+            >Node.js</span
+          ><span class="techbrand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>Python</title>
+              <path
+                d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"
+              /></svg
+            >Python</span
+          ><span class="techbrand"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>NGINX</title>
+              <path
+                d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"
+              /></svg
+            >NGINX</span
+          >
+        </div>
+      </div>
+      <section id="platform" class="shell block platform">
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow"><i class="section-mark"></i>The platform</p>
+            <h2>Two ways to deploy<span class="accent">.</span></h2>
+          </div>
+          <p>
+            Choose a Linux machine or a ready-to-run container. Manage both from
+            one dashboard.
+          </p>
+        </div>
+        <div class="platform-grid">
+          <article class="runtime vps reveal">
+            <div class="runtime-top">
+              <span class="runtime-icon"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#server"></use></svg></span
+              ><span class="runtime-type">Virtual machine</span>
+              <svg class="module-drawing cpu" aria-hidden="true" viewBox="0 0 240 105" fill="none" stroke="currentColor" stroke-linejoin="round"><path class="trace" d="M4 78h46l20-11h24m-65 19h27l17-9m97-50h23l13-7h29M5 69h31l18-10h18m94-7h28l19-11h22"/><path class="pulse" pathLength="100" d="M4 78h46l20-11h24m76-40h23l13-7h29"/><g transform="translate(37 -3) scale(1.25)"><g transform="translate(36 54)"><g class="module-part" style="--module-delay:0ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v4L0 4z"/><path class="plate-end" d="m24 13 25-13v4L24 17z"/></g></g><g transform="translate(36 45)"><g class="module-part" style="--module-delay:65ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v4L0 4z"/><path class="plate-end" d="m24 13 25-13v4L24 17z"/></g></g><g transform="translate(36 36)"><g class="module-part" style="--module-delay:130ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v4L0 4z"/><path class="plate-end" d="m24 13 25-13v4L24 17z"/></g></g><g transform="translate(36 27)"><g class="module-part" style="--module-delay:195ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v4L0 4z"/><path class="plate-end" d="m24 13 25-13v4L24 17z"/></g></g><path d="m49 26 11-5 12 6-11 6z" class="chip-center"/></g></svg>
+            </div>
+            <h3>Linux VPS</h3>
+            <p>
+              Choose your Linux image, set up SSH access, and take control of
+              your environment.
+            </p>
+            <div class="runtime-tech">Ubuntu · Debian · CentOS Stream</div>
+            <details>
+              <summary>
+                VPS details<span class="roundplus"
+                  ><svg aria-hidden="true" class="icon">
+                    <use href="#plus"></use></svg
+                ></span>
+              </summary>
+              <div class="runtime-more">
+                <p>
+                  Start with up to <b>4 GB RAM, 2 vCores, and 50 GB disk</b>.
+                  Recharge at least $5 in the dashboard to unlock increases to
+                  your VPS specs.
+                </p>
+                <p>
+                  Choose Ubuntu 24.04 or 22.04 LTS, Debian 13 or 12, or CentOS
+                  Stream 10 or 9. Use automatic placement or pick an available
+                  host. IPv6 is free. A public IPv4 address costs 2,500 credits.
+                </p>
+                <a class="textlink" href="https://free.nodaroo.com/"
+                  >Open the dashboard</a
+                >
+              </div>
+            </details>
+          </article>
+          <article class="runtime docker reveal">
+            <div class="runtime-top">
+              <span class="runtime-icon"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#cube"></use></svg></span
+              ><span class="runtime-type">Container runtime</span>
+              <svg class="module-drawing containers" aria-hidden="true" viewBox="0 0 240 105" fill="none" stroke="currentColor" stroke-linejoin="round"><path class="trace" d="M4 78h46l20-11h24m-65 19h27l17-9m97-50h23l13-7h29M5 69h31l18-10h18m94-7h28l19-11h22"/><path class="pulse" pathLength="100" d="M4 78h46l20-11h24m76-40h23l13-7h29"/><path class="bus" d="m63 68 59-31 58 30-59 32z"/><g transform="translate(96 38)"><g class="module-part" style="--module-delay:0ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v11L0 11z"/><path class="plate-end" d="m24 13 25-13v11L24 24z"/></g></g><g transform="translate(66 53)"><g class="module-part" style="--module-delay:60ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v11L0 11z"/><path class="plate-end" d="m24 13 25-13v11L24 24z"/></g></g><g transform="translate(125 52)"><g class="module-part" style="--module-delay:120ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v11L0 11z"/><path class="plate-end" d="m24 13 25-13v11L24 24z"/></g></g><g transform="translate(96 68)"><g class="module-part" style="--module-delay:180ms"><path class="plate-top" d="m0 0 24-12 25 12-25 13z"/><path class="plate-side" d="m0 0 24 13v11L0 11z"/><path class="plate-end" d="m24 13 25-13v11L24 24z"/></g></g></svg>
+            </div>
+            <h3>Docker containers</h3>
+            <p>
+              Bring a Minecraft world, a bot, or a web app online with the
+              Pterodactyl panel.
+            </p>
+            <div class="runtime-tech">Minecraft · Node.js · Python · Nginx</div>
+            <details>
+              <summary>
+                Container details<span class="roundplus"
+                  ><svg aria-hidden="true" class="icon">
+                    <use href="#plus"></use></svg
+                ></span>
+              </summary>
+              <div class="runtime-more">
+                <p>
+                  Your free workspace starts with
+                  <b
+                    >6 GB RAM, 2 shared vCores (200%), 50 GB disk, one server
+                    slot, and one extra port</b
+                  >. Allocate resources across servers from the dashboard.
+                </p>
+                <p>
+                  Choose Paper, Vanilla, Forge, Fabric, BungeeCord, Velocity, or
+                  Geyser for Minecraft. Geyser requires one extra port. Node.js,
+                  Python, Bun, and Nginx cover apps, bots, and websites.
+                  Automatic placement is included.
+                </p>
+                <a class="textlink" href="https://free.nodaroo.com/"
+                  >Open the dashboard</a
+                >
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section id="credits" class="credits">
+        <div class="shell block">
+          <div class="section-intro reveal">
+            <div>
+              <p class="eyebrow"><i class="section-mark"></i>Resource store</p>
+              <h2>Build your credit budget<span class="accent">.</span></h2>
+            </div>
+            <p>
+              One-time top-ups, paid by card or crypto. Choose an amount to see
+              how far it goes.
+            </p>
+          </div>
+          <div class="budget reveal">
+            <div class="topups">
+              <h3>Choose a top-up</h3>
+              <fieldset>
+                <legend class="sr">Credit top-up in US dollars</legend>
+                <label class="offer"
+                  ><input type="radio" name="topup" value="5000" checked /><span
+                    class="radio"
+                  ></span
+                  ><strong>$5</strong
+                  ><span class="offer-credits"
+                    >5,000 credits<small>Base top-up</small></span
+                  ></label
+                ><label class="offer"
+                  ><input type="radio" name="topup" value="11000" /><span
+                    class="radio"
+                  ></span
+                  ><strong>$10</strong
+                  ><span class="offer-credits"
+                    >11,000 credits<small>1,000 bonus</small></span
+                  ></label
+                ><label class="offer"
+                  ><input type="radio" name="topup" value="30000" /><span
+                    class="radio"
+                  ></span
+                  ><strong>$25</strong
+                  ><span class="offer-credits"
+                    >30,000 credits<small>5,000 bonus</small></span
+                  ></label
+                ><label class="offer"
+                  ><input type="radio" name="topup" value="65000" /><span
+                    class="radio"
+                  ></span
+                  ><strong>$50</strong
+                  ><span class="offer-credits"
+                    >65,000 credits<small>15,000 bonus</small></span
+                  ></label
+                >
+              </fieldset>
+              <p class="payment">
+                <svg aria-hidden="true" class="icon">
+                  <use href="#wallet"></use>
+                </svg>
+                USD · Credit / debit card or crypto
+              </p>
+              <a class="btn primary" href="https://free.nodaroo.com/"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#wallet"></use></svg
+                >Buy credits in dashboard</a
+              >
+            </div>
+            <div class="catalog">
+              <div class="catalog-head">
+                <h3>Resource calculator</h3>
+                <button class="reset" id="reset" disabled>Reset</button>
+              </div>
+              <p class="catalog-help">
+                Add units to estimate your credit spend.
+              </p>
+              <div class="resource-list">
+                <div class="resource" data-cost="500">
+                  <span class="resource-name"
+                    >Memory<small>+1 GB RAM</small></span
+                  ><span class="cost">500 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one Memory"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="Memory units">0</output
+                    ><button data-change="1" aria-label="Add one Memory">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="resource" data-cost="350">
+                  <span class="resource-name"
+                    >CPU<small>+50% shared CPU</small></span
+                  ><span class="cost">350 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one CPU"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="CPU units">0</output
+                    ><button data-change="1" aria-label="Add one CPU">+</button>
+                  </div>
+                </div>
+                <div class="resource" data-cost="250">
+                  <span class="resource-name"
+                    >Storage<small>+10 GB disk</small></span
+                  ><span class="cost">250 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one Storage"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="Storage units">0</output
+                    ><button data-change="1" aria-label="Add one Storage">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="resource" data-cost="600">
+                  <span class="resource-name"
+                    >Server slot<small>+1 server slot</small></span
+                  ><span class="cost">600 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one Server slot"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="Server slot units">0</output
+                    ><button data-change="1" aria-label="Add one Server slot">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="resource" data-cost="250">
+                  <span class="resource-name"
+                    >Extra port<small>+1 port</small></span
+                  ><span class="cost">250 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one Extra port"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="Extra port units">0</output
+                    ><button data-change="1" aria-label="Add one Extra port">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="resource" data-cost="2500">
+                  <span class="resource-name"
+                    >Public IPv4<small>1 VPS address</small></span
+                  ><span class="cost">2,500 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one Public IPv4"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="Public IPv4 units">0</output
+                    ><button data-change="1" aria-label="Add one Public IPv4">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <div class="resource" data-cost="150">
+                  <span class="resource-name"
+                    >Location choice<small>1 container placement</small></span
+                  ><span class="cost">150 <span>cr</span></span>
+                  <div class="stepper">
+                    <button
+                      data-change="-1"
+                      aria-label="Remove one Location choice"
+                      disabled
+                    >
+                      −</button
+                    ><output aria-label="Location choice units">0</output
+                    ><button
+                      data-change="1"
+                      aria-label="Add one Location choice"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="allocation-meter" aria-hidden="true"><span></span></div>
+              <div class="budget-summary" aria-live="polite">
+                <span>Estimated spend <b id="spent">0 cr</b></span
+                ><span id="balance-label"
+                  >Remaining <b id="remaining">5,000 cr</b></span
+                >
+              </div>
+            </div>
+          </div>
+          <p class="credit-note">
+            IPv6 is free on eligible VPS nodes. A top-up of at least $5 unlocks
+            VPS spec increases. Final availability and purchases are handled in
+            the dashboard.
+          </p>
+        </div>
+      </section>
+      <section class="shell block faq" id="faq">
+        <div class="reveal">
+          <p class="eyebrow"><i class="section-mark"></i>FAQ</p>
+          <h2>Good to <br />know<span class="accent">.</span></h2>
+        </div>
+        <div class="questions reveal">
+          <details>
+            <summary>
+              What can I host for free?<span class="roundplus"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#plus"></use></svg
+              ></span>
+            </summary>
+            <p>
+              Choose a Linux VPS for control over your operating system, or run
+              a supported Docker workload in Pterodactyl. Containers include
+              Minecraft servers, Node.js and Python apps or bots, Bun projects,
+              and Nginx sites.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How much compute comes with a free account?<span class="roundplus"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#plus"></use></svg
+              ></span>
+            </summary>
+            <p>
+              The free container workspace includes 6 GB RAM, 200% shared CPU (2
+              vCores), 50 GB disk, one server slot, and one extra port. Free VPS
+              hosting has a separate limit of 4 GB RAM, 2 vCores, and 50 GB
+              disk. A dashboard top-up of at least $5 unlocks the ability to
+              increase VPS specs.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How do IPv4 and IPv6 work on a VPS?<span class="roundplus"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#plus"></use></svg
+              ></span>
+            </summary>
+            <p>
+              IPv6 is free on eligible nodes. A public IPv4 address for a VPS
+              costs 2,500 credits. Check the dashboard for address availability
+              on your chosen node before deploying.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Where can I deploy my server?<span class="roundplus"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#plus"></use></svg
+              ></span>
+            </summary>
+            <p>
+              VPS placement includes Los Angeles, Chicago, and Amsterdam,
+              subject to host capacity. For containers, automatic placement is
+              included. Manual location choice costs 150 credits and is consumed
+              only after a successful manual deployment. Premium or locked node
+              slots are purchased separately.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How do I add credits and assign resources?<span class="roundplus"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#plus"></use></svg
+              ></span>
+            </summary>
+            <p>
+              Choose Buy credits in the dashboard, select a one-time USD top-up,
+              and pay by credit card, debit card, or cryptocurrency. Open the
+              Resource store to buy the increment you need, then assign your
+              resources to a server in My servers.
+            </p>
+          </details>
+          <details>
+            <summary>
+              When can I get a refund?<span class="roundplus"
+                ><svg aria-hidden="true" class="icon">
+                  <use href="#plus"></use></svg
+              ></span>
+            </summary>
+            <p>
+              Under Nodaroo’s refund policy, refunds are available only for a
+              payment made with a stolen card or an issue with your service,
+              subject to rights required by law. See the
+              <a href="/terms/index.html#refunds">Terms of Service</a> for the request
+              process.
+            </p>
+          </details>
+        </div>
+      </section>
+      <div class="start-band">
+        <div class="shell start-inner">
+          <h2>Make room for your next build<span>.</span></h2>
+          <a class="btn dark" href="https://free.nodaroo.com/"
+            ><svg aria-hidden="true" class="icon">
+              <use href="#console"></use></svg
+            >Start hosting free</a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="shell foot-row">
+        <a class="wordmark" href="/" aria-label="Nodaroo home"
+          ><img src="/mark.png" alt="" />Nodaroo</a
+        >
+        <nav aria-label="Footer navigation">
+          <a href="/terms/index.html">Terms of Service</a
+          ><a href="/privacy/index.html">Privacy Policy</a
+          ><a href="https://free.nodaroo.com/">Dashboard</a>
+        </nav>
+        <small>© 2026 Nodaroo</small>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-labelledby="view-title">
+      <div class="view-head">
+        <div>
+          <p class="eyebrow"><i class="section-mark"></i>Hardware viewer</p>
+          <h2 id="view-title">Compute node<span class="accent">.</span></h2>
+        </div>
+        <button class="view-close" aria-label="Close 3D viewer">
+          <svg aria-hidden="true" class="icon"><use href="#close"></use></svg>
+        </button>
+      </div>
+      <div id="viewport">
+        <img src="/assets/hardware/server.webp" alt="Nodaroo server assembly" />
+        <p id="view-status" role="status">Loading 3D model…</p>
+      </div>
+      <div class="view-bar">
+        <span class="orbit-help">Drag to orbit · Scroll to zoom</span
+        ><label class="layer-control" for="layer-spacing"
+          >Layer spacing
+          <input
+            id="layer-spacing"
+            type="range"
+            min="0"
+            max="100"
+            value="35"
+            disabled /></label
+        ><button id="reset-view">
+          <svg aria-hidden="true" class="icon"><use href="#rotate"></use></svg
+          >Reset view
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
