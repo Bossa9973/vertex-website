@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BlueprintGridIcon,
   ChevIcon,
@@ -18,13 +18,49 @@ export function HeroSection({
   inspectButtonRef,
 }: HeroSectionProps) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const artRef = useRef<HTMLDivElement>(null);
+  const topLayerRef = useRef<HTMLImageElement>(null);
+  const bottomLayerRef = useRef<HTMLImageElement>(null);
   const blueprintImgRef = useRef<HTMLImageElement>(null);
+
+  const motionRef = useRef({
+    tiltx: 0,
+    tilty: 0,
+    shiftx: 0,
+    shifty: 0,
+    scroll: 0,
+    spread: 0,
+  });
+
   const [drawingMode, setDrawingMode] = useState(false);
   const [blueprintReady, setBlueprintReady] = useState(false);
   const [blueprintHidden, setBlueprintHidden] = useState(false);
   const [layersLoaded, setLayersLoaded] = useState(false);
-
   const introPlayedRef = useRef(false);
+
+  // Set transform directly on target elements (avoids recalculating styles on all parent children)
+  const syncTransforms = useCallback(() => {
+    const art = artRef.current;
+    const m = motionRef.current;
+    if (art) {
+      art.style.transform = `perspective(950px) rotateX(${m.tiltx}deg) rotateY(${m.tilty}deg) translate3d(${m.shiftx}px, ${m.shifty + m.scroll}px, 0)`;
+    }
+    if (!drawingMode) {
+      if (topLayerRef.current) {
+        topLayerRef.current.style.translate = `0 ${-m.spread}px`;
+      }
+      if (bottomLayerRef.current) {
+        bottomLayerRef.current.style.translate = `0 ${0.65 * m.spread}px`;
+      }
+    } else {
+      if (topLayerRef.current) topLayerRef.current.style.translate = "0 0";
+      if (bottomLayerRef.current) bottomLayerRef.current.style.translate = "0 0";
+    }
+  }, [drawingMode]);
+
+  useEffect(() => {
+    syncTransforms();
+  }, [drawingMode, layersLoaded, syncTransforms]);
 
   // Decode blueprint image and layer images
   useEffect(() => {
@@ -61,14 +97,19 @@ export function HeroSection({
     };
   }, []);
 
-  // Play intro clip-path wipe once blueprint <img> is actually mounted in the DOM
+  // Play intro clip-path wipe once blueprint <img> is mounted
   useEffect(() => {
     if (!blueprintReady || introPlayedRef.current) return;
     introPlayedRef.current = true;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const el = blueprintImgRef.current;
     const stage = stageRef.current;
-    if (el && stage && !reduced.matches && stage.getBoundingClientRect().bottom > 0) {
+    if (
+      el &&
+      stage &&
+      !reduced.matches &&
+      stage.getBoundingClientRect().bottom > 0
+    ) {
       el.animate(
         [
           { clipPath: "inset(0 0% 0 0)" },
@@ -78,13 +119,13 @@ export function HeroSection({
         {
           id: "drawing-intro",
           duration: 1500,
-          easing: "cubic-bezier(.4,0,.2,1)",
+          easing: "cubic-bezier(0.77, 0, 0.175, 1)",
         },
       );
     }
   }, [blueprintReady]);
 
-  // Scroll-driven layer spread & vertical shift
+  // Scroll-driven layer spread & vertical shift (applied directly to .machine-art and layers)
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let scrollFrame = 0;
@@ -97,8 +138,9 @@ export function HeroSection({
         1,
         window.scrollY / Math.max(1, stage.offsetHeight),
       );
-      stage.style.setProperty("--scroll", `${travel * 18}px`);
-      stage.style.setProperty("--spread", `${travel * 39}px`);
+      motionRef.current.scroll = travel * 18;
+      motionRef.current.spread = travel * 39;
+      syncTransforms();
     };
 
     const queue = () => {
@@ -115,15 +157,14 @@ export function HeroSection({
       ro.disconnect();
       if (scrollFrame) cancelAnimationFrame(scrollFrame);
     };
-  }, []);
+  }, [syncTransforms]);
 
   const setTilt = (x: number, y: number) => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    stage.style.setProperty("--tilty", `${x * 6}deg`);
-    stage.style.setProperty("--tiltx", `${-y * 4}deg`);
-    stage.style.setProperty("--shiftx", `${x * 5}px`);
-    stage.style.setProperty("--shifty", `${y * 4}px`);
+    motionRef.current.tilty = x * 6;
+    motionRef.current.tiltx = -y * 4;
+    motionRef.current.shiftx = x * 5;
+    motionRef.current.shifty = y * 4;
+    syncTransforms();
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -199,10 +240,11 @@ export function HeroSection({
           <i className="cross bl" />
           <i className="cross br" />
           <div className="machine-shadow" />
-          <div className="machine-art" id="machine-art">
+          <div className="machine-art" id="machine-art" ref={artRef}>
             {layersLoaded && (
               <>
                 <img
+                  ref={bottomLayerRef}
                   className="layer bottom"
                   src="/assets/hardware/bottom.webp"
                   alt=""
@@ -213,6 +255,7 @@ export function HeroSection({
                   alt=""
                 />
                 <img
+                  ref={topLayerRef}
                   className="layer top"
                   src="/assets/hardware/top.webp"
                   alt=""

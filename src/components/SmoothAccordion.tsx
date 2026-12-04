@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { PlusIcon } from "@/components/icons";
 
 interface SmoothAccordionProps {
@@ -22,34 +22,51 @@ export function SmoothAccordion({
   const [height, setHeight] = useState<string>(defaultOpen ? "auto" : "0px");
   const panelRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number[]>([]);
   const panelId = useId();
 
+  const clearPendingFrames = () => {
+    for (const id of rafRef.current) {
+      cancelAnimationFrame(id);
+    }
+    rafRef.current = [];
+  };
+
+  useEffect(() => clearPendingFrames, []);
+
   const toggle = () => {
+    const panel = panelRef.current;
     const inner = innerRef.current;
-    if (!inner) {
+    if (!panel || !inner) {
       setOpen((prev) => !prev);
       return;
     }
 
-    const measured = inner.scrollHeight;
+    clearPendingFrames();
 
     if (open) {
-      // Lock current pixel height first, then collapse on next frame
-      setHeight(`${measured}px`);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+      // Lock current rendered height before collapsing so rapid mid-flight toggles stay smooth
+      const currentH = panel.getBoundingClientRect().height || inner.scrollHeight;
+      setHeight(`${currentH}px`);
+      const f1 = requestAnimationFrame(() => {
+        const f2 = requestAnimationFrame(() => {
           setHeight("0px");
           setOpen(false);
         });
+        rafRef.current.push(f2);
       });
+      rafRef.current.push(f1);
     } else {
+      const currentH = panel.getBoundingClientRect().height;
       setOpen(true);
-      setHeight("0px");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
+      setHeight(`${currentH}px`);
+      const f1 = requestAnimationFrame(() => {
+        const f2 = requestAnimationFrame(() => {
           setHeight(`${inner.scrollHeight}px`);
         });
+        rafRef.current.push(f2);
       });
+      rafRef.current.push(f1);
     }
   };
 
@@ -82,6 +99,7 @@ export function SmoothAccordion({
           opacity: open ? 1 : 0,
         }}
         aria-hidden={!open}
+        inert={!open}
         onTransitionEnd={handleTransitionEnd}
       >
         <div ref={innerRef} className={`accordion-body ${bodyClassName}`.trim()}>

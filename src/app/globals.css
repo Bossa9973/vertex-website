@@ -89,8 +89,10 @@ button:disabled {
 button,
 a,
 summary,
+label,
 input {
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
   outline: 3px solid #2862cb;
@@ -262,7 +264,7 @@ figure {
   width: 15px;
 }
 .mobile-toggle,
-#mobile-nav {
+.mobile-nav-shell {
   display: none;
 }
 .hero {
@@ -359,11 +361,6 @@ figure {
   height: clamp(455px, 36vw, 580px);
   position: relative;
   isolation: isolate;
-  --tiltx: 0deg;
-  --tilty: 0deg;
-  --shiftx: 0px;
-  --shifty: 0px;
-  --scroll: 0px;
 }
 .plot-grid {
   position: absolute;
@@ -393,9 +390,7 @@ figure {
 .machine-art {
   position: absolute;
   inset: -3% -5% 0;
-  transform: perspective(950px) rotateX(var(--tiltx)) rotateY(var(--tilty))
-    translate3d(var(--shiftx), calc(var(--shifty) + var(--scroll)), 0);
-  transition: transform 0.28s ease-out;
+  transition: transform 280ms var(--ease-out);
   will-change: transform;
 }
 .machine-art img {
@@ -1289,18 +1284,12 @@ figure {
   display: block;
 }
 .machine-art .layer {
-  transition: translate 0.45s cubic-bezier(0.2, 0.72, 0.18, 1);
-}
-.machine-art .top {
-  translate: 0 calc(-1 * var(--spread, 0px));
-}
-.machine-art .bottom {
-  translate: 0 calc(0.65 * var(--spread, 0px));
+  transition: translate 450ms var(--ease-out);
 }
 .machine-art .blueprint-image {
   z-index: 2;
   clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.15, 1);
+  transition: clip-path 850ms var(--ease-in-out);
 }
 .drawing-mode .blueprint-image {
   clip-path: inset(0 0% 0 0);
@@ -1499,8 +1488,7 @@ figure {
   height: 100%;
   background: #81abff;
   transform-origin: left;
-  transform: scaleX(var(--allocation, 0));
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 400ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1545,6 +1533,13 @@ figure {
   }
   #viewer[open]::backdrop {
     animation: backdrop-in 250ms var(--ease-out);
+  }
+  #viewer[data-closing="true"] {
+    animation: viewer-out 200ms var(--ease-out) forwards;
+    pointer-events: none;
+  }
+  #viewer[data-closing="true"]::backdrop {
+    animation: backdrop-out 200ms var(--ease-out) forwards;
   }
   .btn .icon {
     transition: transform 200ms var(--ease-out);
@@ -1591,6 +1586,24 @@ figure {
     }
     to {
       opacity: 1;
+    }
+  }
+  @keyframes viewer-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes backdrop-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
     }
   }
 }
@@ -1697,23 +1710,41 @@ figure {
     width: 34px;
     height: 38px;
   }
-  #mobile-nav {
+  .mobile-nav-shell {
     display: grid;
-    border-top: 1px solid var(--line);
-    padding: 5px var(--gutter) 12px;
-    transform-origin: top;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-6px);
+    visibility: hidden;
     transition:
-      opacity 260ms var(--ease-drawer),
-      transform 260ms var(--ease-drawer);
+      grid-template-rows 240ms var(--ease-drawer),
+      opacity 220ms var(--ease-drawer),
+      transform 240ms var(--ease-drawer),
+      visibility 0s linear 240ms;
   }
-  #mobile-nav[hidden] {
-    display: none;
-    opacity: 0;
-    transform: translateY(-6px);
+  .mobile-nav-shell[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    transition:
+      grid-template-rows 240ms var(--ease-drawer),
+      opacity 220ms var(--ease-drawer),
+      transform 240ms var(--ease-drawer),
+      visibility 0s;
   }
-  #mobile-nav[data-open="false"] {
-    opacity: 0;
-    transform: translateY(-6px);
+  #mobile-nav {
+    overflow: hidden;
+    display: grid;
+    border-top: 1px solid transparent;
+    padding: 0 var(--gutter);
+    transition:
+      border-color 220ms ease,
+      padding 240ms var(--ease-drawer);
+  }
+  .mobile-nav-shell[data-open="true"] #mobile-nav {
+    border-top-color: var(--line);
+    padding: 5px var(--gutter) 12px;
   }
   #mobile-nav a {
     padding: 10px 0;
@@ -1803,6 +1834,21 @@ figure {
   }
   .runtime-band {
     padding-block: 44px;
+  }
+  .preset-tabs-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .preset-tabs-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .preset-tabs-row {
+    flex-wrap: nowrap;
+  }
+  .preset-tab {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 11px;
   }
   .runtime-spec-strip {
     grid-template-columns: 1fr;

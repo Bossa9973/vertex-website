@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CloseIcon, RotateIcon } from "@/components/icons";
 
 interface ComputeNodeViewerProps {
@@ -20,17 +20,43 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
   const controllerRef = useRef<ViewerController | null>(null);
   const loadingRef = useRef(false);
   const mountedRef = useRef(true);
+  const closeTimerRef = useRef<number | null>(null);
 
   const [statusText, setStatusText] = useState("Loading 3D model…");
   const [statusHidden, setStatusHidden] = useState(false);
   const [viewerReady, setViewerReady] = useState(false);
   const [spacing, setSpacing] = useState(35);
 
+  const requestClose = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !dialog.open || dialog.hasAttribute("data-closing")) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduced ? 140 : 200;
+
+    dialog.setAttribute("data-closing", "true");
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      dialog.removeAttribute("data-closing");
+      if (dialog.open) {
+        dialog.close();
+      }
+    }, duration);
+  }, []);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (open) {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      dialog.removeAttribute("data-closing");
       if (!dialog.open) {
         dialog.showModal();
       }
@@ -211,14 +237,17 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
         })();
       }
     } else if (dialog.open) {
-      dialog.close();
+      requestClose();
     }
-  }, [open]);
+  }, [open, requestClose]);
 
   useEffect(() => {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
       document.documentElement.style.overflow = "";
       controllerRef.current?.dispose();
       controllerRef.current = null;
@@ -235,12 +264,18 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
       event.clientY < rect.top ||
       event.clientY > rect.bottom
     ) {
-      dialog.close();
+      requestClose();
     }
+  };
+
+  const handleCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
+    event.preventDefault();
+    requestClose();
   };
 
   const handleCloseEvent = () => {
     document.documentElement.style.overflow = "";
+    dialogRef.current?.removeAttribute("data-closing");
     onClose();
   };
 
@@ -262,6 +297,7 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
       id="viewer"
       aria-labelledby="view-title"
       onClick={handleDialogClick}
+      onCancel={handleCancel}
       onClose={handleCloseEvent}
     >
       <div className="view-head">
@@ -278,7 +314,7 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
           type="button"
           className="view-close"
           aria-label="Close 3D viewer"
-          onClick={() => dialogRef.current?.close()}
+          onClick={requestClose}
         >
           <CloseIcon />
         </button>

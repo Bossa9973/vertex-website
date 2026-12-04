@@ -257,12 +257,8 @@ export function CreditsSection() {
                 );
               })}
             </div>
-            <div
-              className="allocation-meter"
-              aria-hidden="true"
-              style={{ "--allocation": allocation } as React.CSSProperties}
-            >
-              <span />
+            <div className="allocation-meter" aria-hidden="true">
+              <span style={{ transform: `scaleX(${allocation})` }} />
             </div>
             <div className="budget-summary" aria-live="polite">
               <span>

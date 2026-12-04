@@ -93,17 +93,22 @@ export function Header() {
             </button>
           </div>
         </div>
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile navigation"
+        <div
+          className="mobile-nav-shell"
           data-open={menuOpen}
-          hidden={!menuOpen}
-          onClick={() => setMenuOpen(false)}
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
         >
-          <a href="#platform">Platform</a>
-          <a href="#credits">Credits</a>
-          <a href="#faq">FAQ</a>
-        </nav>
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            onClick={() => setMenuOpen(false)}
+          >
+            <a href="#platform">Platform</a>
+            <a href="#credits">Credits</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
       </header>
     </>
   );

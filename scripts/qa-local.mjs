@@ -65,7 +65,14 @@ async function main() {
     }));
     await page.screenshot({ path: path.join(OUT_DIR, "qa-viewer-modal-1440.png") });
     await page.click(".view-close");
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(60);
+    const viewerClosing = await page.evaluate(() =>
+      document.querySelector("#viewer")?.getAttribute("data-closing"),
+    );
+    await page.waitForTimeout(260);
+    const viewerClosed = await page.evaluate(() =>
+      !document.querySelector("#viewer")?.hasAttribute("open"),
+    );
 
     // Test standalone VPS & Docker sections (ClipTabs + SmoothAccordion)
     await page.locator("#vps").scrollIntoViewIfNeeded();
@@ -157,16 +164,18 @@ async function main() {
     await pageM.screenshot({ path: path.join(OUT_DIR, "qa-mobile-390.png"), fullPage: true });
 
     await pageM.click(".mobile-toggle");
-    await pageM.waitForTimeout(200);
+    await pageM.waitForTimeout(280);
     const mobileMenuState = await pageM.evaluate(() => ({
       expanded: document.querySelector(".mobile-toggle")?.getAttribute("aria-expanded"),
-      navHidden: document.querySelector("#mobile-nav")?.hidden,
+      shellOpen: document.querySelector(".mobile-nav-shell")?.getAttribute("data-open"),
+      inert: document.querySelector(".mobile-nav-shell")?.hasAttribute("inert"),
     }));
     await pageM.keyboard.press("Escape");
-    await pageM.waitForTimeout(150);
+    await pageM.waitForTimeout(280);
     const mobileMenuAfterEsc = await pageM.evaluate(() => ({
       expanded: document.querySelector(".mobile-toggle")?.getAttribute("aria-expanded"),
-      navHidden: document.querySelector("#mobile-nav")?.hidden,
+      shellOpen: document.querySelector(".mobile-nav-shell")?.getAttribute("data-open"),
+      inert: document.querySelector(".mobile-nav-shell")?.hasAttribute("inert"),
     }));
     await ctx390.close();
 
@@ -174,6 +183,8 @@ async function main() {
       imgCheck,
       blueprintState,
       viewerState,
+      viewerClosing,
+      viewerClosed,
       vpsState,
       dockerState,
       faqExpanded,
