@@ -22,13 +22,13 @@ export function PolicyLayout({
         Skip to policy
       </a>
       <header className="policy-header">
-        <Link className="policy-brand" href="/" aria-label="Nodaroo home">
+        <Link className="policy-brand" href="/" aria-label="Vertex home">
           <img src="/mark.png" width={34} height={34} alt="" />
-          Nodaroo
+          Vertex
         </Link>
         <nav aria-label="Main navigation">
           <Link href="/">Home</Link>
-          <a className="policy-dashboard" href="https://free.nodaroo.com/">
+          <a className="policy-dashboard" href="https://dash.vertexnodes.top">
             Dashboard
           </a>
         </nav>
@@ -69,14 +69,14 @@ export function PolicyLayout({
         </div>
       </main>
       <footer className="policy-footer">
-        <Link className="policy-brand" href="/" aria-label="Nodaroo home">
+        <Link className="policy-brand" href="/" aria-label="Vertex home">
           <img src="/mark.png" width={30} height={30} alt="" />
-          Nodaroo
+          Vertex
         </Link>
         <nav aria-label="Footer navigation">
           <Link href="/terms">Terms of service</Link>
           <Link href="/privacy">Privacy policy</Link>
-          <a href="https://free.nodaroo.com/">Dashboard</a>
+          <a href="https://dash.vertexnodes.top">Dashboard</a>
         </nav>
       </footer>
     </div>

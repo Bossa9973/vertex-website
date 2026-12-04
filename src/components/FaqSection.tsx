@@ -94,7 +94,7 @@ export function FaqSection() {
             </span>
           </summary>
           <p>
-            Under Nodaroo’s refund policy, refunds are available only for a
+            Under Vertex’s refund policy, refunds are available only for a
             payment made with a stolen card or an issue with your service,
             subject to rights required by law. See the{" "}
             <Link href="/terms#refunds">Terms of Service</Link> for the request

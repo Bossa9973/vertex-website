@@ -57,7 +57,7 @@ export function PlatformSection() {
                 Stream 10 or 9. Use automatic placement or pick an available
                 host. IPv6 is free. A public IPv4 address costs 2,500 credits.
               </p>
-              <a className="textlink" href="https://free.nodaroo.com/">
+              <a className="textlink" href="https://dash.vertexnodes.top">
                 Open the dashboard
               </a>
             </div>
@@ -100,7 +100,7 @@ export function PlatformSection() {
                 Python, Bun, and Nginx cover apps, bots, and websites. Automatic
                 placement is included.
               </p>
-              <a className="textlink" href="https://free.nodaroo.com/">
+              <a className="textlink" href="https://dash.vertexnodes.top">
                 Open the dashboard
               </a>
             </div>

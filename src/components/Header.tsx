@@ -66,9 +66,9 @@ export function Header() {
           aria-hidden="true"
         />
         <div className="shell navrow">
-          <Link className="wordmark" href="/" aria-label="Nodaroo home">
+          <Link className="wordmark" href="/" aria-label="Vertex home">
             <img src="/mark.png" alt="" />
-            Nodaroo
+            Vertex
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#platform">Platform</a>
@@ -76,7 +76,7 @@ export function Header() {
             <a href="#faq">FAQ</a>
           </nav>
           <div className="nav-actions">
-            <a className="btn dark" href="https://free.nodaroo.com/">
+            <a className="btn dark" href="https://dash.vertexnodes.top">
               <ConsoleIcon />
               Dashboard
             </a>

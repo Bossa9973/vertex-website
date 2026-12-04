@@ -7,7 +7,7 @@ export function StartBand() {
         <h2>
           Make room for your next build<span>.</span>
         </h2>
-        <a className="btn dark" href="https://free.nodaroo.com/">
+        <a className="btn dark" href="https://dash.vertexnodes.top">
           <ConsoleIcon />
           Start hosting free
         </a>

@@ -193,7 +193,7 @@ export function CreditsSection() {
               <WalletIcon />
               USD · Credit / debit card or crypto
             </p>
-            <a className="btn primary" href="https://free.nodaroo.com/">
+            <a className="btn primary" href="https://dash.vertexnodes.top">
               <WalletIcon />
               Buy credits in dashboard
             </a>

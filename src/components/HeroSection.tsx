@@ -175,7 +175,7 @@ export function HeroSection({
             resources as you grow.
           </p>
           <div className="hero-actions">
-            <a className="btn primary" href="https://free.nodaroo.com/">
+            <a className="btn primary" href="https://dash.vertexnodes.top">
               <ConsoleIcon />
               Start hosting free
             </a>
@@ -222,7 +222,7 @@ export function HeroSection({
             <img
               className="combined"
               src="/assets/hardware/server.webp"
-              alt="Exploded three-layer Nodaroo compute node in graphite and cobalt blue"
+              alt="Exploded three-layer Vertex compute node in graphite and cobalt blue"
               fetchPriority="high"
               style={layersLoaded ? { opacity: 0 } : undefined}
             />

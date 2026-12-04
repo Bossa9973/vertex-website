@@ -8,7 +8,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Nodaroo — Free VPS & Docker hosting",
+  title: "Vertex — Free VPS & Docker hosting",
   description:
     "Start with a free Linux VPS or Docker container. Host Minecraft, Python, Node.js, and Nginx, then add hosting resources with prepaid credits.",
   icons: {

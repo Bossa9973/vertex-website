@@ -3,9 +3,9 @@ import { PolicyLayout } from "@/components/PolicyLayout";
 import type { PolicyTocItem } from "@/types/nodaroo";
 
 export const metadata: Metadata = {
-  title: "Privacy policy — Nodaroo",
+  title: "Privacy policy — Vertex",
   description:
-    "How Nodaroo handles account information, payment records and the content you choose to host.",
+    "How Vertex handles account information, payment records and the content you choose to host.",
   robots: { index: false },
 };
 
@@ -27,29 +27,29 @@ export default function PrivacyPage() {
   return (
     <PolicyLayout
       title="Privacy policy"
-      intro="How Nodaroo handles account information, payment records and the content you choose to host."
+      intro="How Vertex handles account information, payment records and the content you choose to host."
       articleLabel="Privacy policy sections"
       toc={PRIVACY_TOC}
     >
       <section id="scope">
         <h2>Who handles your data</h2>
         <p>
-          Nodaroo determines how account, billing, support and security
+          Vertex determines how account, billing, support and security
           information is used to run the hosting service. You can contact us
           directly at{" "}
-          <a href="mailto:contact@nodaroo.com">contact@nodaroo.com</a>,
+          <a href="mailto:contact@vertexnodes.top">contact@vertexnodes.top</a>,
           including if you have lost access to your account.
         </p>
         <p>
-          This notice covers the public Nodaroo website and the hosting
-          workspace at free.nodaroo.com. Browsing hosting options on this site
+          This notice covers the public Vertex website and the hosting
+          workspace at dash.vertexnodes.top. Browsing hosting options on this site
           does not create a dashboard account. Selecting a dashboard link opens
           a separate service where sign-in, payment and deployment take place.
         </p>
         <p>
-          If you visit a website, bot or game server hosted by a Nodaroo
+          If you visit a website, bot or game server hosted by a Vertex
           customer, that operator decides what it collects from you. Contact
-          the operator about those records. Nodaroo remains responsible for the
+          the operator about those records. Vertex remains responsible for the
           separate account and security information it processes for its own
           purposes.
         </p>
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
           for your players or visitors where required.
         </p>
         <p>
-          When Nodaroo stores or runs personal data on a business customer’s
+          When Vertex stores or runs personal data on a business customer’s
           instructions, it may act as a processor. A separate applicable
           processing agreement sets out documented instructions,
           confidentiality, authorised subprocessors, assistance and return or
@@ -175,7 +175,7 @@ export default function PrivacyPage() {
         <p>
           The web server delivering a page receives the connection address and
           request details needed to send the response. The dashboard uses a
-          session cookie, <code>nodaroo_free</code>, to maintain sessions. The
+          session cookie, <code>vertex_free</code>, to maintain sessions. The
           sign-in response sets it with Secure, HttpOnly and SameSite=Lax
           protections and an expiry of approximately 14 days. Sessions can end
           earlier. Settings in your browser can clear cookies, and blocking this
@@ -270,7 +270,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           Send a request to{" "}
-          <a href="mailto:contact@nodaroo.com">contact@nodaroo.com</a> or use
+          <a href="mailto:contact@vertexnodes.top">contact@vertexnodes.top</a> or use
           dashboard support. Describe the right you want to exercise and
           identify the relevant account. We may ask for proportionate proof of
           identity before releasing or altering records. If another person holds
@@ -328,9 +328,9 @@ export default function PrivacyPage() {
         <p>
           For privacy questions, transfer information, a processing agreement or
           an individual rights request, email{" "}
-          <a href="mailto:contact@nodaroo.com">contact@nodaroo.com</a>. Account
+          <a href="mailto:contact@vertexnodes.top">contact@vertexnodes.top</a>. Account
           holders may also use{" "}
-          <a href="https://free.nodaroo.com/">
+          <a href="https://dash.vertexnodes.top/">
             Help &amp; support in the dashboard
           </a>
           .

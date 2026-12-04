@@ -4,9 +4,9 @@ import { PolicyLayout } from "@/components/PolicyLayout";
 import type { PolicyTocItem } from "@/types/nodaroo";
 
 export const metadata: Metadata = {
-  title: "Terms of service — Nodaroo",
+  title: "Terms of service — Vertex",
   description:
-    "What you can run on Nodaroo, how dashboard credits work, and how to get help when something goes wrong.",
+    "What you can run on Vertex, how dashboard credits work, and how to get help when something goes wrong.",
   robots: { index: false },
 };
 
@@ -20,14 +20,14 @@ const TERMS_TOC: PolicyTocItem[] = [
   { id: "content", label: "Content and backups" },
   { id: "service", label: "Maintenance and suspension" },
   { id: "responsibility", label: "Responsibility and disputes" },
-  { id: "contact", label: "Contact Nodaroo" },
+  { id: "contact", label: "Contact Vertex" },
 ];
 
 export default function TermsPage() {
   return (
     <PolicyLayout
       title="Terms of service"
-      intro="What you can run on Nodaroo, how dashboard credits work, and how to get help when something goes wrong."
+      intro="What you can run on Vertex, how dashboard credits work, and how to get help when something goes wrong."
       articleLabel="Terms of service sections"
       toc={TERMS_TOC}
     >
@@ -35,8 +35,8 @@ export default function TermsPage() {
         <h2>Your agreement</h2>
         <p>
           These terms cover accounts, credit top-ups, VPS hosting and Docker
-          container hosting in the Nodaroo dashboard at{" "}
-          <a href="https://free.nodaroo.com/">free.nodaroo.com</a>. Visiting
+          container hosting in the Vertex dashboard at{" "}
+          <a href="https://dash.vertexnodes.top/">dash.vertexnodes.top</a>. Visiting
           this website lets you explore the service. You create an account,
           place orders and allocate resources in the dashboard. Check the
           amount, currency, resources and any charges shown before confirming an
@@ -142,14 +142,14 @@ export default function TermsPage() {
         <p>
           <strong>Our voluntary refund policy covers only two situations.</strong>{" "}
           We give refunds when a stolen card was used for the purchase, or when
-          there was an issue with your Nodaroo service. An unused balance or
+          there was an issue with your Vertex service. An unused balance or
           change of mind alone does not qualify under this voluntary policy.
           Mandatory legal rights and any guarantee already attached to your
           order still apply.
         </p>
         <p>
           For a stolen card, contact the card issuer promptly. The cardholder
-          can contact Nodaroo directly even without dashboard access. Supply the
+          can contact Vertex directly even without dashboard access. Supply the
           date, amount and a transaction reference or a redacted statement. For
           a service issue, describe the affected server or top-up, when the
           problem occurred, and what failed. We investigate and explain the
@@ -158,7 +158,7 @@ export default function TermsPage() {
         </p>
         <p>
           Use dashboard Help &amp; support or email{" "}
-          <a href="mailto:support@nodaroo.com">support@nodaroo.com</a>. We
+          <a href="mailto:support@vertexnodes.top">support@vertexnodes.top</a>. We
           return approved card refunds to the original payment method where
           possible. For a crypto payment, we confirm the return method and
           valuation with you through support. Bank posting times and blockchain
@@ -222,7 +222,7 @@ export default function TermsPage() {
         </ul>
         <p>
           Send abuse reports to{" "}
-          <a href="mailto:abuse@nodaroo.com">abuse@nodaroo.com</a> with the
+          <a href="mailto:abuse@vertexnodes.top">abuse@vertexnodes.top</a> with the
           affected address or URL, timestamp with time zone, and a description
           of the harm. Include evidence you can safely share. Affected customers
           can ask support to review a restriction and supply relevant context.
@@ -233,7 +233,7 @@ export default function TermsPage() {
         <h2>Content and backups</h2>
         <p>
           You retain rights in your worlds, code, configurations and other
-          content. You give Nodaroo the limited permission needed to store,
+          content. You give Vertex the limited permission needed to store,
           transmit, run, secure and support the workload you requested. If you
           host personal information about others, provide appropriate notices
           and establish a lawful basis. Arrange any required data-processing
@@ -303,15 +303,15 @@ export default function TermsPage() {
       </section>
 
       <section id="contact">
-        <h2>Contact Nodaroo</h2>
+        <h2>Contact Vertex</h2>
         <p>
           For billing, refunds or service issues, use{" "}
-          <a href="https://free.nodaroo.com/">
+          <a href="https://dash.vertexnodes.top/">
             Help &amp; support in the dashboard
           </a>{" "}
-          or <a href="mailto:support@nodaroo.com">support@nodaroo.com</a>. For
+          or <a href="mailto:support@vertexnodes.top">support@vertexnodes.top</a>. For
           general correspondence and privacy, email{" "}
-          <a href="mailto:contact@nodaroo.com">contact@nodaroo.com</a>. Our{" "}
+          <a href="mailto:contact@vertexnodes.top">contact@vertexnodes.top</a>. Our{" "}
           <Link href="/privacy">privacy policy</Link> explains how we handle
           your information.
         </p>

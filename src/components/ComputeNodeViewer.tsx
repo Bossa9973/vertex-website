@@ -286,7 +286,7 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
       <div id="viewport" ref={viewportRef}>
         <img
           src="/assets/hardware/server.webp"
-          alt="Nodaroo server assembly"
+          alt="Vertex server assembly"
           hidden={viewerReady}
         />
         <p id="view-status" role="status" hidden={statusHidden}>
