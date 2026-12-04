@@ -1,30 +1,86 @@
 {
   "images": [
     {
-      "src": "https://nodaroo.com/favicon.ico",
-      "alt": "Icon for nodaroo.com",
-      "width": 0,
-      "height": 0,
-      "classes": "_77a24d0cbce7cb594f3b92db _d055d7b469009d805bca4d8e",
-      "parentClasses": "_e6238173311f716f1a142aa2",
-      "siblings": 1,
+      "src": "/mark.png",
+      "alt": "",
+      "naturalWidth": 252,
+      "naturalHeight": 189,
+      "classes": "",
       "position": "static",
+      "zIndex": "auto"
+    },
+    {
+      "src": "/assets/hardware/bottom.webp",
+      "alt": "",
+      "naturalWidth": 960,
+      "naturalHeight": 880,
+      "classes": "layer bottom",
+      "position": "absolute",
+      "zIndex": "auto"
+    },
+    {
+      "src": "/assets/hardware/middle.webp",
+      "alt": "",
+      "naturalWidth": 960,
+      "naturalHeight": 880,
+      "classes": "layer middle",
+      "position": "absolute",
+      "zIndex": "auto"
+    },
+    {
+      "src": "/assets/hardware/top.webp",
+      "alt": "",
+      "naturalWidth": 960,
+      "naturalHeight": 880,
+      "classes": "layer top",
+      "position": "absolute",
+      "zIndex": "auto"
+    },
+    {
+      "src": "/assets/hardware/server.webp",
+      "alt": "Exploded three-layer Nodaroo compute node in graphite and cobalt blue",
+      "naturalWidth": 960,
+      "naturalHeight": 880,
+      "classes": "combined",
+      "position": "absolute",
+      "zIndex": "auto"
+    },
+    {
+      "src": "/assets/hardware/blueprint.webp",
+      "alt": "",
+      "naturalWidth": 960,
+      "naturalHeight": 880,
+      "classes": "blueprint-image",
+      "position": "absolute",
+      "zIndex": "2"
+    },
+    {
+      "src": "/mark.png",
+      "alt": "",
+      "naturalWidth": 252,
+      "naturalHeight": 189,
+      "classes": "",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    {
+      "src": "/assets/hardware/server.webp",
+      "alt": "Nodaroo server assembly",
+      "naturalWidth": 960,
+      "naturalHeight": 880,
+      "classes": "",
+      "position": "absolute",
       "zIndex": "auto"
     }
   ],
-  "videos": [],
-  "backgroundImages": [],
-  "svgCount": 0,
+  "svgCount": 29,
   "fonts": [
-    "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji",
-    "sans-serif",
-    "monospace"
+    {
+      "family": "Inter Tight",
+      "weight": "100 900",
+      "status": "loaded"
+    }
   ],
-  "favicons": [],
-  "smoothScrollCheck": {
-    "htmlClasses": "",
-    "bodyClasses": "",
-    "scrollBehavior": "auto",
-    "scrollPaddingTop": "auto"
-  }
+  "scrollBehavior": "smooth",
+  "scrollPaddingTop": "95px"
 }

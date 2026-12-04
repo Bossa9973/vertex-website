@@ -24,7 +24,9 @@ export function HeroSection({
   const [blueprintHidden, setBlueprintHidden] = useState(false);
   const [layersLoaded, setLayersLoaded] = useState(false);
 
-  // Decode blueprint image and play intro clip-path wipe
+  const introPlayedRef = useRef(false);
+
+  // Decode blueprint image and layer images
   useEffect(() => {
     let cancelled = false;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,32 +36,7 @@ export function HeroSection({
     img
       .decode()
       .then(() => {
-        if (cancelled) return;
-        setBlueprintReady(true);
-        requestAnimationFrame(() => {
-          const el = blueprintImgRef.current;
-          const stage = stageRef.current;
-          if (
-            !cancelled &&
-            el &&
-            stage &&
-            !reduced.matches &&
-            stage.getBoundingClientRect().bottom > 0
-          ) {
-            el.animate(
-              [
-                { clipPath: "inset(0 0% 0 0)" },
-                { clipPath: "inset(0 0% 0 0)", offset: 0.16 },
-                { clipPath: "inset(0 100% 0 0)" },
-              ],
-              {
-                id: "drawing-intro",
-                duration: 1500,
-                easing: "cubic-bezier(.4,0,.2,1)",
-              },
-            );
-          }
-        });
+        if (!cancelled) setBlueprintReady(true);
       })
       .catch(() => {
         if (!cancelled) setBlueprintHidden(true);
@@ -83,6 +60,29 @@ export function HeroSection({
       cancelled = true;
     };
   }, []);
+
+  // Play intro clip-path wipe once blueprint <img> is actually mounted in the DOM
+  useEffect(() => {
+    if (!blueprintReady || introPlayedRef.current) return;
+    introPlayedRef.current = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const el = blueprintImgRef.current;
+    const stage = stageRef.current;
+    if (el && stage && !reduced.matches && stage.getBoundingClientRect().bottom > 0) {
+      el.animate(
+        [
+          { clipPath: "inset(0 0% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", offset: 0.16 },
+          { clipPath: "inset(0 100% 0 0)" },
+        ],
+        {
+          id: "drawing-intro",
+          duration: 1500,
+          easing: "cubic-bezier(.4,0,.2,1)",
+        },
+      );
+    }
+  }, [blueprintReady]);
 
   // Scroll-driven layer spread & vertical shift
   useEffect(() => {

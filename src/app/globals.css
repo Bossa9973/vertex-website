@@ -39,6 +39,7 @@
   --gutter: clamp(24px, 5.1vw, 88px);
 
   font-family: "Inter Tight", Arial, sans-serif;
+  line-height: normal;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
@@ -53,7 +54,11 @@ body {
   margin: 0;
   font-family: "Inter Tight", Arial, sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background: transparent;
+}
+img {
+  max-width: none;
+  height: revert;
 }
 a {
   color: inherit;
@@ -71,6 +76,7 @@ summary {
 button {
   background: none;
   border: 0;
+  padding: revert;
 }
 button:disabled {
   cursor: default;
@@ -1686,7 +1692,6 @@ details[open] > summary .roundplus {
   --line: #d3d8e0;
   --accent: #2454eb;
   margin: 0;
-  min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
   font-family: "Inter Tight", Arial, sans-serif;
@@ -1746,6 +1751,14 @@ details[open] > summary .roundplus {
 .policy-brand img {
   display: block;
   object-fit: contain;
+}
+.policy-header .policy-brand img {
+  width: 34px;
+  height: 34px;
+}
+.policy-footer .policy-brand img {
+  width: 30px;
+  height: 30px;
 }
 .policy-header nav,
 .policy-footer nav {
@@ -1921,6 +1934,8 @@ details[open] > summary .roundplus {
   .policy-header a.policy-dashboard {
     padding: 10px 13px;
   }
+  .policy-header .policy-brand img,
+  .policy-footer .policy-brand img,
   .policy-brand img {
     width: 28px;
     height: 28px;

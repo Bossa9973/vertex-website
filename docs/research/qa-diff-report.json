@@ -1,0 +1,54 @@
+{
+  "diffCount": 0,
+  "diffs": [],
+  "interactiveReport": {
+    "pointerTilt": {
+      "tiltx": "2.4074075295056225deg",
+      "tilty": "3.5937199297178672deg"
+    },
+    "scrollAt400": {
+      "progress": "matrix(0.161355, 0, 0, 1, 0, 0)",
+      "scrollVar": "13.8996138996139px",
+      "spreadVar": "30.115830115830118px"
+    },
+    "blueprintOn": {
+      "pressed": "true",
+      "drawingMode": true
+    },
+    "viewerModal": {
+      "open": true,
+      "hasCanvas": false,
+      "status": "3D is unavailable in this browser. Showing the studio render.",
+      "statusHidden": false,
+      "sliderDisabled": true
+    },
+    "creditsOverBudget": {
+      "spent": "5,500 cr",
+      "balanceLabel": "Over budget 500 cr",
+      "allocation": "1"
+    },
+    "creditsAfterReset": {
+      "spent": "0 cr",
+      "remaining": "5,000 cr",
+      "resetDisabled": true
+    },
+    "detailsExpanded": {
+      "vpsOpen": true,
+      "faqOpen": true
+    },
+    "cloneErrors": [],
+    "mobileNavOpen": {
+      "expanded": "true",
+      "hidden": false
+    },
+    "mobileNavAfterEsc": {
+      "expanded": "false",
+      "hidden": true
+    },
+    "reducedMotion": {
+      "pendingCount": 0,
+      "layerCount": 0,
+      "scrollBehavior": "auto"
+    }
+  }
+}

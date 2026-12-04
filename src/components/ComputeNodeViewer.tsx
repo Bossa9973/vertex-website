@@ -19,6 +19,7 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<ViewerController | null>(null);
   const loadingRef = useRef(false);
+  const mountedRef = useRef(true);
 
   const [statusText, setStatusText] = useState("Loading 3D model…");
   const [statusHidden, setStatusHidden] = useState(false);
@@ -56,6 +57,7 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
             const gltf = await new GLTFLoader().loadAsync(
               "/assets/hardware/server.glb",
             );
+            if (!mountedRef.current) return;
 
             const renderer = new THREE.WebGLRenderer({
               antialias: true,
@@ -214,7 +216,9 @@ export function ComputeNodeViewer({ open, onClose }: ComputeNodeViewerProps) {
   }, [open]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       document.documentElement.style.overflow = "";
       controllerRef.current?.dispose();
       controllerRef.current = null;
